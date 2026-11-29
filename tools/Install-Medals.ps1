@@ -18,12 +18,26 @@ param(
   [switch]$Magic,
   [switch]$SkipAch,
   [switch]$ExistingTypes,
-  [ValidateSet('auto','grid','book','grid30')][string]$Panel = 'auto'
+  [ValidateSet('auto','grid','book','grid30')][string]$Panel = 'auto',
+  [string]$RepoRoot = ''     # folder that contains mods\ ; only needed if this script was copied away from the repo
 )
 $ErrorActionPreference = 'Stop'
-# works both from the pack folder (mods\ next to this file) and from the repo (tools\ + ..\mods)
-$root = $PSScriptRoot
-if (-not (Test-Path (Join-Path $root 'mods'))) { $root = Split-Path -Parent $PSScriptRoot }
+# find the folder that contains mods\medal-slots\install.ps1: -RepoRoot, the script folder, the current folder (each searched upward, also a KB_2026 subfolder)
+function Find-KBRoot([string]$hint) {
+  $starts = @(); if ($hint) { $starts += $hint }; if ($PSScriptRoot) { $starts += $PSScriptRoot }; $starts += (Get-Location).Path
+  foreach ($s in $starts) {
+    $d = $s
+    for ($i = 0; $i -lt 8 -and $d; $i++) {
+      foreach ($c in @($d, (Join-Path $d 'KB_2026'))) { if (Test-Path -LiteralPath (Join-Path $c 'mods\medal-slots\install.ps1')) { return $c } }
+      $p = Split-Path -Parent $d
+      if (-not $p -or $p -eq $d) { break }
+      $d = $p
+    }
+  }
+  return $null
+}
+$root = Find-KBRoot $RepoRoot
+if (-not $root) { throw "Folder with mods\medal-slots not found (looked above the script folder and above the current folder). Pass -RepoRoot `"C:\path\to\KB_2026`" (the folder that contains mods\)." }
 function Step($name, $script, $argList) {
   Write-Host "`n=== $name" -ForegroundColor Cyan
   & (Join-Path $root $script) @argList

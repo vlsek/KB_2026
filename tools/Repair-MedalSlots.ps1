@@ -6,12 +6,15 @@
 #   .\Repair-MedalSlots.ps1 -GameDir "C:\Users\NewHero\Desktop\KB_test_copy\KB The Legend EE" -ReportOnly   (only look, change nothing)
 #   .\Repair-MedalSlots.ps1 -GameDir "..." -Magic                                                           (unify 13..42 + left panel)
 # Options: -Types "weapon,shield,..."  force the type list (default: taken from what slots 31..42 already use, else all 8 types + mslot)
+#          -RepoRoot "C:\path\to\KB_2026"  folder that contains mods\ (only needed for -Magic if the script is NOT inside the repo; it is also searched automatically upward from the script folder and from the current folder)
+# Duplicate slot lines (two lines for the same slot in one class, e.g. "13=mslot_01" AND "13=weapon,...") are merged into ONE line per slot and class automatically.
 # Backups (first run only): hero.txt.kb2026rep.bak, config.txt.kb2026rep.bak.  Report: Desktop\medal_slots_repair.txt
 param(
   [Parameter(Mandatory=$true)][string]$GameDir,
   [string]$Types = '',
   [switch]$Magic,
-  [switch]$ReportOnly
+  [switch]$ReportOnly,
+  [string]$RepoRoot = ''
 )
 $ErrorActionPreference = 'Stop'
 $enc  = [Text.Encoding]::GetEncoding(28591)
@@ -25,6 +28,81 @@ $desk  = [Environment]::GetFolderPath('Desktop'); if (-not $desk) { $desk = [IO.
 $rep   = Join-Path $desk 'medal_slots_repair.txt'
 $log   = New-Object System.Collections.Generic.List[string]
 function Say([string]$s) { Write-Host $s; $script:log.Add($s) }
+
+# --- find the repo folder (the one that contains mods\<name>\install.ps1): hint, script folder and current folder, each searched upward
+function Find-KBMod([string]$name) {
+  $starts = New-Object System.Collections.Generic.List[string]
+  if ($RepoRoot) { $starts.Add($RepoRoot) }
+  if ($PSScriptRoot) { $starts.Add($PSScriptRoot) }
+  $starts.Add((Get-Location).Path)
+  $tried = New-Object System.Collections.Generic.List[string]
+  foreach ($s in $starts) {
+    $d = $s
+    for ($i = 0; $i -lt 8 -and $d; $i++) {
+      foreach ($c in @((Join-Path $d "mods\$name\install.ps1"), (Join-Path $d "KB_2026\mods\$name\install.ps1"), (Join-Path $d "$name\install.ps1"))) {
+        if (Test-Path -LiteralPath $c) { return [pscustomobject]@{ Path = $c; Tried = $tried } }
+        $tried.Add($c)
+      }
+      $parent = Split-Path -Parent $d
+      if (-not $parent -or $parent -eq $d) { break }
+      $d = $parent
+    }
+  }
+  return [pscustomobject]@{ Path = $null; Tried = $tried }
+}
+
+# --- hero.txt: the three class blocks (the slots { ... } blocks). Fallback: split at the three "8=artefact" lines.
+function Get-ClassRegions([string]$text) {
+  $regs = @()
+  foreach ($m in [regex]::Matches($text, '(?m)^[ \t]*slots[ \t]*\{')) {
+    $open = $m.Index + $m.Length - 1; $depth = 0; $end = -1
+    for ($i = $open; $i -lt $text.Length; $i++) {
+      $ch = $text[$i]
+      if ($ch -eq '{') { $depth++ } elseif ($ch -eq '}') { $depth--; if ($depth -eq 0) { $end = $i; break } }
+    }
+    if ($end -gt $open) { $regs += [pscustomobject]@{ Start = $open; Length = $end - $open + 1 } }
+  }
+  $ok = ($regs.Count -eq 3)
+  if ($ok) { foreach ($r in $regs) { if ($text.Substring($r.Start, $r.Length) -notmatch '(?m)^[ \t]*8=artefact') { $ok = $false } } }
+  if ($ok) { return $regs }
+  $anch = @([regex]::Matches($text, '(?m)^[ \t]*8=artefact'))
+  if ($anch.Count -ne 3) { throw "hero.txt: expected 3 class blocks (3 lines 8=artefact), found $($anch.Count). Different file version - nothing changed." }
+  $regs = @()
+  for ($k = 0; $k -lt 3; $k++) {
+    $s = $anch[$k].Index
+    $e = if ($k -lt 2) { $anch[$k + 1].Index } else { $text.Length }
+    $regs += [pscustomobject]@{ Start = $s; Length = $e - $s }
+  }
+  return $regs
+}
+
+# --- slot lines 13..42 per class: report the duplicates; with -Apply: keep ONE line per slot and class (value = target), drop the rest
+$lineRe = '^([ \t]*)(?:\$1)?(\d{1,2})=([A-Za-z0-9_,]+)([ \t]*)(\r?\n?)$'
+function Merge-SlotDuplicates([string]$text, [string]$target, [bool]$apply) {
+  $regs = @(Get-ClassRegions $text)
+  $info = @(); $out = $text
+  for ($k = $regs.Count - 1; $k -ge 0; $k--) {
+    $r = $regs[$k]
+    $body = $text.Substring($r.Start, $r.Length)
+    $seen = @{}; $dups = @{}; $sb = New-Object System.Text.StringBuilder
+    foreach ($ln in [regex]::Split($body, '(?<=\n)')) {
+      $m = [regex]::Match($ln, $lineRe)
+      if ($m.Success) {
+        $n = [int]$m.Groups[2].Value; $v = $m.Groups[3].Value
+        if ($n -ge 13 -and $n -le 42 -and $v -match $known) {
+          if ($seen.ContainsKey($n)) { $seen[$n]++; $dups[$n] = $seen[$n] - 1; continue }
+          $seen[$n] = 1
+          [void]$sb.Append($m.Groups[1].Value + $n + '=' + $target + $m.Groups[4].Value + $m.Groups[5].Value)
+          continue
+        }
+      }
+      [void]$sb.Append($ln)
+    }
+    $info += [pscustomobject]@{ Class = $k + 1; Seen = $seen; Dups = $dups }
+    if ($apply) { $out = $out.Substring(0, $r.Start) + $sb.ToString() + $out.Substring($r.Start + $r.Length) }
+  }
+  return [pscustomobject]@{ Text = $out; Info = @($info | Sort-Object Class) }
+}
 
 $slotRe = '(?m)^([ \t]*)(?:\$1)?(\d{1,2})=([A-Za-z0-9_,]+)([ \t]*\r?)$'   # also catches damaged lines like "$113=mslot" (a "$1" + "13" replace bug)
 function Get-Slots([string]$text) {
@@ -50,8 +128,16 @@ $slots = Get-Slots $h
 Say "hero.txt: $($slots.Count) slot lines (13..72) found; damaged lines with a stray '$' sign: $damaged"
 Show-Slots $slots 'BEFORE'
 $med = $slots | Where-Object { $_.N -ge 13 -and $_.N -le 42 }
-$missing = @(); foreach ($n in 13..42) { $c = @($med | Where-Object { $_.N -eq $n }).Count; if ($c -ne 3) { $missing += "$n(x$c)" } }
-if ($missing.Count -gt 0) { Say "WARNING: slots that are not present exactly 3 times (3 classes): $($missing -join ', ')"; Say 'Slots 13..42 must exist first: run mods\medal-slots\install.ps1 -Count 30. Nothing changed.'; $log | Set-Content -Path $rep -Encoding UTF8; throw 'incomplete slot set' }
+# per class: which slots 13..42 exist, which are doubled
+$probe = Merge-SlotDuplicates $h 'x' $false
+$missing = @(); $dupTotal = 0
+foreach ($ci in $probe.Info) {
+  $dl = @(); foreach ($n in 13..42) { if (-not $ci.Seen.ContainsKey($n)) { $missing += "class $($ci.Class): slot $n" } }
+  foreach ($k2 in ($ci.Dups.Keys | Sort-Object { [int]$_ })) { $dupTotal += ($ci.Dups[$k2]); $dl += "$k2(+$($ci.Dups[$k2]))" }
+  Say ("class {0}: {1} of 30 medal slots present; extra duplicate lines: {2}" -f $ci.Class, $ci.Seen.Count, $(if ($dl.Count) { $dl -join ' ' } else { 'none' }))
+}
+if ($dupTotal -gt 0) { Say "Duplicates found: $dupTotal extra line(s). They will be merged into one line per slot and class (nothing is lost: the value is set to the target list below)." }
+if ($missing.Count -gt 0) { Say "WARNING: missing slot lines: $($missing -join '; ')"; Say 'Slots 13..42 must exist first: run mods\medal-slots\install.ps1 -Count 30. Nothing changed.'; $log | Set-Content -Path $rep -Encoding UTF8; throw 'incomplete slot set' }
 
 # target type list
 if ($Types) { $target = (($Types -split ',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }) -join ',' }
@@ -75,6 +161,7 @@ if ($ReportOnly) { Say 'ReportOnly: nothing was changed.'; $log | Set-Content -P
 
 # ---- change hero.txt
 $bak = "$hero.kb2026rep.bak"; if (-not (Test-Path -LiteralPath $bak)) { Copy-Item -LiteralPath $hero -Destination $bak; Say "backup: $bak" }
+$h = (Merge-SlotDuplicates $h $target $true).Text
 $h = [regex]::Replace($h, $slotRe, {
   param($m)
   $n = [int]$m.Groups[2].Value; $v = $m.Groups[3].Value
@@ -97,7 +184,7 @@ $h = $sb.ToString()
 if ($script:first) {                                              # no medal bg line existed at all: add one after the artefact line
   $am = '(?m)^([ \t]*artefact=inventory_slot_bg\d+\.png/hero_slot_artefact)([ \t]*\r?)$'
   if (-not [regex]::IsMatch($h, $am)) { throw 'hero.txt: slot_bgs line for artefact not found - cannot add the medal tooltip line. Restore from backup.' }
-  $h = [regex]::Replace($h, $am, ('$1$2' + "`r`n  $target=inventory_slot_bg8.png/hero_slot_mslot"), 1)
+  $h = ([regex]$am).Replace($h, ('$1' + "`r`n  $target=inventory_slot_bg8.png/hero_slot_mslot" + '$2'), 1)   # instance Replace: the count argument of the static overload is NOT a count
   Say 'slot_bgs: medal line was missing, added.'
 }
 [IO.File]::WriteAllBytes($hero, $enc.GetBytes($h))
@@ -115,12 +202,17 @@ if ($c -notmatch '(?m)^\s*mslot=0x1000000') { Say 'WARNING: config.txt has no "m
 
 # ---- left panel
 if ($Magic) {
-  $root = $PSScriptRoot; if (-not (Test-Path (Join-Path $root 'mods'))) { $root = Split-Path -Parent $PSScriptRoot }
-  $mi = Join-Path $root 'mods\magic-inventory\install.ps1'
-  if (-not (Test-Path -LiteralPath $mi)) { throw "Not found: $mi (run this script from the repo, tools\ folder)" }
-  Say '=== magic-inventory (left panel, slots 43..72)'
-  & $mi -GameDir $GameDir
-  if ($LASTEXITCODE -ne 0 -and $null -ne $LASTEXITCODE) { throw "magic-inventory failed (exit $LASTEXITCODE)" }
+  $found = Find-KBMod 'magic-inventory'
+  if (-not $found.Path) {
+    Say 'WARNING: the left-panel installer (mods\magic-inventory\install.ps1) was not found next to this script, above it, or above the current folder.'
+    Say '         The slots 13..42 are already repaired. To add the left panel run (path to YOUR repo folder that contains mods\):'
+    Say ("         powershell -ExecutionPolicy Bypass -File `"{0}`" -GameDir `"{1}`" -Magic -RepoRoot `"C:\path\to\KB_2026`"" -f $PSCommandPath, $GameDir)
+    $script:exitCode = 2
+  } else {
+    Say "=== magic-inventory (left panel, slots 43..72): $($found.Path)"
+    & $found.Path -GameDir $GameDir
+    if ($LASTEXITCODE -ne 0 -and $null -ne $LASTEXITCODE) { throw "magic-inventory failed (exit $LASTEXITCODE)" }
+  }
 } else {
   $hasMagic = [regex]::IsMatch($enc.GetString([IO.File]::ReadAllBytes($hero)), 'hero_slot_magic')
   Say ("left panel (slots 43..72): " + $(if ($hasMagic) { 'already in hero.txt' } else { 'NOT installed (run again with -Magic)' }))
@@ -132,3 +224,4 @@ Say "medal items in start backpack lines (kb26_*=1): $medItems. Medal items need
 Say 'DONE. Start a NEW game (slots are read when the hero is created). Undo: copy hero.txt.kb2026rep.bak over hero.txt.'
 $log | Set-Content -Path $rep -Encoding UTF8
 Write-Host "Report: $rep"
+if ($script:exitCode) { exit $script:exitCode }
