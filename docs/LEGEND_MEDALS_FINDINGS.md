@@ -36,3 +36,10 @@ ASCII, CRLF, блоки `TEX1..TEX11`; каждый `block { filename, in_tex_po
 - T-07 кольцо загрузки: нижнее. T-09: слоты не закрывают фон (нет). FPS до: 120.
 - В `data\mods` основной игры и копии **нет модов KBMaster** (были 25.11). План возврата: `docs/KBMASTER_PLAN.md`.
 - Образцы медалей других игр (`owner_pack/ref`): `medals.txt`, `achievements.txt`, `addon_rewards.lua` разобраны в `docs/MEDALS_DESIGN.md`. Идея эксперимента M-1: перенести реальную медаль Crossworlds в Legend один в один, возможно `propbits=medal` тогда будет принят.
+
+## Обновление 2026-11-27 (вечер): подтверждено владельцем в игре
+- Слоты 13..18 + тип `artefact` + медаль `propbits=artefact`: надевается и снимается (но влезает и в обычные артефактные слоты).
+- Свой тип `mslot` (config.txt: следующий свободный бит 0x1000000; hero.txt: `slot_bgs` + `slots 13..18=mslot`; медаль `propbits=mslot`): **медаль надевается только в слоты 13..18**. Это то, что оформлено как `mods/medal-slots` (агент 4). Скрипт-проба: `mods/ach-lua/tests/kb_slot_test2.ps1`.
+- Блок `propbits` в config.txt: wife 1, map 2, quest 4, medal 8, moral 0x10, container 0x20, nobody 0x40, rare 0x80, usable 0x100, dialog 0x200, child 0x400, npc 0x800, setbonus 0x1000, hidden 0x2000, multiuse 0x4000, helmet 0x10000, weapon 0x20000, shield 0x40000, armor 0x80000, belt 0x100000, boots 0x200000, regalia 0x400000, artefact 0x800000.
+- Проба карты `probe2` (`mods/stats-panel/probe2`): `hero_attack_num/defense/intellect/money/mana/rage/level/ldrshp1` отдают числа (мана `13(13)`, ярость `0(25)`); `hero_crystals_num`, `mc1` пустые.
+- Не проверено: автонадевание Lua (`Logic.hero_lu_item_on_body` - только проверка «надет ли»; команды «надеть» не найдено), запрет снятия, замена при апгрейде, подсказки слотов с условием, popup (путь Codex через `Game.InvokeMsgBox` работает).

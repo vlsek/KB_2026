@@ -1,0 +1,31 @@
+﻿id,name_ru,condition_ru,counter,rank1,rank2,rank3,rank4,impl,anchor
+hero_level,Опытный герой,Достичь уровня героя,rec_level,2,10,20,30,A/B,Steam Legend: 10/20/30; форум: потолок 30; owner requested four grades 2026-11-28; added/interpolated rank thresholds are proposals pending calibration
+leader,Полководец,Набрать лидерство,rec_leadership,5000,10000,15000,20000,A/B,Steam Legend: 5k/10k/15k/20k; форум: ~20 000 в конце
+treasury,Золотой запас,Иметь в кошельке золото одновременно,rec_money,100000,500000,1000000,5000000,A/B,"Steam: 100k/500k/1M; форум: 0,73-8,8 млн к концу, 4-й ранг новый"
+archmage,Архимаг,Довести ману,rec_mana,25,50,75,100,A/B,Steam Legend: 50/75/100; owner requested four grades 2026-11-28; added/interpolated rank thresholds are proposals pending calibration
+berserker,Берсерк,Довести ярость,rec_rage,25,50,75,100,A/B,Steam Legend: 50/75/100; owner requested four grades 2026-11-28; added/interpolated rank thresholds are proposals pending calibration
+quester,Исполнитель поручений,Выполнить заданий,rec_quest,20,40,60,80,A/B,Steam: 100 заданий; форум: 90-101 за игру
+family_man,Сердцеед,Вступить в брак (разные жёны),rec_wife_number,1,2,3,6,A/B,Steam: 6 бывших жён; owner requested four grades 2026-11-28; added/interpolated rank thresholds are proposals pending calibration
+spirit_master,Наставник духов,Поднять любого духа до уровня,rec_spirit*,5,10,20,30,A/B,"Форум: духи 19-30, максимум 30; owner requested four grades 2026-11-28; added/interpolated rank thresholds are proposals pending calibration"
+heavy_hit,Тяжёлая рука,Нанести за один удар урон не меньше,нет готового счётчика ❓,10000,25000,50000,100000,B,Steam/официально: >10 000 за удар (Onepunchman); ранги 2-3 мои ❓; owner requested four grades 2026-11-28; added/interpolated rank thresholds are proposals pending calibration
+great_army,Великая армия,Собрать армию (существ) не меньше,rec_units_best,500,1000,2000,3000,A/B,"Steam: >=1000 существ; ❓ уточнить, считает ли rec_units_best существ или отряды; owner requested four grades 2026-11-28; added/interpolated rank thresholds are proposals pending calibration"
+exterminator,Истребитель,Убить врагов (rec_enemy_killed),rec_enemy_killed,1000,10000,25000,50000,A/B,❓ единица счёта неизвестна (существа или отряды); WotN: 250 отрядов. Калибровать по панели статистики; owner requested four grades 2026-11-28; added/interpolated rank thresholds are proposals pending calibration
+boss_hunter,Охотник на боссов,Победить боссов,rec_bosses_killed,3,10,15,25,A/B,"❓ число боссов в Legend неизвестно, калибровать; owner requested four grades 2026-11-28; added/interpolated rank thresholds are proposals pending calibration"
+veteran,Ветеран сражений,Провести боёв,rec_battle_num,100,200,300,600,A/B,❓ калибровать по панели статистики после полного прохождения; owner requested four grades 2026-11-28; added/interpolated rank thresholds are proposals pending calibration
+enemy_of_all,Враг всего живого,Нанести суммарный урон,rec_damage_sum,100000,1000000,5000000,10000000,A/B,"DS: 100k, WotN: 1 млн; ❓ масштаб урона Legend неизвестен; owner requested four grades 2026-11-28; added/interpolated rank thresholds are proposals pending calibration"
+high_mage,Высший маг,Нанести урон магией за игру,damage_magic,100000,250000,500000,1000000,A,WotN mental_madman: 500 000; уже стоит в mods/achievements-test; owner requested four grades 2026-11-28; added/interpolated rank thresholds are proposals pending calibration
+no_book,Рыцарь без книги,Победить в боях без Книги магии,Lua: счёт боёв,10,25,35,50,B,WotN mage_commander: 50; owner requested four grades 2026-11-28; added/interpolated rank thresholds are proposals pending calibration
+flawless,Без потерь,"Победить в боях, не потеряв ни одного отряда",Lua: итог боя,10,25,35,50,B,форум: игроки с рекордами играют «без потерь»; owner requested four grades 2026-11-28; added/interpolated rank thresholds are proposals pending calibration
+hero_slayer,Убийца героев,Победить вражеских героев,rec_heroes_killed,5,15,30,60,A/B,"Из экрана рекордов; пороги предложены, калибровать"
+treasure_hunter,Кладоискатель,Открыть сундуков,Lua: scn_hero_takebox,25,50,100,200,B,Хук сундука есть; пороги предложены
+crystal_collector,Собиратель кристаллов,Получить кристаллов магии за игру,rec_crystal,10,30,60,100,A/B,Пороги калибровать
+rune_master,Мастер рун,Получить рун за игру,rec_runes,10,25,50,100,A/B,Пороги калибровать
+spirit_lord,Хозяин духов,Вызвать духов ярости (раз),нужен счётчик,25,100,250,500,B,Если счётчик есть
+item_tamer,Укротитель предметов,Усмирить предметов,нужен хук усмирения,1,3,6,10,B,Проверить хук
+quick_win,Быстрая победа,Выиграть бой за 1-2 хода (раз),нужен счётчик ходов,5,15,30,60,B,Если счётчик есть
+buyer,Покупатель,Потратить золота на покупки,нужен хук покупки,100000,500000,1000000,3000000,B,Проверить хук
+bookworm,Книжник,Изучить заклинаний,по герою/Lua,5,10,20,30,B,Бонус: скидка на изучение заклинаний (проверить параметр)
+collector,Коллекционер,Собрать разных артефактов,по инвентарю,10,25,50,100,B,Бонус не определён
+undead_bane,Гроза нежити,Убить существ расы нежить,нужен счётчик по расе,100,500,1500,5000,B,Проверить
+general,Генерал,Нанести урон войсками за игру,rec_arm_dmg,100000,1000000,5000000,20000000,A/B,Из экрана рекордов
+spirit_smasher,Дух-разрушитель,Нанести урон духами ярости за игру,rec_spt_dmg,50000,500000,2000000,10000000,A/B,Из экрана рекордов

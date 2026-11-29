@@ -15,3 +15,10 @@ game/
 Thumbs.db
 *.bak
 __pycache__/
+# Medal icons derived from Warriors of the North art (built locally by mods/medal-icons/build_medal_icons.py, not committed)
+mods/medal-icons/icons/
+mods/medal-icons/slot_locked/
+mods/medals-grid30/slot_locked/
+mods/medal-icons/atlas_preview.png
+mods/medal-icons/*.kfs
+*.dds

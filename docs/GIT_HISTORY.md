@@ -3,7 +3,139 @@
 Автоматически собрано `tools/gen_git_history.py` из `git log`. Руками не править. Человеческий ченджлог - `CHANGELOG.md` (обязателен для каждого агента).
 
 ## 2026-11-27
+**Агент 5**
+- `16aaa3a` mods: medals-book (панель 18 медалей в стиле игры, описание под слотом); OWNER_TODO T-29; журнал
+- `8e08165` mods: lua-api-dump (выгрузка списка Lua API); tools: Run-KBMorning ставит его и собирает файл; журнал, OWNER_TODO
+- `7ec2ade` Agent 1 (Claude, залито агентом 5): HANDOFF, slot_dump/slot_test1, журнал; находки: тип слота mslot подтверждён владельцем
+- `18b2430` tools: Run-KBMorning.ps1 (один скрипт на все задачи владельца -> один zip); mods: medal-slots-test v2 (propbits=quest); OWNER_TODO T-19, журнал
+- `80834dd` Agent 1 (Claude, залито агентом 5): LEGEND_MEDALS_FINDINGS, mods/ach-lua (Lua-выдача медали), журнал
+
+**Владелец (vlsek)**
+- `5535e1a` docs: log full medal slot and icon probe installation
+- `3c9e411` docs: record full slot descriptions and art probe
+- `13b5d0c` docs: prepare combined 18 medal UI playtest
+- `96cefd5` docs: record 18 family tooltip and icon probes
+- `13ae14d` docs: stage 18 medal tooltips and slot art
+- `246459b` docs: document medal alias and quest tests
+- `35aed2c` docs: update medal catalog with owner test
+- `fcf0162` docs: log slot tooltip and item equip result
+- `b4f0c2f` docs: record medal slot and item test result
+- `fa4f0d2` docs: record alias and item lock test results
+- `c158e3b` docs: record Agent 1 atlas review details
+- `3354aa3` docs: record Agent 1 medal atlas review
+- `a96328b` docs: use rank-specific Agent 1 icon map
+- `cf13d1a` docs: map Agent 1 rank icon atlas
+- `07eca3d` docs: add combined slot and medal icon test
+- `82152de` docs: log medal content catalog and manual probe
+- `123691b` docs: record medal catalog and pending icon probe
+- `ff87819` docs: add 18 medal content catalog
+- `4041060` docs: log medal quest flag experiment
+- `0f7817a` docs: record medal lock flag probe
+- `f6b52b8` docs: add quest flag lock probe step
+- `525c935` docs: record medal start item cleanup
+- `e301330` docs: record medal tooltip confirmation and cleanup
+- `43f0ec0` docs: close medal tooltip and record start reward cleanup
+- `d7d6c5e` fix partial medal slot installs and tooltip mapping
+- `1645b13` fix medal slot installer preflight and partial layout handling
+- `fe9fdd4` docs: record medal slot tooltip feedback (mods/medals-grid/README.md)
+- `4069b08` docs: record medal slot tooltip feedback (mods/medal-slots/README.md)
+- `4c8ea78` docs: record medal slot tooltip feedback (docs/WORKLOG.md)
+- `433eb87` docs: record medal slot tooltip feedback (CHANGELOG.md)
+- `bcf6012` docs: record medal slot tooltip feedback (OWNER_TODO.md)
+- `58e5011` fix newline handling for mslot tooltip repair
+- `c6f83e6` fix medal slot installer for existing partial mslot setup
+- `03e914b` docs: record 18-slot medals UI staging (docs/WORKLOG.md)
+- `57f3919` docs: record 18-slot medals UI staging (CHANGELOG.md)
+- `20d0608` docs: record 18-slot medals UI staging (OWNER_TODO.md)
+- `980ec3c` docs: record rank replacement probe
+- `8eba0a8` docs: log medal rank replacement test
+- `eb67d1c` docs: close popup test and add rank replacement
+- `83bb4ab` docs: update medal progression test status
+- `e6b398b` docs: record medal popup and item bonus
+- `f8059dc` docs: log native medal popup test
+- `13d9cf5` docs: close atlas test and add item bonus test
+- `74449c0` docs: record atlas result and item bonus test
+- `a677d7d` docs: add medal atlas owner test T-25
+- `f390397` docs: record medal atlas integration
+- `a4d8522` docs: log Agent 1 medal atlas test
+- `292ce4d` docs: document medal art integration test
+- `8161532` Record diagnostic cleanup in test copy
+- `c89cde8` Record APIPROBE removal and preserve verified reward
+- `3de67ad` Record custom form regression rollback
+- `9e94f8d` Record map HUD restoration after form probe
+- `513af83` Document formsolo UI regression and rollback
+- `933c7ea` Record custom UI probe output
+- `0d20a12` Record APIPROBE after custom form call
+- `b8f8007` Record custom medal screen test stage
+- `cab78b3` Record custom medal dialog probe setup
+- `82902c3` Document custom medal UI screen probe
+- `6e13869` Add custom dialog UI probe rollback
+- `48a1bff` Add custom dialog UI probe installer
+- `a5ba5d6` Record UI API probe preparation
+- `95503c2` Record UI API probe setup
+- `dcef729` Add UI API probe for Legend
+- `1f4c39e` Record UI and reward decoupling
+- `26bb894` Record decoupled rank UI and stat bonus
+- `385358a` Clarify decoupled medal UI and bonus architecture
+- `b8fc59e` Record independent UI marker and bonus test
+- `b7c1368` Record visible inventory medal and separate reward
+- `0ad51cb` Record persistent rank badge test stage
+- `4825599` Record backpack badge prototype installation
+- `1e5c27e` Document persistent rank badge test
+- `f2c60e6` Add rollback for rank badge prototype
+- `38b6bc3` Add no-equip rank badge installer
+- `5446f11` Record verified medal progression gameplay
+- `a0ec8d8` Record gameplay success and UI constraints
+- `5d655c3` Record verified medal prototype and UI fallback
+- `68748c1` Record idempotent medal reward verification
+- `ae21402` Record duplicate-reward check passed
+- `4fdcf5f` Record permanent medal bonus confirmation
+- `0258109` Record permanent intellect reward confirmation
+- `efbd69b` Record medal popup gameplay result
+- `bddb3d0` Record first in-game medal popup result
+- `fe67241` Record test-copy prototype installation
+- `44b69f2` Record prototype installation in test copy
+- `2df9db1` Record no-item medal prototype
+- `36b96e8` Record permanent medal gameplay prototype
+- `038b73e` Document permanent medal gameplay prototype
+- `e4c48f2` Document manual permanent medal prototype
+- `33274f1` Add rollback script for permanent medal prototype
+- `6e07fa6` Add safe installer for permanent medal prototype
+- `22d473d` Add permanent chest medal prototype
+- `fa0221d` Record medal progression fallback
+- `4e6543f` Record permanent medal bonus fallback research
+- `b549516` Document non-equipment medal progression fallback
+- `27bc5b4` docs: record medal API constraints
+- `3d4715b` docs: record final APIPROBE findings
+- `6a7395e` docs: update medal design with live API findings
+- `b38e912` docs: record post-grant probe findings
+- `5b2f43a` docs: record post-grant medal probe
+- `5846041` debug: inspect h_slots table lookup
+- `cc30203` docs: correct probe ordering and API name
+- `6786adb` docs: correct API probe interpretation
+- `7e23621` fix: correct diagnostic installer messages
+- `cfafd6a` fix: order API probe after medal grant
+- `aae36ce` fix: probe actual hero slot API
+- `c8b2c5c` test: probe medal slot APIs
+- `379e4e9` docs: record item and slot API findings
+- `657bf21` test: probe medal item and slot queries
+- `d0261f5` docs: record focused API probe status
+- `5b1204a` docs: capture APIDUMP IO limits and medal grant
+- `6c9538e` refine: keep medal API probe concise
+- `6454870` refactor: show focused medal API probe
+- `ba8c0fe` fix: support game Lua file output
+- `f569b59` docs: record Lua 5.0 dump diagnosis
+- `d573c58` fix: use Lua io output API for game dump
+- `a9686ac` docs: record APIDUMP test status
+- `0c547a8` docs: record APIDUMP test status
+- `c76613d` docs: record medal and API dump handoff
+- `d3c2783` docs: log medal system and API dump fix
+- `1a39feb` docs: записать решения владельца по медалям
+- `77482af` docs: уточнить автоматическую систему медалей
+- `324af1b` tools: report API dump write errors
+
 **Агент 4**
+- `a2bfdea` mods: medal-slots (mslot, слоты 13..30), medals-grid (18 слотов, компактно, подсказки при наведении); docs: CHANGELOG, WORKLOG, OWNER_TODO T-24
 - `dbc568f` docs: CHANGELOG.md обязателен (+AGENTS), gen_git_history; mods: items-from-wotn (16 предметов, тест pwsh); docs: boxradar в Legend нет; OWNER_TODO T-23
 
 **Агент 2**
@@ -14,11 +146,23 @@
 - `5eff3b4` docs: OWNER_TODO T-20/Q-09, ROADMAP этап 8, журнал (повтор: прошлый коммит не включил эти правки)
 - `85f7398` docs: официальное обновление Legend 2026 (достижения), обзор модов других игр, OWNER_TODO T-20/Q-09, ROADMAP этап 8, журнал
 
-**Агент 5**
-- `8e08165` mods: lua-api-dump (выгрузка списка Lua API); tools: Run-KBMorning ставит его и собирает файл; журнал, OWNER_TODO
-- `7ec2ade` Agent 1 (Claude, залито агентом 5): HANDOFF, slot_dump/slot_test1, журнал; находки: тип слота mslot подтверждён владельцем
-- `18b2430` tools: Run-KBMorning.ps1 (один скрипт на все задачи владельца -> один zip); mods: medal-slots-test v2 (propbits=quest); OWNER_TODO T-19, журнал
-- `80834dd` Agent 1 (Claude, залито агентом 5): LEGEND_MEDALS_FINDINGS, mods/ach-lua (Lua-выдача медали), журнал
+## 2026-11-28
+**Владелец (vlsek)**
+- `9550485` docs: separate medal rank bonuses and display
+- `b7aef10` docs: note standard medal slots retest
+- `43d8495` docs: note standard mslot rollback applied
+- `98a778a` docs: mark medal type rollback ready to test
+- `bd0b2e7` docs: log standard mslot retest setup
+- `1ff47c6` docs: record standard medal slot test setup
+- `5852007` docs: fix medal catalog paragraph formatting
+- `9e7ad7e` docs: record four-rank medal test findings
+- `cfd1b44` docs: update medal slot test status
+- `4aa23f5` docs: add medal compatibility retest
+- `dbd4016` docs: log four-grade medal feedback
+- `3e61ab1` docs: record medal rank test results
+- `d4e1ffc` docs: align medal catalog to four grades
+- `b505595` design: define four grades for each medal family
+- `04e5156` design: give all medal families four grades
 
 ## 2026-11-25
 **Агент 4**

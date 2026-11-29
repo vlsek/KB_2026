@@ -1,0 +1,1202 @@
+TEX190 {
+  block {
+    filename=heroitem_kb26_hero_level_0.png
+    in_tex_pos=0,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_hero_level_1.png
+    in_tex_pos=52,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_hero_level_2.png
+    in_tex_pos=104,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_hero_level_3.png
+    in_tex_pos=156,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_hero_level_4.png
+    in_tex_pos=208,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_leader_0.png
+    in_tex_pos=260,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_leader_1.png
+    in_tex_pos=312,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_leader_2.png
+    in_tex_pos=364,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_leader_3.png
+    in_tex_pos=416,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_leader_4.png
+    in_tex_pos=468,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_treasury_0.png
+    in_tex_pos=520,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_treasury_1.png
+    in_tex_pos=572,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_treasury_2.png
+    in_tex_pos=624,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_treasury_3.png
+    in_tex_pos=676,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_treasury_4.png
+    in_tex_pos=728,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_archmage_0.png
+    in_tex_pos=780,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_archmage_1.png
+    in_tex_pos=832,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_archmage_2.png
+    in_tex_pos=884,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_archmage_3.png
+    in_tex_pos=936,0
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_archmage_4.png
+    in_tex_pos=0,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_berserker_0.png
+    in_tex_pos=52,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_berserker_1.png
+    in_tex_pos=104,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_berserker_2.png
+    in_tex_pos=156,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_berserker_3.png
+    in_tex_pos=208,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_berserker_4.png
+    in_tex_pos=260,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_quester_0.png
+    in_tex_pos=312,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_quester_1.png
+    in_tex_pos=364,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_quester_2.png
+    in_tex_pos=416,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_quester_3.png
+    in_tex_pos=468,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_quester_4.png
+    in_tex_pos=520,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_family_man_0.png
+    in_tex_pos=572,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_family_man_1.png
+    in_tex_pos=624,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_family_man_2.png
+    in_tex_pos=676,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_family_man_3.png
+    in_tex_pos=728,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_family_man_4.png
+    in_tex_pos=780,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_master_0.png
+    in_tex_pos=832,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_master_1.png
+    in_tex_pos=884,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_master_2.png
+    in_tex_pos=936,52
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_master_3.png
+    in_tex_pos=0,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_master_4.png
+    in_tex_pos=52,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_heavy_hit_0.png
+    in_tex_pos=104,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_heavy_hit_1.png
+    in_tex_pos=156,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_heavy_hit_2.png
+    in_tex_pos=208,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_heavy_hit_3.png
+    in_tex_pos=260,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_heavy_hit_4.png
+    in_tex_pos=312,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_great_army_0.png
+    in_tex_pos=364,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_great_army_1.png
+    in_tex_pos=416,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_great_army_2.png
+    in_tex_pos=468,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_great_army_3.png
+    in_tex_pos=520,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_great_army_4.png
+    in_tex_pos=572,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_exterminator_0.png
+    in_tex_pos=624,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_exterminator_1.png
+    in_tex_pos=676,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_exterminator_2.png
+    in_tex_pos=728,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_exterminator_3.png
+    in_tex_pos=780,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_exterminator_4.png
+    in_tex_pos=832,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_boss_hunter_0.png
+    in_tex_pos=884,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_boss_hunter_1.png
+    in_tex_pos=936,104
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_boss_hunter_2.png
+    in_tex_pos=0,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_boss_hunter_3.png
+    in_tex_pos=52,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_boss_hunter_4.png
+    in_tex_pos=104,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_veteran_0.png
+    in_tex_pos=156,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_veteran_1.png
+    in_tex_pos=208,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_veteran_2.png
+    in_tex_pos=260,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_veteran_3.png
+    in_tex_pos=312,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_veteran_4.png
+    in_tex_pos=364,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_enemy_of_all_0.png
+    in_tex_pos=416,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_enemy_of_all_1.png
+    in_tex_pos=468,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_enemy_of_all_2.png
+    in_tex_pos=520,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_enemy_of_all_3.png
+    in_tex_pos=572,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_enemy_of_all_4.png
+    in_tex_pos=624,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_high_mage_0.png
+    in_tex_pos=676,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_high_mage_1.png
+    in_tex_pos=728,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_high_mage_2.png
+    in_tex_pos=780,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_high_mage_3.png
+    in_tex_pos=832,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_high_mage_4.png
+    in_tex_pos=884,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_no_book_0.png
+    in_tex_pos=936,156
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_no_book_1.png
+    in_tex_pos=0,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_no_book_2.png
+    in_tex_pos=52,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_no_book_3.png
+    in_tex_pos=104,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_no_book_4.png
+    in_tex_pos=156,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_flawless_0.png
+    in_tex_pos=208,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_flawless_1.png
+    in_tex_pos=260,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_flawless_2.png
+    in_tex_pos=312,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_flawless_3.png
+    in_tex_pos=364,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_flawless_4.png
+    in_tex_pos=416,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_hero_slayer_0.png
+    in_tex_pos=468,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_hero_slayer_1.png
+    in_tex_pos=520,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_hero_slayer_2.png
+    in_tex_pos=572,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_hero_slayer_3.png
+    in_tex_pos=624,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_hero_slayer_4.png
+    in_tex_pos=676,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_treasure_hunter_0.png
+    in_tex_pos=728,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_treasure_hunter_1.png
+    in_tex_pos=780,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_treasure_hunter_2.png
+    in_tex_pos=832,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_treasure_hunter_3.png
+    in_tex_pos=884,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_treasure_hunter_4.png
+    in_tex_pos=936,208
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_crystal_collector_0.png
+    in_tex_pos=0,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_crystal_collector_1.png
+    in_tex_pos=52,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_crystal_collector_2.png
+    in_tex_pos=104,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_crystal_collector_3.png
+    in_tex_pos=156,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_crystal_collector_4.png
+    in_tex_pos=208,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_rune_master_0.png
+    in_tex_pos=260,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_rune_master_1.png
+    in_tex_pos=312,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_rune_master_2.png
+    in_tex_pos=364,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_rune_master_3.png
+    in_tex_pos=416,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_rune_master_4.png
+    in_tex_pos=468,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_lord_0.png
+    in_tex_pos=520,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_lord_1.png
+    in_tex_pos=572,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_lord_2.png
+    in_tex_pos=624,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_lord_3.png
+    in_tex_pos=676,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_lord_4.png
+    in_tex_pos=728,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_item_tamer_0.png
+    in_tex_pos=780,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_item_tamer_1.png
+    in_tex_pos=832,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_item_tamer_2.png
+    in_tex_pos=884,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_item_tamer_3.png
+    in_tex_pos=936,260
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_item_tamer_4.png
+    in_tex_pos=0,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_quick_win_0.png
+    in_tex_pos=52,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_quick_win_1.png
+    in_tex_pos=104,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_quick_win_2.png
+    in_tex_pos=156,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_quick_win_3.png
+    in_tex_pos=208,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_quick_win_4.png
+    in_tex_pos=260,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_buyer_0.png
+    in_tex_pos=312,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_buyer_1.png
+    in_tex_pos=364,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_buyer_2.png
+    in_tex_pos=416,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_buyer_3.png
+    in_tex_pos=468,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_buyer_4.png
+    in_tex_pos=520,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_bookworm_0.png
+    in_tex_pos=572,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_bookworm_1.png
+    in_tex_pos=624,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_bookworm_2.png
+    in_tex_pos=676,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_bookworm_3.png
+    in_tex_pos=728,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_bookworm_4.png
+    in_tex_pos=780,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_collector_0.png
+    in_tex_pos=832,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_collector_1.png
+    in_tex_pos=884,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_collector_2.png
+    in_tex_pos=936,312
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_collector_3.png
+    in_tex_pos=0,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_collector_4.png
+    in_tex_pos=52,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_undead_bane_0.png
+    in_tex_pos=104,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_undead_bane_1.png
+    in_tex_pos=156,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_undead_bane_2.png
+    in_tex_pos=208,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_undead_bane_3.png
+    in_tex_pos=260,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_undead_bane_4.png
+    in_tex_pos=312,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_general_0.png
+    in_tex_pos=364,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_general_1.png
+    in_tex_pos=416,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_general_2.png
+    in_tex_pos=468,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_general_3.png
+    in_tex_pos=520,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_general_4.png
+    in_tex_pos=572,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_smasher_0.png
+    in_tex_pos=624,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_smasher_1.png
+    in_tex_pos=676,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_smasher_2.png
+    in_tex_pos=728,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_smasher_3.png
+    in_tex_pos=780,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+  block {
+    filename=heroitem_kb26_spirit_smasher_4.png
+    in_tex_pos=832,364
+    in_tex_size=52,52
+    geom_pos=0,0
+    geom_size=1,1
+    mask=179052,338
+  }
+}

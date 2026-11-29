@@ -1,0 +1,2401 @@
+
+kb26m_hero_level_1 {
+  category=o
+  image=heroitem_kb26_hero_level_1.png
+  hint_config=object_item
+  label=itm_kb26m_hero_level_1_name
+  hint=itm_kb26m_hero_level_1_hint
+  information_label=itm_kb26m_hero_level_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_battle=count,3
+  }
+  params {}
+}
+kb26m_hero_level_2 {
+  category=o
+  image=heroitem_kb26_hero_level_2.png
+  hint_config=object_item
+  label=itm_kb26m_hero_level_2_name
+  hint=itm_kb26m_hero_level_2_hint
+  information_label=itm_kb26m_hero_level_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_battle=count,5
+  }
+  params {}
+}
+kb26m_hero_level_3 {
+  category=o
+  image=heroitem_kb26_hero_level_3.png
+  hint_config=object_item
+  label=itm_kb26m_hero_level_3_name
+  hint=itm_kb26m_hero_level_3_hint
+  information_label=itm_kb26m_hero_level_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_battle=count,7
+  }
+  params {}
+}
+kb26m_hero_level_4 {
+  category=o
+  image=heroitem_kb26_hero_level_4.png
+  hint_config=object_item
+  label=itm_kb26m_hero_level_4_name
+  hint=itm_kb26m_hero_level_4_hint
+  information_label=itm_kb26m_hero_level_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_battle=count,10
+  }
+  params {}
+}
+kb26m_leader_1 {
+  category=o
+  image=heroitem_kb26_leader_1.png
+  hint_config=object_item
+  label=itm_kb26m_leader_1_name
+  hint=itm_kb26m_leader_1_hint
+  information_label=itm_kb26m_leader_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,200
+  }
+  params {}
+}
+kb26m_leader_2 {
+  category=o
+  image=heroitem_kb26_leader_2.png
+  hint_config=object_item
+  label=itm_kb26m_leader_2_name
+  hint=itm_kb26m_leader_2_hint
+  information_label=itm_kb26m_leader_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,500
+  }
+  params {}
+}
+kb26m_leader_3 {
+  category=o
+  image=heroitem_kb26_leader_3.png
+  hint_config=object_item
+  label=itm_kb26m_leader_3_name
+  hint=itm_kb26m_leader_3_hint
+  information_label=itm_kb26m_leader_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,1000
+  }
+  params {}
+}
+kb26m_leader_4 {
+  category=o
+  image=heroitem_kb26_leader_4.png
+  hint_config=object_item
+  label=itm_kb26m_leader_4_name
+  hint=itm_kb26m_leader_4_hint
+  information_label=itm_kb26m_leader_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,1800
+  }
+  params {}
+}
+kb26m_treasury_1 {
+  category=o
+  image=heroitem_kb26_treasury_1.png
+  hint_config=object_item
+  label=itm_kb26m_treasury_1_name
+  hint=itm_kb26m_treasury_1_hint
+  information_label=itm_kb26m_treasury_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,1
+  }
+  params {}
+}
+kb26m_treasury_2 {
+  category=o
+  image=heroitem_kb26_treasury_2.png
+  hint_config=object_item
+  label=itm_kb26m_treasury_2_name
+  hint=itm_kb26m_treasury_2_hint
+  information_label=itm_kb26m_treasury_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,1
+  }
+  params {}
+}
+kb26m_treasury_3 {
+  category=o
+  image=heroitem_kb26_treasury_3.png
+  hint_config=object_item
+  label=itm_kb26m_treasury_3_name
+  hint=itm_kb26m_treasury_3_hint
+  information_label=itm_kb26m_treasury_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,2
+  }
+  params {}
+}
+kb26m_treasury_4 {
+  category=o
+  image=heroitem_kb26_treasury_4.png
+  hint_config=object_item
+  label=itm_kb26m_treasury_4_name
+  hint=itm_kb26m_treasury_4_hint
+  information_label=itm_kb26m_treasury_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,3
+  }
+  params {}
+}
+kb26m_archmage_1 {
+  category=o
+  image=heroitem_kb26_archmage_1.png
+  hint_config=object_item
+  label=itm_kb26m_archmage_1_name
+  hint=itm_kb26m_archmage_1_hint
+  information_label=itm_kb26m_archmage_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,1
+  }
+  params {}
+}
+kb26m_archmage_2 {
+  category=o
+  image=heroitem_kb26_archmage_2.png
+  hint_config=object_item
+  label=itm_kb26m_archmage_2_name
+  hint=itm_kb26m_archmage_2_hint
+  information_label=itm_kb26m_archmage_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,1
+  }
+  params {}
+}
+kb26m_archmage_3 {
+  category=o
+  image=heroitem_kb26_archmage_3.png
+  hint_config=object_item
+  label=itm_kb26m_archmage_3_name
+  hint=itm_kb26m_archmage_3_hint
+  information_label=itm_kb26m_archmage_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,2
+  }
+  params {}
+}
+kb26m_archmage_4 {
+  category=o
+  image=heroitem_kb26_archmage_4.png
+  hint_config=object_item
+  label=itm_kb26m_archmage_4_name
+  hint=itm_kb26m_archmage_4_hint
+  information_label=itm_kb26m_archmage_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,3
+  }
+  params {}
+}
+kb26m_berserker_1 {
+  category=o
+  image=heroitem_kb26_berserker_1.png
+  hint_config=object_item
+  label=itm_kb26m_berserker_1_name
+  hint=itm_kb26m_berserker_1_hint
+  information_label=itm_kb26m_berserker_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_berserker_2 {
+  category=o
+  image=heroitem_kb26_berserker_2.png
+  hint_config=object_item
+  label=itm_kb26m_berserker_2_name
+  hint=itm_kb26m_berserker_2_hint
+  information_label=itm_kb26m_berserker_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_berserker_3 {
+  category=o
+  image=heroitem_kb26_berserker_3.png
+  hint_config=object_item
+  label=itm_kb26m_berserker_3_name
+  hint=itm_kb26m_berserker_3_hint
+  information_label=itm_kb26m_berserker_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,2
+  }
+  params {}
+}
+kb26m_berserker_4 {
+  category=o
+  image=heroitem_kb26_berserker_4.png
+  hint_config=object_item
+  label=itm_kb26m_berserker_4_name
+  hint=itm_kb26m_berserker_4_hint
+  information_label=itm_kb26m_berserker_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,3
+  }
+  params {}
+}
+kb26m_quester_1 {
+  category=o
+  image=heroitem_kb26_quester_1.png
+  hint_config=object_item
+  label=itm_kb26m_quester_1_name
+  hint=itm_kb26m_quester_1_hint
+  information_label=itm_kb26m_quester_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,100
+  }
+  params {}
+}
+kb26m_quester_2 {
+  category=o
+  image=heroitem_kb26_quester_2.png
+  hint_config=object_item
+  label=itm_kb26m_quester_2_name
+  hint=itm_kb26m_quester_2_hint
+  information_label=itm_kb26m_quester_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,200
+  }
+  params {}
+}
+kb26m_quester_3 {
+  category=o
+  image=heroitem_kb26_quester_3.png
+  hint_config=object_item
+  label=itm_kb26m_quester_3_name
+  hint=itm_kb26m_quester_3_hint
+  information_label=itm_kb26m_quester_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,300
+  }
+  params {}
+}
+kb26m_quester_4 {
+  category=o
+  image=heroitem_kb26_quester_4.png
+  hint_config=object_item
+  label=itm_kb26m_quester_4_name
+  hint=itm_kb26m_quester_4_hint
+  information_label=itm_kb26m_quester_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,500
+  }
+  params {}
+}
+kb26m_family_man_1 {
+  category=o
+  image=heroitem_kb26_family_man_1.png
+  hint_config=object_item
+  label=itm_kb26m_family_man_1_name
+  hint=itm_kb26m_family_man_1_hint
+  information_label=itm_kb26m_family_man_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,1
+  }
+  params {}
+}
+kb26m_family_man_2 {
+  category=o
+  image=heroitem_kb26_family_man_2.png
+  hint_config=object_item
+  label=itm_kb26m_family_man_2_name
+  hint=itm_kb26m_family_man_2_hint
+  information_label=itm_kb26m_family_man_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,1
+  }
+  params {}
+}
+kb26m_family_man_3 {
+  category=o
+  image=heroitem_kb26_family_man_3.png
+  hint_config=object_item
+  label=itm_kb26m_family_man_3_name
+  hint=itm_kb26m_family_man_3_hint
+  information_label=itm_kb26m_family_man_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,2
+  }
+  params {}
+}
+kb26m_family_man_4 {
+  category=o
+  image=heroitem_kb26_family_man_4.png
+  hint_config=object_item
+  label=itm_kb26m_family_man_4_name
+  hint=itm_kb26m_family_man_4_hint
+  information_label=itm_kb26m_family_man_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,3
+  }
+  params {}
+}
+kb26m_spirit_master_1 {
+  category=o
+  image=heroitem_kb26_spirit_master_1.png
+  hint_config=object_item
+  label=itm_kb26m_spirit_master_1_name
+  hint=itm_kb26m_spirit_master_1_hint
+  information_label=itm_kb26m_spirit_master_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_spirit=count,10
+  }
+  params {}
+}
+kb26m_spirit_master_2 {
+  category=o
+  image=heroitem_kb26_spirit_master_2.png
+  hint_config=object_item
+  label=itm_kb26m_spirit_master_2_name
+  hint=itm_kb26m_spirit_master_2_hint
+  information_label=itm_kb26m_spirit_master_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_spirit=count,30
+  }
+  params {}
+}
+kb26m_spirit_master_3 {
+  category=o
+  image=heroitem_kb26_spirit_master_3.png
+  hint_config=object_item
+  label=itm_kb26m_spirit_master_3_name
+  hint=itm_kb26m_spirit_master_3_hint
+  information_label=itm_kb26m_spirit_master_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_spirit=count,50
+  }
+  params {}
+}
+kb26m_spirit_master_4 {
+  category=o
+  image=heroitem_kb26_spirit_master_4.png
+  hint_config=object_item
+  label=itm_kb26m_spirit_master_4_name
+  hint=itm_kb26m_spirit_master_4_hint
+  information_label=itm_kb26m_spirit_master_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_spirit=count,70
+  }
+  params {}
+}
+kb26m_heavy_hit_1 {
+  category=o
+  image=heroitem_kb26_heavy_hit_1.png
+  hint_config=object_item
+  label=itm_kb26m_heavy_hit_1_name
+  hint=itm_kb26m_heavy_hit_1_hint
+  information_label=itm_kb26m_heavy_hit_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_heavy_hit_2 {
+  category=o
+  image=heroitem_kb26_heavy_hit_2.png
+  hint_config=object_item
+  label=itm_kb26m_heavy_hit_2_name
+  hint=itm_kb26m_heavy_hit_2_hint
+  information_label=itm_kb26m_heavy_hit_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_heavy_hit_3 {
+  category=o
+  image=heroitem_kb26_heavy_hit_3.png
+  hint_config=object_item
+  label=itm_kb26m_heavy_hit_3_name
+  hint=itm_kb26m_heavy_hit_3_hint
+  information_label=itm_kb26m_heavy_hit_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,2
+  }
+  params {}
+}
+kb26m_heavy_hit_4 {
+  category=o
+  image=heroitem_kb26_heavy_hit_4.png
+  hint_config=object_item
+  label=itm_kb26m_heavy_hit_4_name
+  hint=itm_kb26m_heavy_hit_4_hint
+  information_label=itm_kb26m_heavy_hit_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,3
+  }
+  params {}
+}
+kb26m_great_army_1 {
+  category=o
+  image=heroitem_kb26_great_army_1.png
+  hint_config=object_item
+  label=itm_kb26m_great_army_1_name
+  hint=itm_kb26m_great_army_1_hint
+  information_label=itm_kb26m_great_army_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,200
+  }
+  params {}
+}
+kb26m_great_army_2 {
+  category=o
+  image=heroitem_kb26_great_army_2.png
+  hint_config=object_item
+  label=itm_kb26m_great_army_2_name
+  hint=itm_kb26m_great_army_2_hint
+  information_label=itm_kb26m_great_army_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,500
+  }
+  params {}
+}
+kb26m_great_army_3 {
+  category=o
+  image=heroitem_kb26_great_army_3.png
+  hint_config=object_item
+  label=itm_kb26m_great_army_3_name
+  hint=itm_kb26m_great_army_3_hint
+  information_label=itm_kb26m_great_army_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,1000
+  }
+  params {}
+}
+kb26m_great_army_4 {
+  category=o
+  image=heroitem_kb26_great_army_4.png
+  hint_config=object_item
+  label=itm_kb26m_great_army_4_name
+  hint=itm_kb26m_great_army_4_hint
+  information_label=itm_kb26m_great_army_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,1800
+  }
+  params {}
+}
+kb26m_exterminator_1 {
+  category=o
+  image=heroitem_kb26_exterminator_1.png
+  hint_config=object_item
+  label=itm_kb26m_exterminator_1_name
+  hint=itm_kb26m_exterminator_1_hint
+  information_label=itm_kb26m_exterminator_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_exterminator_2 {
+  category=o
+  image=heroitem_kb26_exterminator_2.png
+  hint_config=object_item
+  label=itm_kb26m_exterminator_2_name
+  hint=itm_kb26m_exterminator_2_hint
+  information_label=itm_kb26m_exterminator_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_exterminator_3 {
+  category=o
+  image=heroitem_kb26_exterminator_3.png
+  hint_config=object_item
+  label=itm_kb26m_exterminator_3_name
+  hint=itm_kb26m_exterminator_3_hint
+  information_label=itm_kb26m_exterminator_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,2
+  }
+  params {}
+}
+kb26m_exterminator_4 {
+  category=o
+  image=heroitem_kb26_exterminator_4.png
+  hint_config=object_item
+  label=itm_kb26m_exterminator_4_name
+  hint=itm_kb26m_exterminator_4_hint
+  information_label=itm_kb26m_exterminator_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,3
+  }
+  params {}
+}
+kb26m_boss_hunter_1 {
+  category=o
+  image=heroitem_kb26_boss_hunter_1.png
+  hint_config=object_item
+  label=itm_kb26m_boss_hunter_1_name
+  hint=itm_kb26m_boss_hunter_1_hint
+  information_label=itm_kb26m_boss_hunter_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,1
+  }
+  params {}
+}
+kb26m_boss_hunter_2 {
+  category=o
+  image=heroitem_kb26_boss_hunter_2.png
+  hint_config=object_item
+  label=itm_kb26m_boss_hunter_2_name
+  hint=itm_kb26m_boss_hunter_2_hint
+  information_label=itm_kb26m_boss_hunter_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,1
+  }
+  params {}
+}
+kb26m_boss_hunter_3 {
+  category=o
+  image=heroitem_kb26_boss_hunter_3.png
+  hint_config=object_item
+  label=itm_kb26m_boss_hunter_3_name
+  hint=itm_kb26m_boss_hunter_3_hint
+  information_label=itm_kb26m_boss_hunter_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,2
+  }
+  params {}
+}
+kb26m_boss_hunter_4 {
+  category=o
+  image=heroitem_kb26_boss_hunter_4.png
+  hint_config=object_item
+  label=itm_kb26m_boss_hunter_4_name
+  hint=itm_kb26m_boss_hunter_4_hint
+  information_label=itm_kb26m_boss_hunter_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,3
+  }
+  params {}
+}
+kb26m_veteran_1 {
+  category=o
+  image=heroitem_kb26_veteran_1.png
+  hint_config=object_item
+  label=itm_kb26m_veteran_1_name
+  hint=itm_kb26m_veteran_1_hint
+  information_label=itm_kb26m_veteran_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,1
+  }
+  params {}
+}
+kb26m_veteran_2 {
+  category=o
+  image=heroitem_kb26_veteran_2.png
+  hint_config=object_item
+  label=itm_kb26m_veteran_2_name
+  hint=itm_kb26m_veteran_2_hint
+  information_label=itm_kb26m_veteran_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,1
+  }
+  params {}
+}
+kb26m_veteran_3 {
+  category=o
+  image=heroitem_kb26_veteran_3.png
+  hint_config=object_item
+  label=itm_kb26m_veteran_3_name
+  hint=itm_kb26m_veteran_3_hint
+  information_label=itm_kb26m_veteran_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,2
+  }
+  params {}
+}
+kb26m_veteran_4 {
+  category=o
+  image=heroitem_kb26_veteran_4.png
+  hint_config=object_item
+  label=itm_kb26m_veteran_4_name
+  hint=itm_kb26m_veteran_4_hint
+  information_label=itm_kb26m_veteran_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,3
+  }
+  params {}
+}
+kb26m_enemy_of_all_1 {
+  category=o
+  image=heroitem_kb26_enemy_of_all_1.png
+  hint_config=object_item
+  label=itm_kb26m_enemy_of_all_1_name
+  hint=itm_kb26m_enemy_of_all_1_hint
+  information_label=itm_kb26m_enemy_of_all_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_enemy_of_all_2 {
+  category=o
+  image=heroitem_kb26_enemy_of_all_2.png
+  hint_config=object_item
+  label=itm_kb26m_enemy_of_all_2_name
+  hint=itm_kb26m_enemy_of_all_2_hint
+  information_label=itm_kb26m_enemy_of_all_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_enemy_of_all_3 {
+  category=o
+  image=heroitem_kb26_enemy_of_all_3.png
+  hint_config=object_item
+  label=itm_kb26m_enemy_of_all_3_name
+  hint=itm_kb26m_enemy_of_all_3_hint
+  information_label=itm_kb26m_enemy_of_all_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,2
+  }
+  params {}
+}
+kb26m_enemy_of_all_4 {
+  category=o
+  image=heroitem_kb26_enemy_of_all_4.png
+  hint_config=object_item
+  label=itm_kb26m_enemy_of_all_4_name
+  hint=itm_kb26m_enemy_of_all_4_hint
+  information_label=itm_kb26m_enemy_of_all_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,3
+  }
+  params {}
+}
+kb26m_high_mage_1 {
+  category=o
+  image=heroitem_kb26_high_mage_1.png
+  hint_config=object_item
+  label=itm_kb26m_high_mage_1_name
+  hint=itm_kb26m_high_mage_1_hint
+  information_label=itm_kb26m_high_mage_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,1
+  }
+  params {}
+}
+kb26m_high_mage_2 {
+  category=o
+  image=heroitem_kb26_high_mage_2.png
+  hint_config=object_item
+  label=itm_kb26m_high_mage_2_name
+  hint=itm_kb26m_high_mage_2_hint
+  information_label=itm_kb26m_high_mage_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,1
+  }
+  params {}
+}
+kb26m_high_mage_3 {
+  category=o
+  image=heroitem_kb26_high_mage_3.png
+  hint_config=object_item
+  label=itm_kb26m_high_mage_3_name
+  hint=itm_kb26m_high_mage_3_hint
+  information_label=itm_kb26m_high_mage_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,2
+  }
+  params {}
+}
+kb26m_high_mage_4 {
+  category=o
+  image=heroitem_kb26_high_mage_4.png
+  hint_config=object_item
+  label=itm_kb26m_high_mage_4_name
+  hint=itm_kb26m_high_mage_4_hint
+  information_label=itm_kb26m_high_mage_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,3
+  }
+  params {}
+}
+kb26m_no_book_1 {
+  category=o
+  image=heroitem_kb26_no_book_1.png
+  hint_config=object_item
+  label=itm_kb26m_no_book_1_name
+  hint=itm_kb26m_no_book_1_hint
+  information_label=itm_kb26m_no_book_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_no_book_2 {
+  category=o
+  image=heroitem_kb26_no_book_2.png
+  hint_config=object_item
+  label=itm_kb26m_no_book_2_name
+  hint=itm_kb26m_no_book_2_hint
+  information_label=itm_kb26m_no_book_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_no_book_3 {
+  category=o
+  image=heroitem_kb26_no_book_3.png
+  hint_config=object_item
+  label=itm_kb26m_no_book_3_name
+  hint=itm_kb26m_no_book_3_hint
+  information_label=itm_kb26m_no_book_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,2
+  }
+  params {}
+}
+kb26m_no_book_4 {
+  category=o
+  image=heroitem_kb26_no_book_4.png
+  hint_config=object_item
+  label=itm_kb26m_no_book_4_name
+  hint=itm_kb26m_no_book_4_hint
+  information_label=itm_kb26m_no_book_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,3
+  }
+  params {}
+}
+kb26m_flawless_1 {
+  category=o
+  image=heroitem_kb26_flawless_1.png
+  hint_config=object_item
+  label=itm_kb26m_flawless_1_name
+  hint=itm_kb26m_flawless_1_hint
+  information_label=itm_kb26m_flawless_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,1
+  }
+  params {}
+}
+kb26m_flawless_2 {
+  category=o
+  image=heroitem_kb26_flawless_2.png
+  hint_config=object_item
+  label=itm_kb26m_flawless_2_name
+  hint=itm_kb26m_flawless_2_hint
+  information_label=itm_kb26m_flawless_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,1
+  }
+  params {}
+}
+kb26m_flawless_3 {
+  category=o
+  image=heroitem_kb26_flawless_3.png
+  hint_config=object_item
+  label=itm_kb26m_flawless_3_name
+  hint=itm_kb26m_flawless_3_hint
+  information_label=itm_kb26m_flawless_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,2
+  }
+  params {}
+}
+kb26m_flawless_4 {
+  category=o
+  image=heroitem_kb26_flawless_4.png
+  hint_config=object_item
+  label=itm_kb26m_flawless_4_name
+  hint=itm_kb26m_flawless_4_hint
+  information_label=itm_kb26m_flawless_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,3
+  }
+  params {}
+}
+kb26m_hero_slayer_1 {
+  category=o
+  image=heroitem_kb26_hero_slayer_1.png
+  hint_config=object_item
+  label=itm_kb26m_hero_slayer_1_name
+  hint=itm_kb26m_hero_slayer_1_hint
+  information_label=itm_kb26m_hero_slayer_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_hero_slayer_2 {
+  category=o
+  image=heroitem_kb26_hero_slayer_2.png
+  hint_config=object_item
+  label=itm_kb26m_hero_slayer_2_name
+  hint=itm_kb26m_hero_slayer_2_hint
+  information_label=itm_kb26m_hero_slayer_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_hero_slayer_3 {
+  category=o
+  image=heroitem_kb26_hero_slayer_3.png
+  hint_config=object_item
+  label=itm_kb26m_hero_slayer_3_name
+  hint=itm_kb26m_hero_slayer_3_hint
+  information_label=itm_kb26m_hero_slayer_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,2
+  }
+  params {}
+}
+kb26m_hero_slayer_4 {
+  category=o
+  image=heroitem_kb26_hero_slayer_4.png
+  hint_config=object_item
+  label=itm_kb26m_hero_slayer_4_name
+  hint=itm_kb26m_hero_slayer_4_hint
+  information_label=itm_kb26m_hero_slayer_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,3
+  }
+  params {}
+}
+kb26m_treasure_hunter_1 {
+  category=o
+  image=heroitem_kb26_treasure_hunter_1.png
+  hint_config=object_item
+  label=itm_kb26m_treasure_hunter_1_name
+  hint=itm_kb26m_treasure_hunter_1_hint
+  information_label=itm_kb26m_treasure_hunter_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,100
+  }
+  params {}
+}
+kb26m_treasure_hunter_2 {
+  category=o
+  image=heroitem_kb26_treasure_hunter_2.png
+  hint_config=object_item
+  label=itm_kb26m_treasure_hunter_2_name
+  hint=itm_kb26m_treasure_hunter_2_hint
+  information_label=itm_kb26m_treasure_hunter_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,200
+  }
+  params {}
+}
+kb26m_treasure_hunter_3 {
+  category=o
+  image=heroitem_kb26_treasure_hunter_3.png
+  hint_config=object_item
+  label=itm_kb26m_treasure_hunter_3_name
+  hint=itm_kb26m_treasure_hunter_3_hint
+  information_label=itm_kb26m_treasure_hunter_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,300
+  }
+  params {}
+}
+kb26m_treasure_hunter_4 {
+  category=o
+  image=heroitem_kb26_treasure_hunter_4.png
+  hint_config=object_item
+  label=itm_kb26m_treasure_hunter_4_name
+  hint=itm_kb26m_treasure_hunter_4_hint
+  information_label=itm_kb26m_treasure_hunter_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,500
+  }
+  params {}
+}
+kb26m_crystal_collector_1 {
+  category=o
+  image=heroitem_kb26_crystal_collector_1.png
+  hint_config=object_item
+  label=itm_kb26m_crystal_collector_1_name
+  hint=itm_kb26m_crystal_collector_1_hint
+  information_label=itm_kb26m_crystal_collector_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,1
+  }
+  params {}
+}
+kb26m_crystal_collector_2 {
+  category=o
+  image=heroitem_kb26_crystal_collector_2.png
+  hint_config=object_item
+  label=itm_kb26m_crystal_collector_2_name
+  hint=itm_kb26m_crystal_collector_2_hint
+  information_label=itm_kb26m_crystal_collector_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,1
+  }
+  params {}
+}
+kb26m_crystal_collector_3 {
+  category=o
+  image=heroitem_kb26_crystal_collector_3.png
+  hint_config=object_item
+  label=itm_kb26m_crystal_collector_3_name
+  hint=itm_kb26m_crystal_collector_3_hint
+  information_label=itm_kb26m_crystal_collector_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,2
+  }
+  params {}
+}
+kb26m_crystal_collector_4 {
+  category=o
+  image=heroitem_kb26_crystal_collector_4.png
+  hint_config=object_item
+  label=itm_kb26m_crystal_collector_4_name
+  hint=itm_kb26m_crystal_collector_4_hint
+  information_label=itm_kb26m_crystal_collector_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,3
+  }
+  params {}
+}
+kb26m_rune_master_1 {
+  category=o
+  image=heroitem_kb26_rune_master_1.png
+  hint_config=object_item
+  label=itm_kb26m_rune_master_1_name
+  hint=itm_kb26m_rune_master_1_hint
+  information_label=itm_kb26m_rune_master_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,1
+  }
+  params {}
+}
+kb26m_rune_master_2 {
+  category=o
+  image=heroitem_kb26_rune_master_2.png
+  hint_config=object_item
+  label=itm_kb26m_rune_master_2_name
+  hint=itm_kb26m_rune_master_2_hint
+  information_label=itm_kb26m_rune_master_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,1
+  }
+  params {}
+}
+kb26m_rune_master_3 {
+  category=o
+  image=heroitem_kb26_rune_master_3.png
+  hint_config=object_item
+  label=itm_kb26m_rune_master_3_name
+  hint=itm_kb26m_rune_master_3_hint
+  information_label=itm_kb26m_rune_master_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,2
+  }
+  params {}
+}
+kb26m_rune_master_4 {
+  category=o
+  image=heroitem_kb26_rune_master_4.png
+  hint_config=object_item
+  label=itm_kb26m_rune_master_4_name
+  hint=itm_kb26m_rune_master_4_hint
+  information_label=itm_kb26m_rune_master_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,3
+  }
+  params {}
+}
+kb26m_spirit_lord_1 {
+  category=o
+  image=heroitem_kb26_spirit_lord_1.png
+  hint_config=object_item
+  label=itm_kb26m_spirit_lord_1_name
+  hint=itm_kb26m_spirit_lord_1_hint
+  information_label=itm_kb26m_spirit_lord_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_spirit=count,10
+  }
+  params {}
+}
+kb26m_spirit_lord_2 {
+  category=o
+  image=heroitem_kb26_spirit_lord_2.png
+  hint_config=object_item
+  label=itm_kb26m_spirit_lord_2_name
+  hint=itm_kb26m_spirit_lord_2_hint
+  information_label=itm_kb26m_spirit_lord_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_spirit=count,30
+  }
+  params {}
+}
+kb26m_spirit_lord_3 {
+  category=o
+  image=heroitem_kb26_spirit_lord_3.png
+  hint_config=object_item
+  label=itm_kb26m_spirit_lord_3_name
+  hint=itm_kb26m_spirit_lord_3_hint
+  information_label=itm_kb26m_spirit_lord_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_spirit=count,50
+  }
+  params {}
+}
+kb26m_spirit_lord_4 {
+  category=o
+  image=heroitem_kb26_spirit_lord_4.png
+  hint_config=object_item
+  label=itm_kb26m_spirit_lord_4_name
+  hint=itm_kb26m_spirit_lord_4_hint
+  information_label=itm_kb26m_spirit_lord_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_spirit=count,70
+  }
+  params {}
+}
+kb26m_item_tamer_1 {
+  category=o
+  image=heroitem_kb26_item_tamer_1.png
+  hint_config=object_item
+  label=itm_kb26m_item_tamer_1_name
+  hint=itm_kb26m_item_tamer_1_hint
+  information_label=itm_kb26m_item_tamer_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,1
+  }
+  params {}
+}
+kb26m_item_tamer_2 {
+  category=o
+  image=heroitem_kb26_item_tamer_2.png
+  hint_config=object_item
+  label=itm_kb26m_item_tamer_2_name
+  hint=itm_kb26m_item_tamer_2_hint
+  information_label=itm_kb26m_item_tamer_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,1
+  }
+  params {}
+}
+kb26m_item_tamer_3 {
+  category=o
+  image=heroitem_kb26_item_tamer_3.png
+  hint_config=object_item
+  label=itm_kb26m_item_tamer_3_name
+  hint=itm_kb26m_item_tamer_3_hint
+  information_label=itm_kb26m_item_tamer_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,2
+  }
+  params {}
+}
+kb26m_item_tamer_4 {
+  category=o
+  image=heroitem_kb26_item_tamer_4.png
+  hint_config=object_item
+  label=itm_kb26m_item_tamer_4_name
+  hint=itm_kb26m_item_tamer_4_hint
+  information_label=itm_kb26m_item_tamer_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,3
+  }
+  params {}
+}
+kb26m_quick_win_1 {
+  category=o
+  image=heroitem_kb26_quick_win_1.png
+  hint_config=object_item
+  label=itm_kb26m_quick_win_1_name
+  hint=itm_kb26m_quick_win_1_hint
+  information_label=itm_kb26m_quick_win_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_quick_win_2 {
+  category=o
+  image=heroitem_kb26_quick_win_2.png
+  hint_config=object_item
+  label=itm_kb26m_quick_win_2_name
+  hint=itm_kb26m_quick_win_2_hint
+  information_label=itm_kb26m_quick_win_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_quick_win_3 {
+  category=o
+  image=heroitem_kb26_quick_win_3.png
+  hint_config=object_item
+  label=itm_kb26m_quick_win_3_name
+  hint=itm_kb26m_quick_win_3_hint
+  information_label=itm_kb26m_quick_win_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,2
+  }
+  params {}
+}
+kb26m_quick_win_4 {
+  category=o
+  image=heroitem_kb26_quick_win_4.png
+  hint_config=object_item
+  label=itm_kb26m_quick_win_4_name
+  hint=itm_kb26m_quick_win_4_hint
+  information_label=itm_kb26m_quick_win_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,3
+  }
+  params {}
+}
+kb26m_buyer_1 {
+  category=o
+  image=heroitem_kb26_buyer_1.png
+  hint_config=object_item
+  label=itm_kb26m_buyer_1_name
+  hint=itm_kb26m_buyer_1_hint
+  information_label=itm_kb26m_buyer_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,100
+  }
+  params {}
+}
+kb26m_buyer_2 {
+  category=o
+  image=heroitem_kb26_buyer_2.png
+  hint_config=object_item
+  label=itm_kb26m_buyer_2_name
+  hint=itm_kb26m_buyer_2_hint
+  information_label=itm_kb26m_buyer_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,200
+  }
+  params {}
+}
+kb26m_buyer_3 {
+  category=o
+  image=heroitem_kb26_buyer_3.png
+  hint_config=object_item
+  label=itm_kb26m_buyer_3_name
+  hint=itm_kb26m_buyer_3_hint
+  information_label=itm_kb26m_buyer_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,300
+  }
+  params {}
+}
+kb26m_buyer_4 {
+  category=o
+  image=heroitem_kb26_buyer_4.png
+  hint_config=object_item
+  label=itm_kb26m_buyer_4_name
+  hint=itm_kb26m_buyer_4_hint
+  information_label=itm_kb26m_buyer_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,500
+  }
+  params {}
+}
+kb26m_bookworm_1 {
+  category=o
+  image=heroitem_kb26_bookworm_1.png
+  hint_config=object_item
+  label=itm_kb26m_bookworm_1_name
+  hint=itm_kb26m_bookworm_1_hint
+  information_label=itm_kb26m_bookworm_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,1
+  }
+  params {}
+}
+kb26m_bookworm_2 {
+  category=o
+  image=heroitem_kb26_bookworm_2.png
+  hint_config=object_item
+  label=itm_kb26m_bookworm_2_name
+  hint=itm_kb26m_bookworm_2_hint
+  information_label=itm_kb26m_bookworm_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,1
+  }
+  params {}
+}
+kb26m_bookworm_3 {
+  category=o
+  image=heroitem_kb26_bookworm_3.png
+  hint_config=object_item
+  label=itm_kb26m_bookworm_3_name
+  hint=itm_kb26m_bookworm_3_hint
+  information_label=itm_kb26m_bookworm_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,2
+  }
+  params {}
+}
+kb26m_bookworm_4 {
+  category=o
+  image=heroitem_kb26_bookworm_4.png
+  hint_config=object_item
+  label=itm_kb26m_bookworm_4_name
+  hint=itm_kb26m_bookworm_4_hint
+  information_label=itm_kb26m_bookworm_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    intellect=count,3
+  }
+  params {}
+}
+kb26m_collector_1 {
+  category=o
+  image=heroitem_kb26_collector_1.png
+  hint_config=object_item
+  label=itm_kb26m_collector_1_name
+  hint=itm_kb26m_collector_1_hint
+  information_label=itm_kb26m_collector_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,1
+  }
+  params {}
+}
+kb26m_collector_2 {
+  category=o
+  image=heroitem_kb26_collector_2.png
+  hint_config=object_item
+  label=itm_kb26m_collector_2_name
+  hint=itm_kb26m_collector_2_hint
+  information_label=itm_kb26m_collector_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,1
+  }
+  params {}
+}
+kb26m_collector_3 {
+  category=o
+  image=heroitem_kb26_collector_3.png
+  hint_config=object_item
+  label=itm_kb26m_collector_3_name
+  hint=itm_kb26m_collector_3_hint
+  information_label=itm_kb26m_collector_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,2
+  }
+  params {}
+}
+kb26m_collector_4 {
+  category=o
+  image=heroitem_kb26_collector_4.png
+  hint_config=object_item
+  label=itm_kb26m_collector_4_name
+  hint=itm_kb26m_collector_4_hint
+  information_label=itm_kb26m_collector_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    defense=count,3
+  }
+  params {}
+}
+kb26m_undead_bane_1 {
+  category=o
+  image=heroitem_kb26_undead_bane_1.png
+  hint_config=object_item
+  label=itm_kb26m_undead_bane_1_name
+  hint=itm_kb26m_undead_bane_1_hint
+  information_label=itm_kb26m_undead_bane_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_undead_bane_2 {
+  category=o
+  image=heroitem_kb26_undead_bane_2.png
+  hint_config=object_item
+  label=itm_kb26m_undead_bane_2_name
+  hint=itm_kb26m_undead_bane_2_hint
+  information_label=itm_kb26m_undead_bane_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,1
+  }
+  params {}
+}
+kb26m_undead_bane_3 {
+  category=o
+  image=heroitem_kb26_undead_bane_3.png
+  hint_config=object_item
+  label=itm_kb26m_undead_bane_3_name
+  hint=itm_kb26m_undead_bane_3_hint
+  information_label=itm_kb26m_undead_bane_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,2
+  }
+  params {}
+}
+kb26m_undead_bane_4 {
+  category=o
+  image=heroitem_kb26_undead_bane_4.png
+  hint_config=object_item
+  label=itm_kb26m_undead_bane_4_name
+  hint=itm_kb26m_undead_bane_4_hint
+  information_label=itm_kb26m_undead_bane_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    attack=count,3
+  }
+  params {}
+}
+kb26m_general_1 {
+  category=o
+  image=heroitem_kb26_general_1.png
+  hint_config=object_item
+  label=itm_kb26m_general_1_name
+  hint=itm_kb26m_general_1_hint
+  information_label=itm_kb26m_general_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,200
+  }
+  params {}
+}
+kb26m_general_2 {
+  category=o
+  image=heroitem_kb26_general_2.png
+  hint_config=object_item
+  label=itm_kb26m_general_2_name
+  hint=itm_kb26m_general_2_hint
+  information_label=itm_kb26m_general_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,500
+  }
+  params {}
+}
+kb26m_general_3 {
+  category=o
+  image=heroitem_kb26_general_3.png
+  hint_config=object_item
+  label=itm_kb26m_general_3_name
+  hint=itm_kb26m_general_3_hint
+  information_label=itm_kb26m_general_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,1000
+  }
+  params {}
+}
+kb26m_general_4 {
+  category=o
+  image=heroitem_kb26_general_4.png
+  hint_config=object_item
+  label=itm_kb26m_general_4_name
+  hint=itm_kb26m_general_4_hint
+  information_label=itm_kb26m_general_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    leadership=count,1800
+  }
+  params {}
+}
+kb26m_spirit_smasher_1 {
+  category=o
+  image=heroitem_kb26_spirit_smasher_1.png
+  hint_config=object_item
+  label=itm_kb26m_spirit_smasher_1_name
+  hint=itm_kb26m_spirit_smasher_1_hint
+  information_label=itm_kb26m_spirit_smasher_1_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_spirit=count,10
+  }
+  params {}
+}
+kb26m_spirit_smasher_2 {
+  category=o
+  image=heroitem_kb26_spirit_smasher_2.png
+  hint_config=object_item
+  label=itm_kb26m_spirit_smasher_2_name
+  hint=itm_kb26m_spirit_smasher_2_hint
+  information_label=itm_kb26m_spirit_smasher_2_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_spirit=count,30
+  }
+  params {}
+}
+kb26m_spirit_smasher_3 {
+  category=o
+  image=heroitem_kb26_spirit_smasher_3.png
+  hint_config=object_item
+  label=itm_kb26m_spirit_smasher_3_name
+  hint=itm_kb26m_spirit_smasher_3_hint
+  information_label=itm_kb26m_spirit_smasher_3_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_spirit=count,50
+  }
+  params {}
+}
+kb26m_spirit_smasher_4 {
+  category=o
+  image=heroitem_kb26_spirit_smasher_4.png
+  hint_config=object_item
+  label=itm_kb26m_spirit_smasher_4_name
+  hint=itm_kb26m_spirit_smasher_4_hint
+  information_label=itm_kb26m_spirit_smasher_4_info
+  maphint=
+  mapinfo=
+  price=0
+  maxcount=0
+  level=1
+  race=neutral
+  use {}
+  propbits=mslot
+  mods {
+    sp_addexp_spirit=count,70
+  }
+  params {}
+}

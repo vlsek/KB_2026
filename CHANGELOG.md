@@ -157,6 +157,13 @@ WORKLOG - подробный хендофф (что не доделано, чт�
 | Claude (координатор) | планы, документы, сравнение игр | `MEDALS_DESIGN`, `KBMASTER_PLAN`, `LEGEND_OFFICIAL_ACHIEVEMENTS`, `TEXTURES_UPSCALE`, `docs/reports` |
 
 ## Лента
+### 2026-11-29 · Агент 4 (форматы / перенос контента) · внесён пакет агента 1, проверка установщиков, медальная цепочка
+- Новое: в репозиторий внесён архив агента 1 (`KB_repo_updates_agent1`): `mods/medals-grid30`, `achievements-30`, `magic-inventory`, `universal-medal-slots`, `medal-icons` (скрипты и тексты), `docs/medals_30.csv`, `MEDALS_FINAL_DRAFT.md`, `TODO_FOR_REPO_AGENT.md`. `tools/Install-Medals.ps1` / `Uninstall-Medals.ps1` - вся цепочка (слоты -> сетка -> [universal] -> [magic] -> ach-lua -> achievements-30) одной командой с остановкой на первой ошибке. `medal-slots` расширен до `-Count 30` (слоты до 42, поэтапное наращивание).
+- Проверено: все установщики и откаты агента 1 впервые **запущены** в PowerShell 7 на копиях реальных `hero.txt`/`config.txt`/`items.txt`/`logic_hero.lua`/`forms.txt` Legend (у агента 1 PowerShell не было): установка, повтор, откат в обратном порядке, содержимое файлов после отката совпадает с исходным; `logic_hero.lua` после всех установок проходит проверку синтаксиса Lua. Исправлено: `achievements-30` падал, если после `kb2026_check_ach` в файле нет другой функции (конец = конец файла); `medals-grid30` менял файлы и только потом падал на отсутствующих `slot_locked` - теперь проверка в начале, до изменений.
+- Изменено у других: `.gitignore` (картинки на родной графике WotN не коммитим - репозиторий **публичный**); `mods/medal-slots/install.ps1` (диапазон 6..30, убрана кириллица в сообщении).
+- Важно знать другим: (1) `mods/ach-permanent-test/install_ui_panel_probe.ps1` и `install_rank_token.ps1` содержат не-ASCII - правило `AGENTS.md` нарушено, у владельца PowerShell на этом ломается (исправить автору). (2) Из репозитория медальные иконки/атлас/`slot_locked` собрать нельзя без PNG из WotN (`tools/extract_png.ps1` + `mods/medal-icons/build_medal_icons.py`); у владельца готовые файлы в архиве агента 1. (3) Установщики правят loose-файлы и ломаются при установленном KBMaster (`docs/KBMASTER_PLAN.md`). (4) Главный риск цепочки: движок может не принять слоты с номерами 19..72.
+- Нужно от владельца: T-32.
+
 ### 2026-11-27 · Claude (координация) · автоматические медали и диагностика APIDUMP
 - Новое: Issue #13; `docs/MEDALS_DESIGN.md` фиксирует цель 19 семейств, автоматическое размещение в закреплённый паз, замену ранга и бонуса без накопления; `mods/lua-api-dump/payload/apidump.lua` теперь сообщает ошибки открытия/записи/закрытия вместо ложного успеха.
 - Изменено у других: `OWNER_TODO.md` обновлён по ответам владельца Q-01/Q-02/Q-06/Q-09/Q-10.

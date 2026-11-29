@@ -1,0 +1,8 @@
+TEST (new game, 3360x945). Tell me for each line: yes / no / what you see.
+1. Game starts, no crash. Hero window opens, in the middle of the screen.
+2. Right of the hero window: a tall panel with 30 slots (3 columns x 10 rows), empty slots show a dim "not received" medal picture.
+3. Hover a slot: tooltip with the medal name, condition and ranks.
+4. Open 3 chests (or boxes) on the map: a DEBUG box appears with counters "family=value" (nil = counter name not found). Send a screenshot of the first box.
+5. Cast any spell in a battle, then open a chest: message "Achievement: ..." and a medal in the backpack?
+6. Can you drag that medal into a slot of the panel? Into a slot far down the list (rows 7-10 = slots 19..30 and above 18)?
+If the game crashes on start or the hero window is broken: .\Uninstall-Medals.ps1 -GameDir "..." and re-install with -Count 18.

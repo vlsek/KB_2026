@@ -1,13 +1,13 @@
 # KB_2026 medal-slots (agent 4): formal version of the "mslot" slot type that the owner confirmed in the game.
 # Adds a slot type "mslot" (propbits bit 0x1000000) and N extra hero slots 13..(12+N) of that type, for all 3 hero classes.
 # A medal item must have  propbits=mslot  (see mods\medal-slots-test items). Only such items fit these slots.
-# Usage:  .\install.ps1 -GameDir "C:\Path\To\KB The Legend EE" [-Count 18]      (Count 6..18, default 18)
+# Usage:  .\install.ps1 -GameDir "C:\Path\To\KB The Legend EE" [-Count 18]      (Count 6..30, default 18; slots 13..(12+Count), max 42)
 # Backups: config.txt / hero.txt / rus_hero.lng with .kb2026ms.bak. Undo: .\uninstall.ps1 -GameDir ...
 #   -TestMedals  also adds 3 test medals (propbits=mslot, icon of the quest medal) to the start backpack of a NEW game.
-# NOTE: slots 13..18 were proven in the game by the owner; slots 19..30 are NEW and untested (use -Count 6 to stay on the proven set).
+# NOTE: slots 13..18 were proven in the game by the owner; slots 19..42 are NEW and untested (use -Count 6 to stay on the proven set).
 param(
   [Parameter(Mandatory=$true)][string]$GameDir,
-  [ValidateRange(6,18)][int]$Count = 18,
+  [ValidateRange(6,30)][int]$Count = 18,
   [switch]$TestMedals
 )
 $ErrorActionPreference = 'Stop'
@@ -27,22 +27,18 @@ $needCfg = -not ($cs -match '(?m)^\s*mslot=')
 if ($needCfg -and -not ($cs -match '(?m)^\s*artefact=0x800000\r?$')) { throw 'config.txt: line artefact=0x800000 not found - different version, nothing changed.' }
 $lastSlot = 12 + $Count
 $nl = [Environment]::NewLine
-$oldSixComplete = $true
-for ($i = 13; $i -le 18; $i++) {
-  if ([regex]::Matches($hs, "(?m)^[ \t]*$i=mslot(?:\r?)[ \t]*$").Count -ne 3) { $oldSixComplete = $false }
-}
-$targetComplete = $true
-for ($i = 13; $i -le $lastSlot; $i++) {
-  if ([regex]::Matches($hs, "(?m)^[ \t]*$i=mslot(?:\r?)[ \t]*$").Count -ne 3) { $targetComplete = $false }
-}
-$hasAnySlots = [regex]::IsMatch($hs, '(?m)^[ \t]*(?:1[3-9]|2[0-9]|30)=mslot(?:\r?)[ \t]*$')
-$hasAnyExtended = [regex]::IsMatch($hs, '(?m)^[ \t]*19=mslot(?:\r?)[ \t]*$')
+function SlotCount([int]$n) { return [regex]::Matches($hs, "(?m)^[ \t]*$n=mslot(?:\r?)[ \t]*$").Count }
+$haveMax = 12
+for ($i = 13; $i -le 42; $i++) { if ((SlotCount $i) -eq 3) { $haveMax = $i } else { break } }
+$beyond = $false
+for ($i = $haveMax + 1; $i -le 42; $i++) { if ((SlotCount $i) -gt 0) { $beyond = $true } }
+$targetComplete = ($haveMax -ge $lastSlot) -and (-not $beyond -or $haveMax -ge $lastSlot)
 $correctMslotBg = [regex]::IsMatch($hs, '(?m)^[ \t]*mslot=inventory_slot_bg\d+\.png/hero_slot_mslot(?:\r?)[ \t]*$')
 $needHero = -not $targetComplete -or -not $correctMslotBg
 if ($needHero) {
   if ([regex]::Matches($hs, '(?m)^[ \t]*8=artefact(?:\r?)[ \t]*$').Count -ne 3) { throw 'hero.txt: expected 3 class blocks with 8=artefact - nothing changed.' }
   if ([regex]::Matches($hs, '(?m)^[ \t]*artefact=inventory_slot_bg\d+\.png/hero_slot_artefact(?:\r?)[ \t]*$').Count -ne 1) { throw 'hero.txt: slot_bgs line for artefact not found - nothing changed.' }
-  if (-not $targetComplete -and $hasAnySlots -and -not ($oldSixComplete -and -not $hasAnyExtended)) { throw 'hero.txt: partial medal slot set found; refusing to duplicate entries.' }
+  if (-not $targetComplete -and $beyond) { throw 'hero.txt: partial or non-contiguous medal slot set found; refusing to duplicate entries.' }
 }
 function Backup($path) { $bak = "$path.kb2026ms.bak"; if (-not (Test-Path $bak)) { Copy-Item $path $bak; Write-Host "backup: $bak" } }
 
@@ -57,14 +53,13 @@ if ($needCfg) {
 if ($needHero) {
   Backup $hero
   if (-not $targetComplete) {
-    if ($oldSixComplete -and -not $hasAnyExtended) {
-      $ins = ''
-      for ($i = 19; $i -le $lastSlot; $i++) { $ins += "      $i=mslot$nl" }
-      $pat = '(?m)^([ \t]*18=mslot)(?:\r?)[ \t]*$'
-      if ([regex]::Matches($hs, $pat).Count -ne 3) { throw 'hero.txt: expected 3 slot-18 lines; nothing changed.' }
+    $ins = ''
+    if ($haveMax -ge 13) {
+      for ($i = $haveMax + 1; $i -le $lastSlot; $i++) { $ins += "      $i=mslot$nl" }
+      $pat = '(?m)^([ \t]*' + $haveMax + '=mslot)(?:\r?)[ \t]*$'
+      if ([regex]::Matches($hs, $pat).Count -ne 3) { throw "hero.txt: expected 3 slot-$haveMax lines; nothing changed." }
       $hs = [regex]::Replace($hs, $pat, ('$1' + $nl + $ins.TrimEnd([char[]]@([char]13,[char]10))), 3)
     } else {
-      $ins = ''
       for ($i = 13; $i -le $lastSlot; $i++) { $ins += "      $i=mslot$nl" }
       $hs = [regex]::Replace($hs, '(?m)^([ \t]*8=artefact)(?:\r?)[ \t]*$', ('$1' + $nl + $ins.TrimEnd([char[]]@([char]13,[char]10))), 3)
     }
@@ -89,7 +84,7 @@ if (-not ($lt -match '(?m)^hero_slot_mslot=')) {
   $txt = "hero_slot_mslot=" + [string]::Join('', [char[]](0x41C,0x435,0x434,0x430,0x43B,0x44C))
   $add = [Text.Encoding]::Unicode.GetBytes($nl + $MB + $nl + $txt + $nl + $ME + $nl)
   $fs = [IO.File]::Open($lng,'Append'); $fs.Write($add,0,$add.Length); $fs.Close()
-  Write-Host 'rus_hero.lng: hero_slot_mslot=Медаль added'
+  Write-Host 'rus_hero.lng: hero_slot_mslot added'
 } else { Write-Host 'rus_hero.lng: medal slot tooltip already present' }
 
 # 4) optional: 3 test medals with propbits=mslot (so the slots can be tried right away)
