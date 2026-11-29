@@ -4,23 +4,38 @@
 #   Options:  -Count 30 (slots 13..42, default)   -Count 18 (slots 13..30; use if 30 does not work)
 #             -Universal  (any item fits the medal slots)   -Magic (30 extra slots left of the hero window)
 #             -SkipAch    (slots and UI only, no achievements logic)
+#             -Panel auto|grid|book|grid30   hero-window panel. auto = grid30 for -Count 30, otherwise the 18-slot grid (proven in the game).
+#                                            book = the 18-slot panel in game style with a text card under each slot (mods\medals-book).
+# NOTE: only slots 13..30 (-Count 18) are confirmed in the game. -Count 30 (slots up to 42) is NOT confirmed and may break the hero window.
+#       After the install this script runs tools\Check-Medals.ps1 (read only) and saves Desktop\medals_diag.txt.
 # Undo everything:  .\Uninstall-Medals.ps1 -GameDir "..."
 param(
   [Parameter(Mandatory=$true)][string]$GameDir,
   [ValidateRange(6,30)][int]$Count = 30,
   [switch]$Universal,
   [switch]$Magic,
-  [switch]$SkipAch
+  [switch]$SkipAch,
+  [ValidateSet('auto','grid','book','grid30')][string]$Panel = 'auto'
 )
 $ErrorActionPreference = 'Stop'
+# works both from the pack folder (mods\ next to this file) and from the repo (tools\ + ..\mods)
+$root = $PSScriptRoot
+if (-not (Test-Path (Join-Path $root 'mods'))) { $root = Split-Path -Parent $PSScriptRoot }
 function Step($name, $script, $argList) {
   Write-Host "`n=== $name" -ForegroundColor Cyan
-  & (Join-Path $PSScriptRoot $script) @argList
+  & (Join-Path $root $script) @argList
   if ($LASTEXITCODE -ne 0 -and $null -ne $LASTEXITCODE) { throw "$name failed (exit $LASTEXITCODE)" }
 }
+if ($Panel -eq 'auto') {
+  if ($Count -ge 30) { $Panel = 'grid30' }
+  elseif ($Count -eq 18) { $Panel = 'grid' }
+  else { throw "No hero-window panel for -Count $Count. Use -Count 18 (panel 'grid' or 'book') or -Count 30 (panel 'grid30')." }
+}
+$need = @{ grid = 18; book = 18; grid30 = 30 }[$Panel]
+if ($Count -ne $need) { throw "Panel '$Panel' draws $need slots but -Count is ${Count}: the window and hero.txt would not match. Use -Count $need." }
+if ($Count -gt 18) { Write-Warning 'Slots above 30 (13..42) are NOT confirmed in the game. If the hero window or the slots misbehave, run Uninstall-Medals.ps1 and use -Count 18.' }
 Step 'medal-slots' 'mods\medal-slots\install.ps1' @{ GameDir = $GameDir; Count = $Count }
-$grid = if ($Count -ge 30) { 'mods\medals-grid30\install.ps1' } else { 'mods\medals-grid30\install.ps1' }
-Step 'medals-grid30 (hero window with the medal grid)' $grid @{ GameDir = $GameDir }
+Step "panel $Panel" ("mods\" + @{ grid = 'medals-grid'; book = 'medals-book'; grid30 = 'medals-grid30' }[$Panel] + '\install.ps1') @{ GameDir = $GameDir }
 if ($Universal) { Step 'universal-medal-slots' 'mods\universal-medal-slots\install.ps1' @{ GameDir = $GameDir } }
 if ($Magic)     { Step 'magic-inventory' 'mods\magic-inventory\install.ps1' @{ GameDir = $GameDir } }
 if (-not $SkipAch) {
@@ -28,3 +43,6 @@ if (-not $SkipAch) {
   Step 'achievements-30' 'mods\achievements-30\install.ps1' @{ GameDir = $GameDir }
 }
 Write-Host "`nAll done. Start a NEW game (slots are read at hero creation), 3360x945. Then see TEST_CHECKLIST.txt" -ForegroundColor Green
+$chk = Join-Path $PSScriptRoot 'Check-Medals.ps1'
+if (-not (Test-Path $chk)) { $chk = Join-Path (Join-Path $root 'tools') 'Check-Medals.ps1' }
+if (Test-Path $chk) { Write-Host "`n=== Check-Medals (read only)" -ForegroundColor Cyan; try { & $chk -GameDir $GameDir } catch { Write-Warning "Check-Medals: $($_.Exception.Message)" } }
