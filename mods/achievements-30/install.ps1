@@ -60,4 +60,4 @@ if ($bi -ge 0) {
 }
 [IO.File]::WriteAllBytes($lua, $latin.GetBytes($s))
 Write-Host 'logic_hero.lua: achievements30 installed'
-Write-Host 'Done. Start a NEW game, open a chest: a DEBUG box shows counter readings (first 3 chests). Send me a screenshot.'
+Write-Host 'Done. Start a NEW game. Medal ranks pop up a normal "medal received" window (switch off: tools\Mute-KBDebug.ps1 -Notify off). Debug boxes are OFF by default (KB26_DEBUG = false).'

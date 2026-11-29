@@ -57,11 +57,14 @@ if ($hero) {
 # 3) UI files
 P ''; P '3. Hero window files (data\mods\*)' 'Cyan'
 $uiSlots = @{}
+$uiMag = @{}
 $modsRoot = Join-Path $GameDir 'data\mods'
 if (Test-Path -LiteralPath $modsRoot) {
   foreach ($f in @(Get-ChildItem -LiteralPath $modsRoot -Recurse -File -Filter 'hero*.ui' -ErrorAction SilentlyContinue)) {
     $t = $enc.GetString([IO.File]::ReadAllBytes($f.FullName))
-    $ns = @([regex]::Matches($t, 'gui_object_name "slot_(\d+)"') | ForEach-Object { [int]$_.Groups[1].Value } | Where-Object { $_ -ge 13 })
+    $allSlots = @([regex]::Matches($t, 'gui_object_name "slot_(\d+)"') | ForEach-Object { [int]$_.Groups[1].Value })
+    $ns = @($allSlots | Where-Object { $_ -ge 13 -and $_ -le 42 })     # medal slots (the left panel 43..72 is checked in 5b)
+    $uiMag[$f.FullName.Substring($GameDir.Length).TrimStart('\', '/')] = @($allSlots | Where-Object { $_ -ge 43 -and $_ -le 72 }).Count
     $rel = $f.FullName.Substring($GameDir.Length).TrimStart('\', '/')
     $max = 0; if ($ns.Count -gt 0) { $max = ($ns | Measure-Object -Maximum).Maximum }
     P ('  ' + $rel + '   medal slots in UI: ' + $ns.Count + ' (max slot_' + $max + ')   ' + $f.Length + ' bytes, ' + $f.LastWriteTime)
@@ -104,6 +107,25 @@ foreach ($f in @(Get-ChildItem -LiteralPath $GameDir -Recurse -File -Filter '*.k
 $lt = $null
 try { $lt = [Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes((Join-Path $GameDir 'sessions\base\loc_ses\rus\rus_hero.lng'))) } catch { }
 if ($lt) { P ('  rus_hero.lng: hero_slot_mslot ' + ($(if ($lt -match '(?m)^hero_slot_mslot=') { 'present' } else { 'MISSING' })) + ', kb26_med_ keys: ' + [regex]::Matches($lt, '(?m)^kb26_med_\d+=').Count) }
+
+# 5b) left panel (magic-inventory)
+P ''; P '5b. Left panel "magic inventory" (slots 43..72, mods\magic-inventory)' 'Cyan'
+$magSlots = 0
+if ($hero) { for ($i = 43; $i -le 72; $i++) { if ([regex]::Matches($hero, "(?m)^[ \t]*$i=[a-z,]+[ \t]*\r?$").Count -eq 3) { $magSlots++ } } }
+$magBg = ($hero -and $hero.Contains('hero_slot_magic'))
+$magUi = 0; foreach ($k in $uiMag.Keys) { if ($uiMag[$k] -gt $magUi) { $magUi = $uiMag[$k] } }
+$magPng = Test-Path -LiteralPath (Join-Path $GameDir 'data\mods\32_9-nsf\magic_bg.png')
+$magLng = $false; try { $magLng = ([Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes((Join-Path $GameDir 'sessions\base\loc_ses\rus\rus_hero.lng')))) -match '(?m)^kb26_mag_hint=' } catch { }
+P ('  hero.txt: slots 43..72 present in all 3 classes: ' + $magSlots + ' of 30;  slot_bgs line hero_slot_magic: ' + $(if ($magBg) { 'yes' } else { 'no' }))
+foreach ($k in ($uiMag.Keys | Sort-Object)) { P ('  ' + $k + ': slot_43..72 drawn in UI: ' + $uiMag[$k]) }
+P ('  magic_bg.png in data\mods\32_9-nsf: ' + $(if ($magPng) { 'yes' } else { 'no' }) + ';  hint text kb26_mag_hint in rus_hero.lng: ' + $(if ($magLng) { 'yes' } else { 'no' }))
+$fixCmd = 'Repair-MedalSlots.ps1 -GameDir "<game>" -Magic   (or Install-Medals.ps1 -GameDir "<game>" -Magic)'
+if ($magSlots -eq 30 -and $magUi -ge 30) { Ok 'left panel is installed: hero.txt and the hero window agree. If it is still not visible: start a NEW game, resolution 3360x945.' }
+elseif ($magSlots -eq 30 -and $magUi -eq 0) { Warn ('hero.txt HAS the left slots but no hero window file draws them: a panel install (medals-grid30 / medals-book / medals-grid) copied its own hero_3360x945.ui over the left panel after it was installed. Run: ' + $fixCmd + '. After that never reinstall a panel without -Magic.') }
+elseif ($magSlots -eq 0 -and $magUi -eq 0) { P ('  left panel is NOT installed. To add it run: ' + $fixCmd) 'Yellow' }
+elseif ($magSlots -eq 0 -and $magUi -gt 0) { Warn 'the hero window draws left slots but hero.txt has none: they cannot hold items. Run the left-panel install again (see above).' }
+else { Warn ('partial left panel: hero.txt ' + $magSlots + ' of 30 slots, UI ' + $magUi + '. Run: ' + $fixCmd) }
+if ($magUi -gt 0 -and -not $magPng) { Warn 'magic_bg.png is missing next to hero_3360x945.ui: the panel background will not show.' }
 
 # 6) logs
 P ''; P '6. Game logs (last lines of the 3 newest)' 'Cyan'

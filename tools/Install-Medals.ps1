@@ -51,6 +51,12 @@ if ($Panel -eq 'auto') {
 $need = @{ grid = 18; book = 18; grid30 = 30 }[$Panel]
 if ($Count -ne $need) { throw "Panel '$Panel' draws $need slots but -Count is ${Count}: the window and hero.txt would not match. Use -Count $need." }
 if ($Count -gt 18) { Write-Warning 'Slots above 30 (13..42) are NOT confirmed in the game. If the hero window or the slots misbehave, run Uninstall-Medals.ps1 and use -Count 18.' }
+# the panel installers copy their own hero_3360x945.ui and would wipe the LEFT panel: if it is already there, put it back after the panel step
+$heroTxt = Join-Path $GameDir 'sessions\base\ses\hero.txt'
+if (-not $Magic -and (Test-Path -LiteralPath $heroTxt) -and ([Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes($heroTxt)).Contains('hero_slot_magic'))) {
+  Write-Warning 'The left panel (magic-inventory) is already installed: it is re-applied after the panel step so it is not overwritten (same as -Magic).'
+  $Magic = $true
+}
 Step 'medal-slots' 'mods\medal-slots\install.ps1' @{ GameDir = $GameDir; Count = $Count }
 Step "panel $Panel" ("mods\" + @{ grid = 'medals-grid'; book = 'medals-book'; grid30 = 'medals-grid30' }[$Panel] + '\install.ps1') @{ GameDir = $GameDir }
 if ($Universal) { Step 'universal-medal-slots' 'mods\universal-medal-slots\install.ps1' @{ GameDir = $GameDir } }
