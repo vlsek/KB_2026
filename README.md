@@ -15,6 +15,7 @@
 | Окна без 32:9 (журнал заданий и др.) | 🔴 ждём `.ui` из `data.kfs` | [GAME_STRUCTURE](docs/GAME_STRUCTURE.md) |
 | Камера (отдаление) | 🟡 v4, нужна проверка | [`mods/32x9-ui/camera`](mods/32x9-ui/camera) |
 | Остальные разрешения / 21:9 / 4K | ⚪ не начато | [Roadmap](docs/ROADMAP.md) |
+| Достижения и медали (30 семейств × 4 ранга) | 🟡 пакет актуален, интеграция требует проверки | [`mods/achievements-30`](mods/achievements-30/README.md) |
 | Графика / производительность | ⚪ не начато | [Roadmap](docs/ROADMAP.md) |
 | Удобство игры (QoL) | ⚪ не начато | [Roadmap](docs/ROADMAP.md) |
 
@@ -27,6 +28,7 @@
 - 🗺️ [docs/ROADMAP.md](docs/ROADMAP.md) — цели и этапы
 - 📓 [docs/WORKLOG.md](docs/WORKLOG.md) — журнал: кто что сделал, что дальше
 - 🧭 [docs/DECISIONS.md](docs/DECISIONS.md) — принятые решения и почему
+- 🏅 [mods/achievements-30](mods/achievements-30/README.md) — актуальный пакет из 30 семейств медалей
 - 🎮 [docs/GAME_NOTES.md](docs/GAME_NOTES.md) — что известно о работе игры (камера, разрешения, UI)
 - 🗂️ [docs/GAME_STRUCTURE.md](docs/GAME_STRUCTURE.md) — структура папки игры, форматы файлов
 - 📋 [Issues](../../issues) — задачи, [Pull requests](../../pulls) — изменения
