@@ -4,6 +4,8 @@
 #   Options:  -Count 30 (slots 13..42, default)   -Count 18 (slots 13..30; use if 30 does not work)
 #             -Universal  (any item fits the medal slots)   -Magic (30 extra slots left of the hero window)
 #             -SkipAch    (slots and UI only, no achievements logic)
+#             -ExistingTypes  (Claude) medals and medal slots use EXISTING item types (medal = artefact, slots take any wearable item):
+#                             fixes the tooltip "Unknow item type!" and "nothing fits the slots". Runs LAST (after the achievements). mods\medal-types
 #             -Panel auto|grid|book|grid30   hero-window panel. auto = grid30 for -Count 30, otherwise the 18-slot grid (proven in the game).
 #                                            book = the 18-slot panel in game style with a text card under each slot (mods\medals-book).
 # NOTE: only slots 13..30 (-Count 18) are confirmed in the game. -Count 30 (slots up to 42) is NOT confirmed and may break the hero window.
@@ -15,6 +17,7 @@ param(
   [switch]$Universal,
   [switch]$Magic,
   [switch]$SkipAch,
+  [switch]$ExistingTypes,
   [ValidateSet('auto','grid','book','grid30')][string]$Panel = 'auto'
 )
 $ErrorActionPreference = 'Stop'
@@ -42,6 +45,7 @@ if (-not $SkipAch) {
   Step 'ach-lua (chest hook)' 'mods\ach-lua\install.ps1' @{ GameDir = $GameDir }
   Step 'achievements-30' 'mods\achievements-30\install.ps1' @{ GameDir = $GameDir }
 }
+if ($ExistingTypes) { Step 'medal-types' 'mods\medal-types\install.ps1' @{ GameDir = $GameDir } }
 Write-Host "`nAll done. Start a NEW game (slots are read at hero creation), 3360x945. Then see TEST_CHECKLIST.txt" -ForegroundColor Green
 $chk = Join-Path $PSScriptRoot 'Check-Medals.ps1'
 if (-not (Test-Path $chk)) { $chk = Join-Path (Join-Path $root 'tools') 'Check-Medals.ps1' }

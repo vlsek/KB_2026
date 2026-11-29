@@ -21,13 +21,22 @@ if (-not $hero) { P '[X] hero.txt not found - wrong -GameDir?' 'Red' }
 P ''; P '1. Slot type mslot (config.txt)' 'Cyan'
 if ($cfg -match '(?m)^\s*mslot=(0x[0-9A-Fa-f]+)') { Ok ('mslot=' + $Matches[1]) } else { Warn 'mslot is not defined in config.txt propbits' }
 
+# medal-types (Claude): state of the "existing types" mode, if installed
+$mtypes = ''; $mmedal = ''
+$stF = Join-Path $ses 'kb2026_medal_types.txt'
+if (Test-Path -LiteralPath $stF) {
+  foreach ($ln in (Get-Content -LiteralPath $stF)) { if ($ln -like 'types=*') { $mtypes = $ln.Substring(6) } elseif ($ln -like 'medal=*') { $mmedal = $ln.Substring(6) } }
+}
+$slotAlt = '[a-z,]*mslot[a-z,]*'
+if ($mtypes) { $slotAlt = $slotAlt + '|' + [regex]::Escape($mtypes) }
+
 # 2) hero.txt slots
 $maxSlot = 0
 P ''; P '2. Medal slots promised by hero.txt (need 3 = one per hero class)' 'Cyan'
 if ($hero) {
   $have = @()
   for ($i = 13; $i -le 72; $i++) {
-    $c = [regex]::Matches($hero, "(?m)^[ \t]*$i=mslot[ \t]*\r?$").Count
+    $c = [regex]::Matches($hero, "(?m)^[ \t]*$i=($slotAlt)[ \t]*\r?$").Count
     if ($c -gt 0) { $have += ,@($i, $c) }
   }
   if ($have.Count -eq 0) { Warn 'no N=mslot lines in hero.txt' }
@@ -37,9 +46,11 @@ if ($hero) {
     P ('  slots ' + $first + '..' + $last + ' = ' + $have.Count + ' slots per class')
     if ($bad.Count -gt 0) { Warn ('slots not present in all 3 classes: ' + (($bad | ForEach-Object { $_[0] }) -join ',')) }
     $maxSlot = $last
+    foreach ($k in @($first, ($first + 5), 30, 31, $last)) { $mm = [regex]::Match($hero, "(?m)^[ \t]*$k=(\S+)"); if ($mm.Success) { P ('  slot ' + $k + ' accepts: ' + $mm.Groups[1].Value) } }
+    if ($mtypes) { Ok ('medal-types installed: slots take ' + $mtypes + ', medals have propbits=' + $mmedal) } else { P '  (medal-types not installed: slots take only mslot; ordinary items do NOT fit)' }
     if ($last -gt 30) { Warn ('slots above 30 are defined (up to ' + $last + '). Only 13..30 (18 slots) were confirmed in the game; higher numbers are NOT confirmed and may break the hero window.') }
   }
-  if ($hero -match '(?m)^[ \t]*mslot=inventory_slot_bg\d+\.png/(\S+)') { Ok ('slot_bgs mslot -> ' + $Matches[1]) } else { Warn 'slot_bgs has no mslot line (empty slot art/tooltip may be wrong)' }
+  if ($hero -match '(?m)^[ \t]*([a-z,]+)=inventory_slot_bg\d+\.png/(hero_slot_mslot)') { Ok ('slot_bgs ' + $Matches[1] + ' -> ' + $Matches[2]) } else { Warn 'slot_bgs has no mslot line (empty slot art/tooltip may be wrong)' }
   if ($hero -match '\$\d+=') { Warn 'hero.txt contains a broken line like $113=mslot' }
 }
 
@@ -74,9 +85,11 @@ $blocks = [regex]::Matches($all, '(?ms)^(\w+)\s*\{(.*?)^\}')
 $ms = @(); $mq = @(); $both = @()
 foreach ($b in $blocks) {
   $pb = [regex]::Match($b.Groups[2].Value, '(?m)^\s*propbits=(.*)$').Groups[1].Value
-  if ($pb -match 'mslot' -and $pb -match 'quest') { $both += $b.Groups[1].Value } elseif ($pb -match 'mslot') { $ms += $b.Groups[1].Value } elseif ($b.Groups[1].Value -match 'kb26' -and $pb -match 'quest') { $mq += $b.Groups[1].Value }
+  $isMedalName = ($b.Groups[1].Value -match '^(kb26|medal_test)')
+  if ($mmedal -and $isMedalName -and ($pb.Trim() -eq $mmedal)) { $ms += $b.Groups[1].Value }
+  elseif ($pb -match 'mslot' -and $pb -match 'quest') { $both += $b.Groups[1].Value } elseif ($pb -match 'mslot') { $ms += $b.Groups[1].Value } elseif ($b.Groups[1].Value -match 'kb26' -and $pb -match 'quest') { $mq += $b.Groups[1].Value }
 }
-P ('  items with propbits=mslot: ' + $ms.Count + ($(if ($ms.Count -gt 0) { '   e.g. ' + (($ms | Select-Object -First 4) -join ', ') } else { '' })))
+P ('  medal items (propbits=' + $(if ($mmedal) { $mmedal } else { 'mslot' }) + '): ' + $ms.Count + ($(if ($ms.Count -gt 0) { '   e.g. ' + (($ms | Select-Object -First 4) -join ', ') } else { '' })))
 if ($ms.Count -eq 0) { Warn 'no item has propbits=mslot - there is nothing the medal slots can accept (normal items do NOT fit; use -Universal in Install-Medals to test with any item)' }
 if ($both.Count -gt 0) { Warn ('items with BOTH quest and mslot (cannot be equipped): ' + ($both -join ', ')) }
 if ($mq.Count -gt 0) { Warn ('medal items with propbits=quest (do NOT fit medal slots): ' + (($mq | Select-Object -First 6) -join ', ')) }
