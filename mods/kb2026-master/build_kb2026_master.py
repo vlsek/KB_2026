@@ -4,6 +4,13 @@ Inputs : kbmaster/KBMaster_1.3.1_for_1.7.kfs (original), mods/achievements-30/pa
 Outputs (in --out): KBMaster_1.3.1_for_1.7_KB2026.kfs  (patched Master: universal slots in hero.txt + registered Lua mod 'kb26')
                     mod_17_master_190_kb26medals.kfs   (items + atlas + localization)
 Usage: python3 build_kb2026_master.py --master KBMaster_1.3.1_for_1.7.kfs --medals <190 folder> --payload <achievements-30/payload> --out out
+       python3 build_kb2026_master.py --master ... --payload ... --out out --master-only    (only the patched Master, no sub-mod 190)
+
+FIX 2026-11-30 (Claude): (1) the kb26 registration is now placed in the Master BOOTSTRAP (the file that calls KBMaster.loadscript), not in the
+"INSERT MODS HERE" example of the core: that block lives inside `if KBM_DEBUG_MODE then ... end` and never runs in the game, so the mod was never registered
+(no chest medal, no debug window). (2) Mod:insert line numbers are counted from the FIRST LINE OF THE SCRIPT STRING (the text after `KBM_script.<name>=[[`),
+not from the first line of the prescript file (2 header lines more): the old index 38 pointed at the `end` after `return true` (syntax error), the right one is 36.
+Check without the game: python3 tools/kb_master_check.py <built Master kfs>
 """
 import argparse, os, re, zipfile, sys
 
@@ -52,36 +59,44 @@ def utf16(s):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--master', required=True); ap.add_argument('--medals', required=True)
+    ap.add_argument('--master', required=True); ap.add_argument('--medals', default='')
     ap.add_argument('--payload', required=True); ap.add_argument('--out', required=True)
+    ap.add_argument('--master-only', action='store_true', help='build only the patched Master (no sub-mod 190)')
     ap.add_argument('--debug', action='store_true', help='KB26_DEBUG = true (debug boxes with counter readings)')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     zin = zipfile.ZipFile(a.master)
-    # takebox line from the Master's own logic_hero copy
+    # takebox line from the Master's own logic_hero copy; Master counts lines from the first line of the script STRING (after "KBM_script.logic_hero=[[")
     lh = zin.read('prescript 1.7/logic_hero.lua').decode('latin-1').split('\n')
+    hdr = [i for i, l in enumerate(lh) if re.match(r'\s*KBM_script\.logic_hero\s*=\s*\[\[', l)][0]      # 0-based file line holding "[["
     tb = [i for i, l in enumerate(lh) if 'function scn_hero_takebox' in l][0]
-    stop = [i for i in range(tb, tb + 8) if 'Scenario.stop' in lh[i]][0] + 1   # 1-based original line
+    stop_file0 = [i for i in range(tb, tb + 8) if 'Scenario.stop' in lh[i]][0]
+    stop = stop_file0 - hdr + 1                                                   # 1-based line inside the script string
+    body_lines = ('\n'.join(lh[hdr:])).replace('[[', '', 1).split('\n')
+    assert 'Scenario.stop' in body_lines[stop - 1], 'takebox line miscalculated'
     payload = open(os.path.join(a.payload, 'ach30.lua'), encoding='ascii').read()
     if a.debug:
         payload = re.sub(r'KB26_DEBUG\s*=\s*false', 'KB26_DEBUG = true', payload, count=1)
     reg = kb26_registration(payload, stop, '')
-    core_name = [n for n in zin.namelist() if n.startswith('!2490')][0]
+    boot_name = [n for n in zin.namelist() if n.startswith('!1821')][0]          # bootstrap: Mod:load(), KBMaster.check(), KBMaster.loadscript()
     outp = os.path.join(a.out, 'KBMaster_1.3.1_for_1.7_KB2026.kfs')
     with zipfile.ZipFile(outp, 'w', zipfile.ZIP_DEFLATED) as zo:
         for info in zin.infolist():
             data = zin.read(info.filename)
             if info.filename == 'txt_include 1.7/hero.txt':
                 data = patch_hero(data.decode('latin-1')).encode('latin-1')
-            elif info.filename == core_name:
+            elif info.filename == boot_name:
                 t = data.decode('latin-1')
-                m = re.search(r'--\[\[local Mod = KBMaster\.newmod \("this"\).*?Mod:load \(\)\]\]\r?\n', t, re.S)
-                if not m: raise SystemExit('INSERT MODS HERE example block not found in core')
-                t = t[:m.end()] + reg + t[m.end():]
+                m = re.search(r'Mod:load \(\)\r?\n', t)
+                if not m or 'KBMaster.loadscript' not in t: raise SystemExit('bootstrap: Mod:load() / KBMaster.loadscript() not found')
+                t = t[:m.end()] + reg + t[m.end():]          # BEFORE KBMaster.check()/loadscript(): registered mods are assembled by loadscript
                 data = t.encode('latin-1')
             zo.writestr(info, data)
     print('written', outp, '(takebox Scenario.stop at original line %d)' % stop)
 
+    if a.master_only:
+        return
     # sub-mod 190
+    if not a.medals: raise SystemExit('--medals is required unless --master-only')
     medals = a.medals
     lng = open(os.path.join(medals, 'loc', 'rus_kb26_medals.lng'), 'rb').read().decode('utf-16')
     keys = {}
