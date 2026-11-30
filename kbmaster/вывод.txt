@@ -1,0 +1,2287 @@
+PS C:\Users\NewHero\Desktop\KB\scripts\medals-panel> $kfs="C:\Users\NewHero\Desktop\KB\KB_2026-main\kbmaster\mod_17_master_101_familiar.kfs"; $z=[System.IO.Compression.ZipFile]::OpenRead($kfs); $z.Entries | Where-Object {$_.FullName -match '(^|/)(101\.(txt|mod)|.*\.lua)$'} | ForEach-Object { "`n===== $($_.FullName) ====="; $r=[System.IO.StreamReader]::new($_.Open(),[System.Text.Encoding]::GetEncoding(1251)); $r.ReadToEnd(); $r.Dispose() }; $z.Dispose()
+
+===== mod_17_master_101_familiar/101.txt =====
+Узник, версия 1.3 для Мастер-Мода
+Автор: NyRe
+
+===== mod_17_master_101_familiar/Master_inc/Pokemon_minc.lua =====
+do
+
+local arena_inc_evasion = [[
+      local fskills = handler_fam_unflatten_skills(Logic.hero_lu_var("fam_skills"))
+      for ii,ti in ipairs(fskills) do
+        if ti.name == "evasion" and Game.Random(1,100) <= tonumber(text_dec(Game.Config("familiar_beh/skills/evasion/param1"),ti.rank)) and Attack.act_name(receiver) == "familiar_beh" and (Attack.act_chesspiece(attacker) or Attack.act_pawn(attacker) and not Attack.act_name(attacker) == "poison_cloud") then
+
+          local tshift = Attack.aseq_time(attacker)
+          local class = Attack.atk_class()
+
+          local target = nil
+          local targets = {}
+          if class == "moveattack" then
+
+            local atk_cell = nil
+            if Attack.cell_dist(attacker,receiver) > 1 then
+              local path = Attack.calc_path(attacker,receiver)
+              atk_cell = path[table.getn(path)-1].cell
+              tshift = tshift + (table.getn(path)-1)*0.5
+            else
+              atk_cell = attacker
+            end
+            for j=0,5 do
+                local cell = Attack.cell_adjacent(atk_cell,j)
+                if Attack.cell_present(cell) and Attack.cell_is_pass(cell) and Attack.cell_is_empty(cell) and not ((Attack.act_name(attacker) == "imp" or Attack.act_name(attacker) == "imp2") and Attack.act_equal(attacker,cell)) then
+                  if target == nil then target = cell
+                  elseif Attack.cell_mdist(receiver,target) < Attack.cell_mdist(receiver,cell) then target = cell end
+                end
+            end
+
+          else
+            for j=0,Attack.cell_count()-1 do
+              local cell = Attack.cell_get(j)
+              if Attack.cell_present(cell) and Attack.cell_is_empty(cell) and Attack.cell_is_pass(cell) and Attack.cell_dist(receiver,cell) < 4 then
+                table.insert(targets,cell)
+              end
+            end
+            target = table.remove(targets,Game.Random(1,table.getn(targets)))
+          end
+
+          if target ~= nil then
+            aseq_spinleport(receiver,target,tshift,"void",attacker)
+            Attack.log("add_blog_fam_evasion","name",blog_side_unit(receiver,0))
+            return MISS,0,"idle",""
+          end
+
+        end
+      end
+]]
+
+local arena_inc_summon = [[
+        local fam_item = Game.Config("familiar_beh/item")
+        local fam_rest = tonumber(Logic.hero_lu_var("fam_rest"))
+        local auto_summon = Logic.hero_lu_var("fam_autosummon")
+        if (Logic.hero_lu_item_on_body(fam_item) == true or Logic.hero_lu_var("fam_released") == "2") and fam_rest == 0 and auto_summon ~= "true" then
+          Attack.start_special_spell("spell_army_disposition_summoning")
+          Attack.log("add_blog_fam_summon")
+          Logic.hero_lu_var("familiar_summoned","0")
+        elseif skill_power("tactics") > 0 then
+          if fam_rest ~= 0 then
+            Logic.hero_lu_var("fam_rest",fam_rest-1)
+          end
+          Attack.start_special_spell("spell_army_disposition")
+          Attack.log("add_blog_tactics")
+        else
+          if fam_rest ~= 0 then
+            Logic.hero_lu_var("fam_rest",fam_rest-1)
+          end
+          Attack.log("battle_start")
+          Attack.arena_text("<label=round_big_text> 1")
+        end
+
+        if auto_summon == "true" then
+          if Logic.hero_lu_item_on_body(fam_item) or Logic.hero_lu_var("fam_released") == "2" then
+            if fam_rest == 0 then
+              spawn_familiar_top("familiar_beh")
+            else
+              Logic.hero_lu_var("fam_rest",fam_rest-1)
+            end
+          end
+]]
+
+local arena_inc_summon_end = [[
+end
+]]
+
+local loghero_inc = [[
+  generate_familiar()
+]]
+
+if KBMaster then
+
+  local Pokemon = KBMaster.newmod ("familiar","1.3.2")
+  Pokemon:insert ("logic_hero",loghero_inc,343)
+  Pokemon:insert ("arena",arena_inc_evasion,187)
+  Pokemon:insert_start_chunk ("arena",arena_inc_summon,367)
+  Pokemon:insert_end_chunk ("arena",arena_inc_summon_end,374)
+  Pokemon:load ()
+
+else error ('The mod "Familiar v 1.3" can only be run in KBMaster framework. Please, install KBMaster or remove the mod "Familiar".')
+end
+
+end
+
+
+===== mod_17_master_101_familiar/scripts/familiar_dialog.lua =====
+function cmd_rank_gen(param)
+                local c =  Logic.cur_lu_var( "fam_level_main" )
+                if c=="" or c==nil then c="0" end
+    return "<label=cpn_familiar_beh>"
+end
+
+function commander_use_condition(param) --ftag:if
+
+  if tonumber(Logic.hero_lu_var("fam_rest")) > 0 then
+    return true
+  else
+    return false
+  end
+
+end
+function commander_use(param) --ftag:action
+
+  local crystals = tonumber(Logic.hero_lu_item("crystals","count"))
+  if crystals == 0 then
+    Game.InvokeMsgBox("warning","<label=fam_not_enough_crystals>")
+  else
+    Game.InvokeMsgBox("warning","<label=fam_cut_rest>")
+    Logic.hero_lu_item("crystals","count",crystals-1)
+    Logic.hero_lu_var("fam_rest",0)
+  end
+  return true
+
+end
+function cmd_dlg_condition1(param) --ftag:if
+
+  local level = tonumber(Logic.hero_lu_var("fam_level_main"))
+  if level >= tonumber(text_dec(Game.Config("fam_allegiance_levels"),1)) then
+    return false
+  else
+    return true
+  end
+
+end
+function cmd_dlg_condition2(param) --ftag:if
+
+  local level = tonumber(Logic.hero_lu_var("fam_level_main"))
+  if level >= tonumber(text_dec(Game.Config("fam_allegiance_levels"),1)) then
+    return true
+  else
+    return false
+  end
+
+end
+function cmd_dlg_condition3(param) --ftag:if
+
+  local level = tonumber(Logic.hero_lu_var("fam_level_main"))
+  if level >= tonumber(text_dec(Game.Config("fam_allegiance_levels"),2)) then
+    return true
+  else
+    return false
+  end
+
+end
+function cmd_dlg_condition4(param) --ftag:if
+
+  local level = tonumber(Logic.hero_lu_var("fam_level_main"))
+  if level >= tonumber(text_dec(Game.Config("fam_allegiance_levels"),2)) then
+    return true
+  else
+    return false
+  end
+
+end
+function cmd_dlg_condition5(param) --ftag:if
+
+  local level = tonumber(Logic.hero_lu_var("fam_level_main"))
+  if level >= tonumber(text_dec(Game.Config("fam_allegiance_levels"),3)) and Logic.hero_lu_var("fam_released") ~= "2" then
+    return true
+  else
+    return false
+  end
+
+end
+function cmd_dlg_condition6(param) --ftag:if
+
+  local level = tonumber(Logic.hero_lu_var("fam_level_main"))
+  if level >= tonumber(text_dec(Game.Config("fam_allegiance_levels"),3)) and Logic.hero_lu_var("fam_released") == "1" then
+    return true
+  else
+    return false
+  end
+
+end
+function cmd_dlg_condition7(param) --ftag:if
+
+  if Logic.hero_lu_var("fam_released") == "2" then
+    return true
+  else
+    return false
+  end
+
+end
+
+
+function cmd_dlg_condition8(param) --ftag:if
+
+  return true -- выбор автовызова
+
+end
+
+
+function cmd_dlg_condition9(param) --ftag:if
+
+  local sp = tonumber(Logic.hero_lu_var("fam_skillpoints"))
+  local skillnum = text_par_count(Logic.hero_lu_var("levelup_skills")) - 1
+  if skillnum == nil then
+    return false
+  end
+
+  if sp > 0 and skillnum > 0 then
+    return true
+  else
+    return false
+  end
+
+end
+function cmd_dlg_condition10(param) --ftag:if
+
+  local sp = tonumber(Logic.hero_lu_var("fam_skillpoints"))
+  local skillnum = text_par_count(Logic.hero_lu_var("levelup_skills")) - 1
+  if skillnum == nil then
+    return false
+  end
+
+  if sp > 0 and skillnum > 1 then
+    return true
+  else
+    return false
+  end
+
+end
+function cmd_dlg_condition11(param) --ftag:if
+
+  local sp = tonumber(Logic.hero_lu_var("fam_skillpoints"))
+  local skillnum = text_par_count(Logic.hero_lu_var("levelup_skills")) - 1
+  if skillnum == nil then
+    return false
+  end
+
+  if sp > 0 and skillnum > 2 then
+    return true
+  else
+    return false
+  end
+
+end
+function cmd_dlg_condition12(param) --ftag:if
+
+  local sp = tonumber(Logic.hero_lu_var("fam_skillpoints"))
+  local skillnum = text_par_count(Logic.hero_lu_var("levelup_skills")) - 1
+  if skillnum == nil then
+    return false
+  end
+
+  if sp > 0 and skillnum > 3 then
+    return true
+  else
+    return false
+  end
+
+end
+function cmd_dlg_condition0(param) --ftag:if
+                return true
+end
+
+function cmd_dlg_use1(param) --ftag:action
+
+  Logic.hero_lu_var("fam_dialog_allegiance_question","0")
+  return true
+
+end
+function cmd_dlg_use2(param) --ftag:action
+
+  Logic.hero_lu_var("fam_dialog_allegiance_question","1")
+  return true
+
+end
+function cmd_dlg_use3(param) --ftag:action
+
+  Logic.hero_lu_var("fam_dialog_allegiance_question","2")
+  return true
+
+end
+function cmd_dlg_use4(param) --ftag:action
+
+  Logic.hero_lu_var("fam_dialog_allegiance_question","3")
+  return true
+
+end
+function cmd_dlg_use5(param) --ftag:action
+
+  Logic.hero_lu_var("fam_dialog_allegiance_question","4")
+  Logic.hero_lu_var("fam_released","1")
+  return true
+
+end
+function cmd_dlg_use6(param) --ftag:action
+
+  Logic.hero_lu_var("fam_dialog_allegiance_question","5")
+  Logic.hero_lu_var("fam_released","2")
+
+  local lead = Logic.hero_lu_item("leadership","count")
+  local mana = Logic.hero_lu_item("mana","limit")
+  local rage = Logic.hero_lu_item("rage","limit")
+
+  Logic.hero_lu_item("leadership","count",lead-1000)
+  Logic.hero_lu_item("rage","limit",rage-10)
+  Logic.hero_lu_item("mana","limit",mana-10)
+  Game.InvokeMsgBox("warning","<gen=familiar_release_msgbox>")
+
+  return true
+
+end
+function cmd_dlg_use7(param) --ftag:action
+
+  Logic.hero_lu_var("fam_dialog_allegiance_question","6")
+  return true
+
+end
+
+
+function cmd_dlg_use8(param) --ftag:action
+
+  local mode = Logic.hero_lu_var("fam_autosummon")
+  if not mode or mode == "false" then
+    Logic.hero_lu_var("fam_autosummon","true")
+  elseif mode == "true" then
+    Logic.hero_lu_var("fam_autosummon","false")
+  end
+
+  Logic.hero_lu_var("fam_dialog_allegiance_question","auto")
+
+  return true
+
+end
+
+
+function cmd_dlg_use9(param) --ftag:action
+
+  dlg_spend_skillpoint(1)
+  return true
+
+end
+function cmd_dlg_use10(param) --ftag:action
+
+  dlg_spend_skillpoint(2)
+  return true
+
+end
+function cmd_dlg_use11(param) --ftag:action
+
+  dlg_spend_skillpoint(3)
+  return true
+
+end
+function cmd_dlg_use12(param) --ftag:action
+
+  dlg_spend_skillpoint(4)
+  return true
+
+end
+
+
+
+===== mod_17_master_101_familiar/scripts/familiar_exptable.lua =====
+--[[
+local exptable = {}
+local stretch_k = 1 --коэффициент растяжения таблицы
+local base = 130*stretch_k
+local maxlevel = 50
+
+
+
+
+local start = base
+for level=1,maxlevel-1 do
+  local hero_k = 1.1 --отвечает за увеличение характеристик героя и общее замедление прокачки
+  local ability_k = 0.0 --отвечает за изменение урона самой абилити
+  local diff = base
+  local abbonus = diff*level*ability_k
+  for ii=0,level-1 do
+    diff = diff * hero_k
+  end
+  diff = diff+abbonus
+  --diff = diff+(diff^2)/5e3
+  start = start+diff
+  local value = tostring(math.floor(start/10)*10)
+  --print (value)
+  table.insert(exptable,value..",")
+end
+table.insert (exptable,1,tostring(base)..",")
+local strtable = string.sub(table.concat(exptable),1,string.len(table.concat(exptable))-1)
+print (strtable)
+table.insert(exptable,1,"0,")
+local difftable = {}
+for i=1,maxlevel-1 do
+  local x = string.sub(exptable[i],1,string.len(exptable[i])-1)
+  local y = string.sub(exptable[i+1],1,string.len(exptable[i+1])-1)
+  table.insert(difftable,tostring(y-x)..",")
+end
+print("")
+print(table.concat(difftable))
+
+local exptable2 = {}
+local start2 = 150
+for i=1,50 do
+  local k = 0.3
+  local diff = start2*k
+end
+]]
+
+===== mod_17_master_101_familiar/scripts/familiar_talents.lua =====
+-- ***********************************************
+-- * Ray 2
+-- ***********************************************
+function beholder_megaray_attack()
+
+  local target = Attack.get_target()                            -- epicentre
+  local mindamage,maxdamage,resist = beholder_megaray_calcdamage()
+  Attack.atk_set_damage(resist,mindamage,maxdamage)
+
+  --**********АНИМАЦИЯ КАСТА***********
+  Attack.aseq_rotate(0, target, "cast")
+  Attack.act_rotate(0,0.1, 0, target)
+  local atk_x = Attack.aseq_time(0, "x")                   -- x time of attacker
+
+  local a = Attack.atom_spawn(0,0,"megaray",Attack.angleto(0,target))
+  local acid_x = Attack.aseq_time(a, "x")
+  local acid_y = Attack.aseq_time(a, "y")
+  Attack.aseq_timeshift( 0, acid_x - atk_x )
+  --***********ВЫБИРАЕМ ЦЕЛИ И НАНОСИМ УРОН**********
+  local targets = {}
+  beholder_megaray_enum_targets(target, function (c) table.insert(targets, c) end) -- вызов функции получения целей
+
+  for i,target in ipairs(targets) do
+    Attack.act_posthitmaster(0,"beholder_megaray_posthit",1)
+    common_cell_apply_damage(target, acid_y)       -- apply damage
+    Attack.dmg_timeshift( target, acid_y )
+    local hit_x = Attack.aseq_time( target, "x" )
+    Attack.aseq_timeshift( target, acid_y - hit_x )
+    Attack.atom_spawn(target, acid_y - hit_x*2, "hll_beholder_post", 0, true)
+
+  end
+  --Attack.cam_shake()
+  --Attack.setnodimming()
+
+  return true
+
+end
+
+
+function beholder_megaray_enum_targets(target,func)
+
+  local ang = Attack.angleto(0, target)
+  local k = 0.8 -- окрестность луча в метрах, в пределах которой мы хотим наносить урон
+  function select(c)
+    local id = Attack.cell_id(c)
+    if Attack.act_enemy(c) or Attack.act_ally(c) then
+        func(c)
+    end
+  end
+
+  for i=1,Attack.act_count()-1 do
+
+    local ang2 = Attack.angleto(0,i)
+    local d = Attack.cell_mdist(0,i)
+    local gamma = math.abs( ang - ang2 )
+      if gamma < 1 then  -- проверяем, чтобы в область попадания не попали цели за спиной аттакера (см. график синуса)
+        if d*math.sin(gamma) < k then
+          --local actor=Attack.get_caa(i)
+          if not Attack.act_equal(0,i) then
+            select(i)
+          end
+        end
+      end
+  end
+  return true
+
+end
+
+
+function beholder_megaray_filter(cell,present)
+
+  local mindamage,maxdamage,resist = beholder_megaray_calcdamage()
+  Attack.atk_set_damage(resist,mindamage,maxdamage) --это добавлено потому, что у нас нет урона (только спешалы). сделаем правильный хинт
+
+  if present then
+    return true
+  end
+  return Attack.act_enemy(cell) and Attack.act_applicable(cell)
+
+end
+
+
+function beholder_megaray_highlight(target)
+
+  beholder_megaray_enum_targets(target, function (c) Attack.cell_select(c, "avenemy") end)
+  return true
+
+end
+
+function beholder_megaray_calcdamage()
+
+  local talent_level = handler_get_nl_level("fam_talent_level_megaray")
+  local intbonus = tonumber(Attack.get_custom_param("intbonus"))*HInt()
+  local destruction_bonus = tonumber(Attack.get_custom_param("destruction_bonus"))*tonumber(Logic.hero_lu_skill("destroyer"))
+
+  local mindamage = tonumber(Attack.get_custom_param("damage_base_min"))
+  local minbonus = math.floor(tonumber(Attack.get_custom_param("damage_perlevel_min"))*talent_level)
+  local maxdamage = tonumber(Attack.get_custom_param("damage_base_max"))
+  local maxbonus = math.floor(tonumber(Attack.get_custom_param("damage_perlevel_max"))*talent_level)
+  local resist = Attack.get_custom_param("resist")
+
+  local herobonus_min = math.floor(((mindamage+minbonus)/100)*(intbonus+destruction_bonus))
+  local herobonus_max = math.floor(((maxdamage+maxbonus)/100)*(intbonus+destruction_bonus))
+
+  local min_final = mindamage+minbonus+herobonus_min
+  local max_final = maxdamage+maxbonus+herobonus_max
+
+  if Logic.hero_lu_var("fam_released") == "2" then
+    local coeff = (100+tonumber(Game.Config("familiar_beh/params/released_bonus")))/100
+    min_final = math.ceil(min_final*coeff)
+    max_final = math.ceil(max_final*coeff)
+  end
+
+  return min_final,max_final,resist
+
+end
+
+function beholder_megaray_selcells()
+
+  for c=0,Attack.cell_count()-1 do
+
+    local i = Attack.cell_get(c)
+
+    if Attack.act_enemy(i) and (not Attack.act_pawn(i) or Attack.act_feature(i,"boss")) then
+      if Attack.act_applicable(i) then
+        Attack.marktarget(i)
+      end
+    end
+
+  end
+  return true
+
+end
+
+function beholder_megaray_posthit(damage,addrage,attacker,receiver,minmax,userdata,hitbacking)
+
+  if (minmax==0) and damage>0 and not Attack.act_ally(receiver) then
+    local rounds = tonumber(Logic.hero_lu_var("fam_rounds"))
+    if rounds <= 15 then
+
+      local kexp = tonumber(Attack.get_custom_param("xp_coeff"))
+      local damage = math.min(damage,Attack.act_totalhp(receiver))
+      local xp_add = math.ceil(damage/kexp)
+      --familiar_xp_infohandler(exp_add)
+      if rounds > 7 then
+      xp_add = math.ceil (xp_add/2)
+      end
+      familiar_xp_handler_talent("megaray",xp_add)
+
+    end
+  end
+  return damage,addrage
+
+end
+
+--************************************************
+--* Deadraiser
+--************************************************
+function beholder_deadraiser_attack()
+
+  local cycle = Attack.get_cycle()
+  local target = Attack.get_target()
+
+  if (cycle == 0) then
+
+    local damage = beholder_deadraiser_calcdamage()
+    local corpse = Attack.cell_get_corpse(target)
+    local fullhp = Attack.act_initsize(corpse)*Attack.act_get_par(corpse,"health")
+    Attack.val_store("deadraiser_source",Attack.cell_get_corpse(target))
+    Attack.val_store("deadraiser_hp",math.min(damage,fullhp))
+    Attack.next(0)
+
+  elseif (cycle == 1) then
+
+    local source = Attack.val_restore("deadraiser_source")
+    local raisehp = Attack.val_restore("deadraiser_hp")
+    local cell = Attack.get_cell(source)
+
+    Attack.act_aseq(0,"cast")
+    local x = Attack.aseq_time(0,"x")
+
+    --***********Разбираемся с источником*********
+    local removecount = math.ceil (raisehp/Attack.act_get_par(source,"health"))
+    local corpsesize = Attack.act_initsize(source)
+
+    if removecount >= corpsesize then
+      Attack.cell_remove_last_corpse(cell)
+    else Attack.act_initsize(source,corpsesize-removecount)
+    end
+
+    --**********Разбираемся с целью***********
+    local label = "<label=special_familiar_deadraiser_name>"
+
+    if Attack.cell_is_empty(Attack.get_cell(target)) then -- значит труп
+
+      local targ = Attack.cell_get_corpse(target)
+      local raisecount = math.floor (raisehp/Attack.act_get_par(targ,"health"))
+      local targinitsize = Attack.act_initsize(targ)
+      local unit_name = actor_name(targ)
+
+      local tx,ty,tz = Attack.act_get_center(targ)
+      Attack.act_move( 0, 1, targ, tx,ty,tz-2.7, false )
+      Attack.act_spawn(target, 0, unit_name, 0, math.max(raisecount,1),Attack.act_slot(targ))
+      Attack.act_nodraw(target, true)
+      local t = 0.7
+      Attack.act_animate(target, "respawn", t)
+      Attack.act_nodraw(target, false, t)
+          Attack.act_fadeout(target, t, t+.5, 1)
+      Attack.act_initsize(target,targinitsize)
+      if raisecount == 0 then
+        Attack.act_hp(target,raisehp)
+      end
+      Attack.act_remove(targ,1.1)
+
+      if raisecount > 1 then
+        Attack.log("add_blog_fam_deadraiser_2","name",blog_side_unit(0,0),"saname",label,"targets",blog_side_unit(target,0),"special",raisecount)
+      else Attack.log("add_blog_fam_deadraiser_1","name",blog_side_unit(0,0),"saname",label,"target",blog_side_unit(target,0))
+      end
+
+    elseif Attack.act_equal(0,target) then -- значит каст сам на себя, лечим
+
+      local healhp = math.min (raisehp,Attack.act_get_par(target,"health")-Attack.act_hp(target))
+      --Attack.act_hp(target,Attack.act_hp(target)+healhp)
+      Attack.act_cure(target,healhp,x)
+      Attack.log("add_blog_fam_deadraiser_3","name",blog_side_unit(0,0),"saname",label,"special",healhp)
+
+    else -- все остальные варианты - просто работа по принципу "жертвоприношения"
+      local raisecount = math.floor (raisehp/Attack.act_get_par(target,"health"))
+      local targsize = Attack.act_size(target)
+      local targinitsize = Attack.act_initsize(target)
+
+      if raisecount == 0 and Attack.act_need_cure(target) then
+        Attack.act_cure(target,math.min(raisehp,Attack.act_get_par(target,"health")-Attack.act_hp(target)),x)
+      else
+        Attack.act_size(target,targsize+raisecount)
+        --Attack.act_initsize(target,targinitsize+raisecount)
+      end
+
+      if raisecount > 1 then
+        Attack.log("add_blog_fam_deadraiser_2","name",blog_side_unit(0,0),"saname",label,"targets",blog_side_unit(target,0),"special",raisecount)
+      else Attack.log("add_blog_fam_deadraiser_1","name",blog_side_unit(0,0),"saname",label,"target",blog_side_unit(target,0))
+      end
+    end
+
+    Attack.atom_spawn(source, 0 , "effect_deadarise",0)
+    Attack.atom_spawn(target, 0 , "effect_deadarise",0)
+
+    local rounds = tonumber(Logic.hero_lu_var("fam_rounds"))
+    if rounds <= 15 then
+      local exp_add = math.ceil(raisehp/tonumber(Attack.get_custom_param("xp_coeff")))
+      if rounds > 7 then
+        exp_add = math.ceil(exp_add/2)
+      end
+      --familiar_xp_infohandler(exp_add)
+      familiar_xp_handler_talent("deadraiser",exp_add)
+    end
+
+  end
+  return true
+
+end
+
+function beholder_deadraiser_selcells()
+
+  local cycle=Attack.get_cycle()
+
+  if (cycle == 0) then
+
+    local corpses = {}  -- тут формируем массив всех трупов на поле боя
+    for c=0,Attack.cell_count()-1 do
+      local i = Attack.cell_get(c)
+      if Attack.cell_is_empty(i) and Attack.cell_present(i) and Attack.cell_get_corpse(i)~=nil and Attack.cell_is_pass(i) then
+        table.insert (corpses,i)
+      end
+    end
+
+    for i,corpse in ipairs(corpses) do -- проверка на вшивость трупов - есть ли такая категория
+      local targ = Attack.cell_get_corpse(corpse)
+      beholder_deadraiser_get_category(targ,true)
+    end
+
+  elseif (cycle == 1) then
+
+    local target = Attack.val_restore("deadraiser_source")
+    local category = beholder_deadraiser_get_category(target,false)
+    local skills = handler_fam_unflatten_skills(Logic.hero_lu_var("fam_skills"))
+    local onself = false
+
+    for ii,ti in ipairs(skills) do -- проверяем, есть ли скилл "некромантия", если есть, то можно кастить на себя
+      if ti.name == "ritual" and ti.rank >= 2 then
+        onself = true
+      end
+    end
+
+    --local cells = {}
+    for ii=0,Attack.cell_count()-1 do
+
+      local i = Attack.cell_get(ii)
+
+      if Attack.act_ally(i) then -- вариант каста на дружественную нежить и себя
+        local name = actor_name(i)
+        if string.find(Attack.get_custom_param(category.."_target"),','..name..',',1,true) then
+          Attack.marktarget(i)
+        elseif Attack.act_equal(0,i) and onself then  -- вариант каста на себя
+          Attack.marktarget(i)
+        end
+      elseif Attack.cell_has_ally_corpse(i) and Attack.cell_present(i) and Attack.cell_is_empty(i) and Attack.cell_is_pass(i) then
+        local name = actor_name(Attack.cell_get_corpse(i))
+        if string.find(Attack.get_custom_param(category.."_target"),','..name..',',1,true) then -- каст на труп
+          Attack.marktarget(i)
+        end
+      end
+
+    end
+
+  end
+  return true
+
+end
+
+
+
+function beholder_deadraiser_get_category(corpse,calccells)
+
+  local categories = {"humanoid","magi","ghostfodder","spider","beholder","dragonfodder"}
+  local name = actor_name (corpse)
+
+  for ii,category in ipairs(categories) do
+    if string.find(Attack.get_custom_param(category), ','..name..',', 1, true) then
+      if calccells then
+        Attack.marktarget(corpse)
+      end
+      return category
+    end
+  end
+
+end
+
+
+function beholder_deadraiser_calcdamage()
+
+  local talent_level = tonumber(Logic.hero_lu_var("fam_talent_level_deadraiser"))-1 -- везде минус единица, первый уровень не дает бонуса
+  local levelbonus = tonumber(Attack.get_custom_param("hp_perlevel"))*talent_level
+  local leveldamage = tonumber(Attack.get_custom_param("hp_base"))+levelbonus
+  local intbonus = tonumber(Attack.get_custom_param("intbonus"))*Logic.get_hero_intellect() -- в процентах !!
+  local intbonus_abs = math.floor ((leveldamage/100)*intbonus)
+  local damage_final = leveldamage+intbonus_abs
+
+  if Logic.hero_lu_var("fam_released") == "2" then
+    local coeff = (100+tonumber(Game.Config("familiar_beh/params/released_bonus")))/100
+    damage_final = math.ceil(damage_final*coeff)
+  end
+
+  return damage_final
+
+end
+
+--************************************************
+--*Teleport Assault
+--************************************************
+function familiar_teleport_assault_selcells()
+
+  --Attack.direction(true)
+  --Attack.multiselect(7)
+
+  local ccnt=Attack.cell_count()
+  for i=0,ccnt-1 do
+    local c = Attack.cell_get(i)
+    if Attack.act_enemy(c) then
+      for j=0,5 do
+        local adj=Attack.cell_adjacent(c,j)
+        if Attack.cell_present(adj) and Attack.cell_is_pass(adj) and Attack.cell_is_empty(adj) then
+          Attack.marktarget(adj)
+        end
+      end
+    end
+  end
+  return true
+
+end
+
+
+function familiar_teleport_assault_highlight(target)
+
+  for i=0,5 do
+    local adj=Attack.cell_adjacent(target,i)
+    if Attack.act_enemy(adj) then
+      Attack.cell_select(adj,"avenemy")
+    end
+  end
+
+end
+
+
+function familiar_teleport_assault_attack()
+
+  local target = Attack.get_target()
+  local mindamage,maxdamage,resist = familiar_teleport_assault_calcdamage()
+  Attack.atk_set_damage(resist,mindamage,maxdamage)
+
+
+  local tshift = aseq_spinleport(0,target,0,"teleassault")
+
+  local receivers = {}
+  for i=0,5 do
+    local adj=Attack.cell_adjacent(target,i)
+    if Attack.act_enemy(adj) then
+      table.insert(receivers,adj)
+    end
+  end
+
+  for ii,receiver in ipairs(receivers) do
+    Attack.act_posthitmaster(0,"familiar_teleport_assault_posthit",1)
+    common_cell_apply_damage(receiver,0)
+    Attack.dmg_timeshift(receiver,tshift)
+    Attack.aseq_timeshift(receiver,tshift)
+  end
+
+
+
+  return true
+
+end
+
+function familiar_teleport_assault_filter(cell,present)
+
+  local mindamage,maxdamage,resist = familiar_teleport_assault_calcdamage()
+  Attack.atk_set_damage(resist,mindamage,maxdamage) --это добавлено потому, что у нас нет урона (только спешалы). сделаем правильный хинт
+
+  if present then
+    return true
+  end
+  return Attack.act_enemy(cell) and Attack.act_applicable(cell)
+
+end
+
+function familiar_teleport_assault_calcdamage()
+
+  local talent_level = handler_get_nl_level("fam_talent_level_teleassault")
+  local rushbonus = tonumber(Attack.get_custom_param("rushbonus"))*tonumber(Logic.hero_lu_skill("rush"))
+
+  local mindamage = tonumber(Attack.get_custom_param("damage_base_min"))
+  local minbonus = math.floor(tonumber(Attack.get_custom_param("damage_perlevel_min"))*talent_level)
+  local maxdamage = tonumber(Attack.get_custom_param("damage_base_max"))
+  local maxbonus = math.floor(tonumber(Attack.get_custom_param("damage_perlevel_max"))*talent_level)
+  local resist = Attack.get_custom_param("resist")
+
+  local herobonus_min = math.floor(((mindamage+minbonus)/100)*rushbonus)
+  local herobonus_max = math.floor(((maxdamage+maxbonus)/100)*rushbonus)
+
+  local min_final = mindamage+minbonus+herobonus_min
+  local max_final = maxdamage+maxbonus+herobonus_max
+
+  if Logic.hero_lu_var("fam_released") == "2" then
+    local coeff = (100+tonumber(Game.Config("familiar_beh/params/released_bonus")))/100
+    min_final = math.ceil(min_final*coeff)
+    max_final = math.ceil(max_final*coeff)
+  end
+
+  return min_final,max_final,resist
+
+end
+
+function familiar_teleport_assault_posthit(damage,addrage,attacker,receiver,minmax,userdata,hitbacking)
+
+  if (minmax==0) and damage>0 and not Attack.act_ally(receiver) then
+    local rounds = tonumber(Logic.hero_lu_var("fam_rounds"))
+    if rounds <= 15 then
+
+      local kexp = tonumber(Attack.get_custom_param("xp_coeff"))
+      local damage = math.min(damage,Attack.act_totalhp(receiver))
+      local xp_add = math.ceil(damage/kexp)
+      --familiar_xp_infohandler(exp_add)
+      if rounds > 7 then
+      xp_add = math.ceil (xp_add/2)
+      end
+      familiar_xp_handler_talent("teleassault",xp_add)
+
+    end
+  end
+  return damage,addrage
+
+end
+
+function aseq_spinleport(actor,target,tshift,anim,angleto)
+
+  local nearest_dist, nearest_enemy = 10e10, nil
+  for i=1,Attack.act_count()-1 do
+    if Attack.act_enemy(i) then
+      local d = Attack.cell_dist(target,i)
+      if d < nearest_dist then nearest_dist = d; nearest_enemy = i;
+      end
+    end
+  end
+
+  local angtarget = 0
+  if nearest_enemy == nil then
+    angtarget = Attack.angleto(actor,target)
+  else
+    angtarget = Attack.angleto(target,nearest_enemy)
+  end
+  if angleto ~= nil then
+    angtarget = Attack.angleto(target,angleto)
+  end
+
+  local seq_dur = 0.5
+  local anim_dur = 0
+
+  Attack.act_rotate(tshift,tshift+seq_dur-0.05,actor,4*math.pi)
+  local tx,ty,tz=Attack.act_get_center(actor)
+  Attack.act_move(tshift,tshift+seq_dur-0.05,actor,tx,ty,tz+1)
+  Attack.atom_spawn(actor,tshift,"hll_telein")
+  Attack.act_fadeout(actor,tshift,tshift+seq_dur-0.05)
+
+  --Attack.act_teleport(actor,target,tshift+seq_dur)
+
+  Attack.act_fadeout(actor,tshift+seq_dur+0.05,tshift+2*seq_dur,255,0)
+  Attack.atom_spawn(target,tshift,"hll_teleout")
+  if anim ~= "void" and anim ~= nil then
+    Attack.act_aseq(actor,anim)
+
+    anim_dur = Attack.aseq_time(actor,"x")
+  end
+      Attack.aseq_timeshift(actor,tshift+seq_dur)
+  Attack.act_rotate(tshift+seq_dur,tshift+2*seq_dur,actor,-4*math.pi+angtarget)
+  local mx,my,mz=Attack.act_get_center(target)
+  Attack.act_move(tshift+seq_dur,tshift+seq_dur+0.01,actor,mx,my,mz+1)
+  Attack.act_move(tshift+seq_dur+0.05,tshift+2*seq_dur,actor,mx,my,mz)
+
+  return tshift+seq_dur+anim_dur
+
+end
+
+function aseq_spinleport_in(target,angleto)
+
+  local seq_dur = 0.5
+
+  Attack.act_rotate(0,seq_dur,target,4*math.pi+angleto)
+  local tx,ty,tz=Attack.act_get_center(target)
+  Attack.act_move(0,0.05,target,tx,ty,tz+1)
+  Attack.act_move(0.1,seq_dur,target,tx,ty,tz)
+  Attack.atom_spawn(target,0,"hll_teleout")
+  Attack.act_fadeout(target,0,0.01)
+  Attack.act_aseq(target,"teleout")
+  Attack.aseq_timeshift(target,0.05)
+
+  return true
+
+end
+
+function aseq_spinleport_out(target,kill)
+
+  local seq_dur = 0.5
+
+  Attack.act_rotate(0,seq_dur,target,4*math.pi)
+  local tx,ty,tz=Attack.act_get_center(target)
+  Attack.act_move(0,seq_dur,target,tx,ty,tz+1)
+  Attack.atom_spawn(target,"hll_telein")
+  Attack.act_fadeout(target,0,seq_dur)
+  if kill then
+    Attack.act_remove(target)
+  end
+  return true
+
+end
+--************************************************
+--*Spell alt_tactics
+--************************************************
+
+function spell_army_disposition_summoning_attack()
+
+  local target = Attack.get_target()
+  local done = Logic.hero_lu_var("familiar_summoned")
+
+  if done == nil or done == "0" then
+
+    local name = "familiar_beh"
+    summon_familiar(name,target)
+    Logic.hero_lu_var("familiar_summoned","1")
+    --return true
+
+  elseif skill_power("tactics") > 0 then
+
+    local cycle = Attack.get_cycle()
+
+    if cycle == 0 then
+      Attack.val_store("source",target)
+      Attack.next(0)
+    else
+      local source = Attack.val_restore("source")
+      if Attack.get_caa(source) ~= nil then
+
+        local effect1 = Attack.atom_spawn(source, 0, "effect_unit_out", 0)
+        local effect2 = Attack.atom_spawn(target, 0, "effect_unit_in", 0)
+        Attack.act_teleport(source, target, 0)
+
+      end
+    end
+
+  else Attack.arena_text("<label=arena_familiar_summoned>")
+  end
+
+  return true
+
+end
+
+
+function calccells_army_disposition_summoning()
+
+  local done = Logic.hero_lu_var("familiar_summoned")
+
+  if done == nil or done == "0" then
+
+    calccells_ally_empty_around()
+
+  elseif skill_power("tactics") > 0 then
+
+    if done == "1" then
+      Attack.log("add_blog_tactics")
+      Logic.hero_lu_var("familiar_summoned","2")
+    end
+    --Attack.arena_text("<label=bah_tactics>")
+
+    calccells_army_disposition()
+
+  else
+
+    calccells_ally_empty_around()
+
+  end
+  return true
+
+end
+
+function tgroup_selector_attack()
+
+  local enables = Attack.get_custom_param("enables")
+  for i=1,3 do
+    Attack.act_enable_attack(0,"tgroup_selector_"..tostring(i),false)
+  end
+  for j=1,text_par_count(enables) do
+    Attack.act_enable_attack(0,text_dec(enables,j),true)
+  end
+
+  return true
+
+end
+
+function tgroup_cancel_attack()
+
+  local disables = Attack.get_custom_param("disables")
+  for i=1,text_par_count(disables) do
+    Attack.act_enable_attack(0,text_dec(disables,i),false)
+  end
+  for j=1,3 do
+    local jj=4-j
+    Attack.act_enable_attack(0,"tgroup_selector_"..tostring(jj),true)
+  end
+
+  return true
+
+end
+
+
+===== mod_17_master_101_familiar/scripts/familiar_textgen.lua =====
+--****************************************
+--* ТАЛАНТЫ
+--****************************************
+
+function text_talent_megaray()
+
+  local talent_string = fam_text_talent_common("megaray")
+  local mindmg,maxdmg = beholder_megaray_calcdamage()
+  talent_string=talent_string.."<label=special_familiar_talent_damstring>: <color=225,225,225>"..tostring(mindmg).."-"..tostring(maxdmg).."</color><br>"
+  if HInt() > 0 then
+    local intbonus = HInt()*tonumber(Attack.get_custom_param("intbonus"))
+    talent_string=talent_string.."<color=0,225,0>+"..tostring(intbonus).."% <label=special_familiar_megaray_intbonus></color>"
+  end
+  if tonumber(Logic.hero_lu_skill("destroyer")) > 0 then
+    local destbonus = tonumber(Logic.hero_lu_skill("destroyer"))*tonumber(Attack.get_custom_param("destruction_bonus"))
+    talent_string=talent_string.."<br><color=0,225,0>+"..tostring(destbonus).."% <label=special_familiar_megaray_destbonus></color>"
+  end
+
+  return talent_string
+
+end
+
+
+function text_talent_deadraiser()
+
+  local talent_string = fam_text_talent_common("deadraiser")
+  local damage = beholder_deadraiser_calcdamage()
+  talent_string=talent_string.."<label=special_familiar_deadraiser_damstring>: <color=225,225,225>"..tostring(damage).."</color><br>"
+  if HInt() > 0 then
+    local intbonus = HInt()*tonumber(Attack.get_custom_param("intbonus"))
+    talent_string=talent_string.."<color=0,225,0>+"..tostring(intbonus).."% <label=special_familiar_deadraiser_intbonus></color>"
+  end
+
+  return talent_string
+
+end
+
+function text_talent_teleassault()
+
+  local talent_string = fam_text_talent_common("teleassault")
+  local mindmg,maxdmg = familiar_teleport_assault_calcdamage()
+  talent_string=talent_string.."<label=special_familiar_talent_damstring>: <color=225,225,225>"..tostring(mindmg).."-"..tostring(maxdmg).."</color><br>"
+  if tonumber(Logic.hero_lu_skill("rush")) > 0 then
+    local skillbonus = tonumber(Logic.hero_lu_skill("rush"))*tonumber(Attack.get_custom_param("rushbonus"))
+    talent_string=talent_string.."<color=0,225,0>+"..tostring(skillbonus).."% <label=special_familiar_teleassault_rushbonus></color>"
+  end
+
+  return talent_string
+
+end
+
+
+function fam_text_talent_common(talent)
+
+  local descript_label = "<label=special_familiar_"..talent.."_descript>"
+  local tstring = descript_label.."<br><br><label=special_familiar_talent_level>: <color=225,225,225>"
+  local level = Logic.hero_lu_var("fam_talent_level_"..talent)
+  local xp = Logic.hero_lu_var("fam_talent_exp_"..talent)
+  local nextlevel = familiar_get_talent_nextlevel(talent,level)
+  tstring = tstring..level.."</color> <color=120,120,120>("..xp.."/"..nextlevel..")</color><br>"
+
+  return tstring
+
+end
+
+
+function familiar_get_talent_nextlevel(talent,level)
+
+  local nextlevel = text_dec(Game.Config("fam_exptable_talent_"..talent),tonumber(level))
+  if nextlevel == nil then nextlevel = text_dec(Game.Config("fam_exptable_talent_"..talent),tonumber(level)-1) end
+  return nextlevel
+
+end
+
+--********************************************
+--* СПОСОБНОСТИ
+--********************************************
+
+function text_familiar_feature()
+
+  local fstring = "<label=familiar_descript><br><br><label=familiar_level>: <color=225,225,225>"
+  local level = Logic.hero_lu_var("fam_level_main")
+  local xp = Logic.hero_lu_var("fam_exp_main")
+  local nextlevel = Game.Config("fam_level_threshold")
+  fstring = fstring..level.."</color> <color=120,120,120>("..xp.."/"..nextlevel..")</color><br>"
+  fstring = fstring.."<label=familiar_skills>:<br>"
+  local skills = handler_fam_unflatten_skills(Logic.hero_lu_var("fam_skills"))
+  if table.getn(skills) == 0 and Logic.hero_lu_var("fam_released") ~= "2" then
+    fstring = fstring.."<color=180,180,180><label=familiar_noskills></color><br>"
+  else
+    if Logic.hero_lu_var("fam_released") == "2" then
+      local header = "<label=fam_skill_released_header>"
+      local hint = "<label=fam_skill_released_hint>"
+      fstring = fstring.."<color=225,180,0>"..header.."</color><br>"..hint.."<br>"
+    end
+
+    for ii,ti in ipairs(skills) do
+      local name,rank = ti.name,ti.rank
+      local header = Game.Config("familiar_beh/skills/"..name.."/hintgroup").."header"
+          local maxrank = Game.Config("familiar_beh/skills/"..name.."/rank")
+      fstring = fstring.."<color=225,180,0><label="..header.."> </color><color=120,120,120>("..tostring(rank).."/"..maxrank..")</color><br>"
+          local hint = Game.Config("familiar_beh/skills/"..name.."/hintgroup").."rank_"..rank.."_hint"
+          fstring = fstring.."<label="..hint.."><br>"
+    end
+  end
+
+  return fstring
+
+end
+
+
+function text_familiar_attack()
+
+  local fstring = "<label=fam_attack_descript><br><label=fam_feature_level>: <color=225,225,225>"
+  local level = Logic.hero_lu_var("fam_level_attack")
+  local xp = Logic.hero_lu_var("fam_exp_attack")
+  local nextlevel = familiar_get_atkdef_nextlevel("attack",level)
+  fstring = fstring..level.."</color> <color=120,120,120>("..xp.."/"..nextlevel..")</color><br>"
+  local atkbonus = math.ceil(tonumber(Game.Config("familiar_beh/params/attack_perlevel"))*(level-1))
+  fstring = fstring.."<color=0,225,0>+"..atkbonus.." <label=fam_attack_bonus></color>"
+
+  return fstring
+
+end
+
+
+function text_familiar_defense()
+
+  local fstring = "<label=fam_defense_descript><br><label=fam_feature_level>: <color=225,225,225>"
+  local level = Logic.hero_lu_var("fam_level_defense")
+  local xp = Logic.hero_lu_var("fam_exp_defense")
+  local nextlevel = familiar_get_atkdef_nextlevel("defense",level)
+  fstring = fstring..level.."</color> <color=120,120,120>("..xp.."/"..nextlevel..")</color><br>"
+  local defbonus = math.ceil(tonumber(Game.Config("familiar_beh/params/defense_perlevel"))*(level-1))
+  fstring = fstring.."<color=0,225,0>+"..defbonus.." <label=fam_defense_bonus></color>"
+
+  return fstring
+
+end
+
+function familiar_get_atkdef_nextlevel(atkdef,level)
+
+  local nextlevel = text_dec(Game.Config("fam_exptable_"..atkdef),tonumber(level))
+  if nextlevel == nil then nextlevel = text_dec(Game.Config("fam_exptable_"..atkdef),tonumber(level)-1) end
+  return nextlevel
+
+end
+
+function text_hates_dwarves()
+
+  return Game.Config("familiar_beh/params/dwarf_bonus")
+
+end
+--****************************
+--*ДИАЛОГОВЫЕ ТЕКСТГЕНЫ
+--****************************
+
+function familiar_random_chatter()
+
+  local rnd = tostring(math.random(5))
+  return "<label=fam_random_chatter_"..rnd..">"
+
+end
+
+
+function text_spend_skillpoint(ind)
+
+  local skillget = text_dec(Logic.hero_lu_var("levelup_skills"),tonumber(ind))
+  local label, descript
+  local skillrank = tonumber(string.sub(skillget,1,1))
+
+  if skillrank == 0 then
+    label = "<label=fam_skillspend_new>"
+    descript = "<label=fam_skill_"..string.sub(skillget,2).."_rank_1_hint>"
+  elseif skillrank > 1 then
+    label = "<label=fam_skillspend_up>"
+    descript = "<label=fam_skill_"..string.sub(skillget,2).."_rank_"..string.sub(skillget,1,1).."_hint>"
+  end
+
+  local skill_label = "<label=fam_skill_"..string.sub(skillget,2).."_header>"
+  local dstring = label.." <color=200,40,40>"..skill_label.."<color>"
+  local dstring = dstring.."<br><color=70,70,70>"..descript.."<color>"
+
+  return dstring
+
+end
+
+function familiar_skillspend_mainstring()
+
+  local label = "<color=120,120,120><label=fam_skillspend_mainstring_head> "
+  local skillpoints = Logic.hero_lu_var("fam_skillpoints")
+  return label..tostring(skillpoints)..")</color>"
+
+end
+
+function fam_allegiance_label()
+
+  local altable = Game.Config("fam_allegiance_levels")
+  local reply = "0"
+  local level = tonumber(Logic.hero_lu_var("fam_level_main"))
+
+  if level >= tonumber(text_dec(altable,1)) then
+    reply = "1"
+    if level >= tonumber(text_dec(altable,2)) then
+      reply = "2"
+      if level >= tonumber(text_dec(altable,3)) then
+        reply = "3"
+      end
+    end
+  end
+
+  if Logic.hero_lu_var("fam_released") == "2" then
+    reply = "4"
+  end
+
+  return "<label=fam_allegiance_label_"..reply..">"
+
+end
+
+function familiar_allegiance_answer()
+
+  local question = Logic.hero_lu_var("fam_dialog_allegiance_question")
+  local label = "fam_unlock_text_answer_"..question
+
+  return "<label="..label..">"
+
+end
+
+function familiar_allegiance_reply()
+
+  local question = Logic.hero_lu_var("fam_dialog_allegiance_question")
+  local label = "fam_unlock_text_reply_"..question
+
+  return "<label="..label..">"
+
+end
+
+function fam_autosummon_question()
+
+  local auto = Logic.hero_lu_var("fam_autosummon")
+  if auto == "true" then
+    return "<label=fam_autosummon_turnoff>"
+  else
+    return "<label=fam_autosummon_turnon>"
+  end
+
+end
+
+--*******************************************
+--*******ВСЯКОЕ РАЗНОЕ
+--*******************************************
+
+function fam_levelup_msgbox()
+
+  local mstring = "<label=familiar_levelup_msgbox_label><br>"
+  local lcoeff = handler_nonlinear_single(tonumber(Logic.hero_lu_var("fam_level_main")))
+  local dambonus = math.floor(lcoeff*tonumber(Game.Config("familiar_beh/params/damage_perlevel")))
+  local healthbonus = math.floor(lcoeff*tonumber(Game.Config("familiar_beh/params/health_perlevel")))
+
+  if Logic.hero_lu_var("fam_released") == "2" then
+    local coeff = (100+tonumber(Game.Config("familiar_beh/params/released_bonus")))/100
+    dambonus = math.ceil(dambonus*coeff)
+    healthbonus = math.ceil(healthbonus*coeff)
+  end
+
+  local mindmg = math.floor(32*(dambonus)/100)
+  local maxdmg = math.floor(54*(dambonus)/100)
+  mstring = mstring.."<image=familiar_beh.png><br><br>"
+  mstring = mstring.."<label=familiar_levelup_msgbox_level> "..Logic.hero_lu_var("fam_level_main").."<br>"
+  mstring = mstring.."<label=familiar_levelup_msgbox_health> <color=225,180,0>+"..tostring(healthbonus).."</color><br>"
+  mstring = mstring.."<label=familiar_levelup_msgbox_damage> <color=225,180,0>+("..tostring(mindmg).."-"..tostring(maxdmg)..")</color><br>"
+  mstring = mstring.."<color=225,180,0><label=familiar_levelup_msgbox_skillpoints></color>"
+
+  return mstring
+
+end
+
+function fam_summon_infohint()
+
+  local stage = Logic.hero_lu_var("familiar_summoned")
+  if (stage ~= nil and stage ~= "0") and skill_power("tactics") > 0 then
+    return "<label=bah_tactics>"
+  else
+    return "<label=bah_summon_familiar>"
+  end
+
+end
+
+function gen_beholder_stone_hint()
+
+  local hintstr = "<label=beholder_stone_hint_descript><br>"
+  hintstr = hintstr.."<label=beholder_stone_hint_param1><br><label=beholder_stone_hint_param2><br><label=beholder_stone_hint_param3><br><br>"
+  hintstr = hintstr.."<label=beholder_stone_hint_level>: <color=225,180,0>"..Logic.hero_lu_var("fam_level_main").."</color><br>"
+  local rest = Logic.hero_lu_var("fam_rest")
+  if rest ~= "0" then
+    hintstr = hintstr.."<label=beholder_stone_hint_rest>: <color=225,180,0>"..rest.."</color><br>".."<label=beholder_stone_hint_spend_crystals><br>"
+  end
+  hintstr = hintstr.."<label=beholder_stone_hint_annotate>"
+
+  return hintstr
+
+end
+
+function gen_beholder_stone_info()
+
+  local skills = handler_fam_unflatten_skills(Logic.hero_lu_var("fam_skills"))
+  local level = handler_get_nl_level("fam_level_main")
+  local atk_level = tonumber(Logic.hero_lu_var("fam_level_attack"))
+  local def_level = tonumber(Logic.hero_lu_var("fam_level_defense"))
+  local attack = 10
+  local defense = 4
+  local initiative = 4
+  local speed = 1
+  local damagemin = 32
+  local damagemax = 54
+  local health = 180
+
+  for ii,ti in ipairs(skills) do
+    if ti.name == "titan" then
+      health = health + tonumber(text_dec(Game.Config("familiar_beh/skills/titan/param1"),ti.rank))
+    elseif ti.name == "initiative" then
+      initiative = initiative + tonumber(text_dec(Game.Config("familiar_beh/skills/initiative/param1"),ti.rank))
+    elseif ti.name == "speed" then
+      speed = speed + tonumber(text_dec(Game.Config("familiar_beh/skills/speed/param1"),ti.rank))
+    end
+  end
+
+  attack = attack + math.ceil(tonumber(Game.Config("familiar_beh/params/attack_perlevel"))*(atk_level-1))
+  defense = defense + math.ceil(tonumber(Game.Config("familiar_beh/params/defense_perlevel"))*(def_level-1))
+  health = health + math.floor(level*tonumber(Game.Config("familiar_beh/params/health_perlevel")))
+  local dmgmin_plus = math.floor(damagemin*tonumber(Game.Config("familiar_beh/params/damage_perlevel"))*level/100)
+  local dmgmax_plus = math.floor(damagemax*tonumber(Game.Config("familiar_beh/params/damage_perlevel"))*level/100)
+
+  if Logic.hero_lu_var("fam_released") == "2" then
+    local coeff = (100+tonumber(Game.Config("familiar_beh/params/released_bonus")))/100
+    health = math.ceil((health-180)*coeff) + 180
+    dmgmin_plus = math.ceil(dmgmin_plus*coeff)
+    dmgmax_plus = math.ceil(dmgmax_plus*coeff)
+  end
+
+  damagemin = damagemin + dmgmin_plus
+  damagemax = damagemax + dmgmax_plus
+
+  local info = "<label=beholder_stone_info_descript><br><br><align=center><image=familiar_beh.png><br><br>"
+  info = info..--[["<label=beholder_stone_char>:<br><br>]]"<align=center><label=beholder_stone_level>: <color=225,180,0>"..Logic.hero_lu_var("fam_level_main").."</color>"
+  info = info.."<color=120,120,120>("..Logic.hero_lu_var("fam_exp_main").."/"..Game.Config("fam_level_threshold")..")</color><br><br>"
+  info = info.."<label=blog_bits_attack>: <color=225,180,0>"..tostring(attack).."</color><br>"
+  info = info.."<label=blog_bits_defense>: <color=225,180,0>"..tostring(defense).."</color><br>"
+  info = info.."<label=beholder_stone_initiative>: <color=225,180,0>"..tostring(initiative).."</color><br>"
+  info = info.."<label=beholder_stone_speed>: <color=225,180,0>"..tostring(speed).."</color><br>"
+  info = info.."<label=special_familiar_talent_damstring>: <color=225,180,0>"..tostring(damagemin).."-"..tostring(damagemax).."</color><br>"
+  info = info.."<label=beholder_stone_health>: <color=225,180,0>"..tostring(health).."</color><br>"
+  info = info.."<label=beholder_stone_resists>: <color=255,255,255>"..text_get_familiar_resist("physical",skills).."</color>/<color=255,100,100>"..text_get_familiar_resist("fire",skills).."</color>/<color=100,100,255>"..text_get_familiar_resist("magic",skills).."</color>/<color=100,255,100>"..text_get_familiar_resist("poison",skills).."</color><br><br>"
+  info = info.."<label=beholder_stone_skills>:<br><br>"
+
+  local skillstring = ""
+  for ii,ti in ipairs(skills) do
+    local header = Game.Config("familiar_beh/skills/"..ti.name.."/hintgroup").."header"
+    local maxrank = Game.Config("familiar_beh/skills/"..ti.name.."/rank")
+    skillstring = skillstring.."<color=225,180,0><label="..header.."> </color><color=120,120,120>("..tostring(ti.rank).."/"..maxrank..")</color>, "
+  end
+  if skillstring ~= "" then
+    skillstring = string.sub(skillstring,1,string.len(skillstring)-2)
+  end
+
+  info = info..skillstring.."<br><br><label=beholder_stone_talents>:<br><br>"
+  info = info.."<color=225,180,0><label=blog_bits_attack></color>: "..--[[ <label=special_familiar_talent_level>:]]"<color=225,80,0>"..Logic.hero_lu_var("fam_level_attack").."</color><br>"
+  info = info.."<color=225,180,0><label=blog_bits_defense></color>: "..--[[, <label=special_familiar_talent_level>:]]"<color=225,80,0>"..Logic.hero_lu_var("fam_level_defense").."</color><br>"
+
+  local talents = {"megaray","teleassault","deadraiser"}
+  for ii,talent in ipairs(talents) do
+    --Game.InvokeMsgBox("warning",Logic.hero_lu_var("fam_talent_level_deadraiser"))
+    info = info.."<color=225,180,0><label=special_familiar_"..talent.."_name></color>: "--[[, <label=special_familiar_talent_level>:]].."<color=225,80,0>"..tostring(Logic.hero_lu_var("fam_talent_level_"..talent)).."</color><br>"
+  end
+
+  return info
+
+end
+
+function text_get_familiar_resist(resist_type,skills)
+
+  local resist = "0"
+
+  for ii,ti in ipairs (skills) do
+    if ti.name == "carapace" and resist_type == "physical" then
+        resist = text_dec(Game.Config("familiar_beh/skills/carapace/param1"),ti.rank)
+      elseif ti.name == "elements" and resist_type == "magic" then
+        resist = text_dec(Game.Config("familiar_beh/skills/elements/param1"),ti.rank)
+      elseif ti.name == "elements" and resist_type == "poison" then
+        resist = text_dec(Game.Config("familiar_beh/skills/elements/param1"),ti.rank)
+      elseif ti.name == "elements" and resist_type == "fire" then
+        resist = text_dec(Game.Config("familiar_beh/skills/elements/param1"),ti.rank)
+    end
+  end
+  return resist
+
+end
+
+function familiar_release_msgbox()
+
+  local bstring = "<label=fam_release_text>"
+
+  return bstring
+
+end
+
+===== mod_17_master_101_familiar/scripts/logic_familiar.lua =====
+fam_talent_labels = {"blog_bits_attack","blog_bits_defense","special_familiar_deadraiser_name","special_familiar_teleassault_name","special_familiar_megaray_name"}
+
+--*************************************
+--* МОДИФИКАТОРЫ И ПОСТХИТЫ
+--*************************************
+
+function features_familiar_beh_turn()  -- добавлена фишка с максимумом
+
+  local rounds = tonumber(Logic.hero_lu_var("fam_rounds"))
+  Logic.hero_lu_var("fam_rounds",rounds+1) -- храним здесь число раундов, чтобы срезать экспу
+
+  local skills = Pokemon.skills()
+  for ii,ti in ipairs(skills) do
+    local name = ti.name
+    local rank = ti.rank
+    if name == "regen" then
+      local regenpercent,regenmax = Pokemon.skill_param(name,rank)
+      local cur_hp = Attack.act_hp(0)
+      local max_hp = Attack.act_get_par(0,"health")
+      if cur_hp < max_hp then
+        local cure_hp = math.floor(((max_hp/100)*regenpercent))
+                cure_hp = math.min(cure_hp,regenmax)
+        local total_hp = math.min(cure_hp,max_hp-cur_hp)
+
+        Attack.atom_spawn(0, 0, "effect_total_cure")
+        Attack.act_cure(0, total_hp, 0)
+        Attack.act_aseq( 0, "idle" )
+
+        Attack.log("add_blog_fam_regen","name",blog_side_unit(0,0),"special",total_hp)
+
+      end
+    end
+  end
+
+  return true
+
+end
+
+
+function features_familiar_beh_slave(damage,addrage,attacker,receiver,minmax,userdata,hitbacking)
+
+  local skills = handler_fam_unflatten_skills(Logic.hero_lu_var("fam_skills"))
+  local dam = damage
+  local addr = addrage
+
+
+  if minmax == 0 and dam >= Attack.act_hp(receiver) then
+    dam = Attack.act_hp(receiver)-1
+  end
+
+  if minmax == 0 and dam > 0 then
+    local rounds = tonumber(Logic.hero_lu_var("fam_rounds"))
+    if rounds <= 15 then
+      local coeff = tonumber(Game.Config("familiar_beh/params/defense_coeff"))
+      local add_exp = math.ceil(dam/coeff)
+      if rounds >7 then
+        add_exp = math.ceil(add_exp/2)
+      end
+      familiar_xp_handler_atkdef("defense",add_exp,receiver)
+    end
+  end
+
+  return dam,addr
+
+end
+
+
+function features_familiar_beh_master(damage,addrage,attacker,receiver,minmax,userdata,hitbacking)
+
+  local atktype = Attack.get_custom_param("type")
+  local skills = Pokemon.skills()
+  local damage = damage
+
+  if AU.race(receiver,"dwarf") then
+    damage = damage*(100+tonumber(Game.Config("familiar_beh/params/dwarf_bonus")))/100
+  end
+
+  if atktype == "melee" or atktype == "ranged" then
+    if (minmax==0) and damage>0 then
+      local rounds = tonumber(Logic.hero_lu_var("fam_rounds"))
+      if rounds <= 15 then
+
+        local damage = math.min (damage,Attack.act_totalhp(receiver))
+        local coeff = tonumber(Game.Config("familiar_beh/params/attack_coeff"))
+        local add_exp = math.ceil(math.min(damage,Attack.act_totalhp(receiver))/coeff) -- Отредактировали получение экспы
+        if rounds > 7 then
+          add_exp = math.ceil(add_exp/2)
+        end
+        familiar_xp_handler_atkdef("attack",add_exp,attacker)
+
+      end
+    end
+  end
+
+  if minmax==0 and damage>0 and atktype == "ranged" then
+
+    for ii,ti in ipairs(skills) do
+      if ti.name == "dispell" then
+        local chance = tonumber(text_dec(Game.Config("familiar_beh/skills/dispell/param1"),ti.rank))
+        if Game.Random(1,100) <= chance then
+          takeoff_spells(receiver,"bonus")
+          Attack.atom_spawn(receiver,0.5,"magic_dispel")
+          Attack.log("add_blog_fam_dispell","name",blog_side_unit(attacker,0))
+        end
+
+      end
+    end
+  end
+
+  if minmax==0 and damage>0 and atktype == "melee" then -- добавлена фишка с максимумом
+
+    for ii,ti in ipairs(skills) do
+      if ti.name == "vampire" then
+        --local percentage = tonumber(text_dec(Game.Config("familiar_beh/skills/vampire/param1"),ti.rank))
+                --local maxheal = tonumber(text_dec(Game.Config("familiar_beh/skills/vampire/param2"),ti.rank))
+                local percentage,maxheal = Pokemon.skill_param(ti.name,ti.rank)
+
+        if Attack.act_need_cure(attacker) and Attack.act_enemy(receiver) and not (Attack.act_feature(receiver,"undead")) and not  (Attack.act_feature(receiver,"plant")) and not (Attack.act_feature(receiver,"golem")) and not (Attack.act_feature(receiver,"pawn")) then
+          local vamp = math.min(Attack.act_totalhp(receiver),damage*percentage/100)
+          local cure = math.floor(math.min(Attack.act_get_par(attacker,"health")-Attack.act_hp(attacker),vamp+0.5))
+                  cure = math.min(cure,maxheal)
+          Attack.act_cure(attacker,cure,0)
+          Attack.atom_spawn(attacker,0,"effect_total_cure")
+          Attack.act_damage_addlog(receiver,"add_blog_fam_vampire_",true)
+          Attack.log_special(cure)
+        end
+      end
+    end
+
+  end
+
+  return damage,addrage
+
+end
+
+
+function features_familiar_beh_damage(wtm,tshift,dead)
+
+  if dead then
+    Logic.hero_lu_var("fam_rest","5")
+  end
+  return true
+
+end
+function familiar_beh_modificators()
+
+  feat_familiar_apply(0) -- перенакладываем заклинание фамилиара
+  local xp_add = Attack.val_restore(0,"familiar_experience")
+  if xp_add ~= 0 and xp_add ~= nil then
+    Attack.log("add_blog_fam_xp_1","name",blog_side_unit(0,0),"special",xp_add)
+    Attack.val_store(0,"familiar_experience",0)
+  end
+
+  local talent = Attack.val_restore(0,"familiar_got_talent_levelup")
+  if not(talent == "void" or talent == nil) then
+    Attack.log("add_blog_fam_levelup_talent","name",blog_side_unit(0,0),"saname",talent)
+    Attack.val_store(0,"familiar_got_talent_levelup","void")
+  end
+
+  if Attack.val_restore(0,"familiar_got_levelup_inbattle") == 1 then
+    Attack.log("add_blog_fam_levelup_main","name",blog_side_unit(0,0))
+    Game.InvokeMsgBox("warning","<label=familiar_levelup_msgbox>")
+    Attack.val_store(0,"familiar_got_levelup_inbattle",0)
+  end
+
+  if Attack.act_hp(0) == 1 then
+    Attack.log("add_blog_fam_exit","name",blog_side_unit(0,0))
+    aseq_spinleport_out(0,false)
+    Attack.act_kill(0,true,false)
+    --Attack.aseq_remove(0)
+    Attack.cell_remove_last_corpse(0)
+    Logic.hero_lu_var("fam_rest","5")
+    for i=1,Attack.act_count()-1 do
+      if actor_name(i) == "beholder" or actor_name(i) == "beholder2" or actor_name(i) == "dread_eye" or actor_name(i) == "mistik" then
+        Attack.act_del_modificator(i,"beholder_commander_",true)
+      end
+    end
+  end
+
+  return true
+
+end
+
+function feat_familiar_apply(caa)
+
+  local atklev = tonumber(Logic.hero_lu_var("fam_level_attack"))-1
+  local deflev = tonumber(Logic.hero_lu_var("fam_level_defense"))-1
+  local mainlev = handler_get_nl_level("fam_level_main") --tonumber(Logic.hero_lu_var("fam_level_main"))-1
+
+  local dmgbonus = math.floor (mainlev * tonumber(Game.Config("familiar_beh/params/damage_perlevel")))
+  local hpbonus = math.floor (mainlev * tonumber(Game.Config("familiar_beh/params/health_perlevel")))
+  local atkbonus = atklev * tonumber(Game.Config("familiar_beh/params/attack_perlevel"))
+  atkbonus = math.ceil(atkbonus)
+  local defbonus = deflev * tonumber(Game.Config("familiar_beh/params/defense_perlevel"))
+  defbonus = math.ceil(defbonus)
+
+  if Logic.hero_lu_var("fam_released") == "2" then
+    local coeff = (100+tonumber(Game.Config("familiar_beh/params/released_bonus")))/100
+    hpbonus = math.ceil(hpbonus*coeff)
+    dmgbonus = math.ceil(dmgbonus*coeff)
+  end
+
+  if Attack.act_is_spell(caa,"special_feat_familiar") then
+    Attack.act_del_spell(caa,"special_feat_familiar")
+  end
+  --Attack.arena_text("wtfpwnage")
+  Attack.act_apply_spell_begin(caa,"special_feat_familiar",5,false)
+    Attack.act_apply_dmg_spell("physical",0,dmgbonus,0,5,false)
+    Attack.act_apply_par_spell("health",hpbonus,0,0,5,false)
+    Attack.act_apply_par_spell("attack",atkbonus,0,0,5,false)
+    Attack.act_apply_par_spell("defense",defbonus,0,0,5,false)
+  Attack.act_apply_spell_end()
+
+end
+
+function feat_familiar_onremove_dupe(caa)
+
+  local atklev = tonumber(Logic.hero_lu_var("fam_level_attack"))-1
+  local deflev = tonumber(Logic.hero_lu_var("fam_level_defense"))-1
+  local mainlev = tonumber(Logic.hero_lu_var("fam_level_main"))-1
+
+  local dmgbonus = mainlev * tonumber(Game.Config("familiar_beh/params/damage_perlevel"))
+  local hpbonus = mainlev * tonumber(Game.Config("familiar_beh/params/health_perlevel"))
+  local atkbonus = atklev * tonumber(Game.Config("familiar_beh/params/attack_perlevel"))
+  atkbonus = math.ceil(atkbonus)
+  local defbonus = deflev * tonumber(Game.Config("familiar_beh/params/defense_perlevel"))
+  defbonus = math.ceil(defbonus)
+
+  if Attack.act_is_spell(caa,"special_feat_familiar") then
+    Attack.act_del_spell(caa,"special_feat_familiar")
+  else
+    Attack.act_hp(caa,Attack.act_hp(caa)+hpbonus)
+  end
+  Attack.arena_text("wtfpwnage")
+  Attack.act_apply_spell_begin(caa,"special_feat_familiar_dupe",1,false)
+    --Attack.act_spell_param(caa,"special_feat_familiar","tohealth",hpbonus)
+    Attack.act_apply_dmg_spell("physical",0,dmgbonus,0,1,false)
+    Attack.act_apply_par_spell("health",hpbonus,0,0,1,false)
+    Attack.act_apply_par_spell("attack",atkbonus,0,0,1,false)
+    Attack.act_apply_par_spell("defense",defbonus,0,0,1,false)
+  Attack.act_apply_spell_end()
+
+end
+
+--*************************************
+--*ОСНОВНАЯ ЛОГИКА
+--*************************************
+
+function generate_familiar()
+        local familiar = Game.Config("familiar")
+        if familiar == "disable" then return end
+        if familiar == "auto" then
+                local hero_class = Game.HSP_class()
+                if hero_class == nil or hero_class < 0 then
+                hero_class = 0
+                end
+        local fam_data=Game.Config("fam_class")
+        familiar = text_dec(fam_data,hero_class+1)
+        end
+        Logic.hero_lu_var("fam_class",familiar)
+        Logic.hero_lu_var("fam_level_main",1)
+        Logic.hero_lu_var("fam_exp_main",0)
+    Logic.hero_lu_var("fam_level_attack",1)
+    Logic.hero_lu_var("fam_exp_attack",0)
+    Logic.hero_lu_var("fam_level_defense",1)
+    Logic.hero_lu_var("fam_exp_defense",0)
+    Logic.hero_lu_var("fam_talent_level_megaray",1)
+    Logic.hero_lu_var("fam_talent_level_teleassault",1)
+    Logic.hero_lu_var("fam_talent_level_deadraiser",1)
+    Logic.hero_lu_var("fam_talent_exp_megaray",0)
+        Logic.hero_lu_var("fam_talent_exp_teleassault",0)
+    Logic.hero_lu_var("fam_talent_exp_deadraiser",0)
+    Logic.hero_lu_var("fam_skillpoints",0)
+    Logic.hero_lu_var("fam_released",0)
+    Logic.hero_lu_var("fam_rest","0")
+
+    local skills = {}
+    Logic.hero_lu_var("fam_skills",handler_fam_flatten_skills(skills))
+    Logic.hero_lu_var("levelup_skills",familiar_randomize_levelup())
+
+    local fam_item=Game.Config(familiar.."/item")
+
+        Logic.hero_add_item(fam_item)
+        Game.GVSNumInc("units_kupleno", "familiar_beh", 1)
+
+        return true
+end
+
+
+function initialize_familiar (unit_name,target)
+
+  Logic.hero_lu_var("fam_rounds",0)
+
+  local fam_level_main = tonumber(Logic.hero_lu_var("fam_level_main"))-1 -- минус единица, потому как первый уровень ничего не дает
+  local fam_level_main_nl = handler_get_nl_level("fam_level_main")
+
+  local fam_initiative_bonus=0
+  local fam_speed_bonus=0
+  local fam_health=math.floor(fam_level_main_nl*tonumber(Game.Config("familiar_beh/params/health_perlevel")))
+  local fam_titan_bonus=0
+  local fam_resists = {
+  {name="physical", res=0},
+  {name="magic",    res=0},
+  {name="poison",   res=0},
+  {name="fire",     res=0}
+  }
+  local deadraiser_bonus = math.ceil(tonumber(Logic.hero_lu_skill("necromancy"))/2)
+
+  local skills = handler_fam_unflatten_skills(Logic.hero_lu_var("fam_skills"))
+
+  for ii,ti in ipairs (skills) do -- учитываем все стартовые бонусы от скиллов
+
+    local name = ti.name
+    local rank = ti.rank
+    if name == "speed" then
+      fam_speed_bonus = tonumber(text_dec(Game.Config("familiar_beh/skills/speed/param1"),rank))
+    end
+    if name == "initiative" then
+      fam_initiative_bonus = tonumber(text_dec(Game.Config("familiar_beh/skills/initiative/param1"),rank))
+    end
+    if name == "carapace" then
+      local tores = tonumber(text_dec(Game.Config("familiar_beh/skills/carapace/param1"),rank))
+      table.remove(fam_resists,1)
+      table.insert(fam_resists,1,{name=handler_i_resist(1),res=tores})
+    end
+    if name == "elements" then
+      local tores = tonumber(text_dec(Game.Config("familiar_beh/skills/elements/param1"),rank))
+      for i=2,4 do
+      table.remove(fam_resists,i)
+      table.insert(fam_resists,i,{name=handler_i_resist(i),res=tores})
+      end
+    end
+    if name == "titan" then
+      fam_titan_bonus = fam_titan_bonus + tonumber(text_dec(Game.Config("familiar_beh/skills/titan/param1"),rank))
+    end
+    if name == "ritual" then
+      deadraiser_bonus = deadraiser_bonus+1
+    end
+    if name == "commander" then
+      local atkbonus = tonumber(text_dec(Game.Config("familiar_beh/skills/commander/param1"),rank))
+      local inibonus = tonumber(text_dec(Game.Config("familiar_beh/skills/commander/param2"),rank))
+      for i=1,Attack.act_count()-1 do
+        if (actor_name(i) == "beholder" or actor_name(i) == "beholder2" or actor_name(i) == "dread_eye" or actor_name(i) == "mistik") and Attack.act_ally(i) then
+          Attack.act_attach_modificator(i,"attack","beholder_commander_atk",atkbonus,0,0,1000)
+          if inibonus > 0 then
+            Attack.act_attach_modificator(i,"initiative","beholder_commander_ini",inibonus,0,0,1000)
+          end
+        end
+      end
+    end
+
+  end
+
+  if Logic.hero_lu_var("fam_released") == "2" then
+    local coeff = (100+tonumber(Game.Config("familiar_beh/params/released_bonus")))/100
+    fam_titan_bonus = math.ceil(fam_titan_bonus*coeff)
+    fam_health = math.ceil(fam_health*coeff)
+  end
+
+  if fam_titan_bonus ~= 0 then
+    local loc_health = Attack.act_hp(target)
+    Attack.act_attach_modificator(target,"health","familiar_health",fam_titan_bonus,0,0,1000)
+    Attack.act_hp( target, loc_health + fam_titan_bonus )
+  end
+
+  if fam_health ~= 0 then
+    local loc_health = Attack.act_hp(target)
+    Attack.act_hp(target,loc_health + fam_health)
+  end
+
+  if fam_speed_bonus ~= 0 then
+    Attack.act_attach_modificator(target,"speed","familiar_speed",fam_speed_bonus,0,0,1000)
+    Attack.act_ap( target, 1 + fam_speed_bonus )
+  end
+
+  if fam_initiative_bonus ~= 0 then
+    Attack.act_attach_modificator(target,"initiative","familiar_initiative",fam_initiative_bonus,0,0,1000)
+  end
+
+  if deadraiser_bonus ~= 0 then
+    Attack.act_charge(target,deadraiser_bonus,"deadraiser")
+  end
+
+  for ii,ti in ipairs (fam_resists) do
+    if ti.res > 0 then
+      Attack.act_attach_modificator_res(target,ti.name,"familiar_resist_"..ti.name,ti.res,0,0,1000)
+    end
+  end
+
+  --Attack.act_set_par(target,"hplocked",1)
+
+  Attack.act_set_diff_tex(target,"familiar_beh_2.dds",0)
+  Attack.val_store(target,"familiar_got_levelup_inbattle",0)
+  feat_familiar_apply(Attack.get_caa(target)) -- впервые накладываем супер-заклинание, которое отвечает за характеристики фамилиара
+
+end
+
+
+
+function summon_familiar ( unit_name,target )
+
+  local nearest_dist, nearest_enemy = 10e10, nil
+  for i=1,Attack.act_count()-1 do
+    if Attack.act_enemy(i) then
+      local d = Attack.cell_dist(target,i)
+      if d < nearest_dist then nearest_dist = d; nearest_enemy = i;
+      end
+    end
+  end
+
+  if nearest_enemy ~= nil then
+        Attack.act_spawn(target,1,unit_name,Attack.angleto(target, nearest_enemy))
+    aseq_spinleport_in(target,Attack.angleto(target,nearest_enemy))
+  else
+        Attack.act_spawn(target,1,unit_name)
+    aseq_spinleport_in(target,0)
+  end
+
+
+
+  local loc_target = Attack.get_caa(Attack.get_cell(target))
+  initialize_familiar(unit_name,loc_target)
+
+  Attack.resort(loc_target)
+  Attack.resort()
+  Attack.log("add_blog_fam_enter","name","<label=cpn_"..unit_name..">")
+
+  return true
+
+end
+
+
+function spawn_familiar_top(unit_name)
+
+  for a=1, Attack.act_count()-1 do
+    if Attack.act_ally(a) then
+      for i=0,5 do
+        local trg=Attack.cell_adjacent(a,i)
+        if Attack.cell_present(trg) and Attack.cell_is_empty(trg) and Attack.cell_is_pass(trg) then
+          summon_familiar (unit_name,trg)
+          return true
+        end
+      end
+    end
+  end
+  return true
+end
+
+
+
+function familiar_on_scene( unit_name )
+
+  local check = 0
+  for a=1, Attack.act_count()-1 do
+    if actor_name(a) == unit_name then
+      check = 1
+    end
+  end
+  if check == 0 then
+    return false
+  else
+    return true
+  end
+
+end
+
+
+
+function spawn_familiar_spell( unit_name )
+
+  local name = familiar_name
+  local target = Attack.get_target()
+  summon_familiar(unit_name,target)
+
+        --Attack.log("add_blog_phoen","hero_name",blog_side_unit(target,4)..Attack.hero_name(),"targeta",blog_side_unit(target,0))
+
+
+  return true
+
+end
+--****************************************
+--*ХЭНДЛЕРЫ
+--****************************************
+function familiar_xp_handler_talent(talent,xp_add)
+
+  local levelstr = "fam_talent_level_"..talent
+  local expstr = "fam_talent_exp_"..talent
+  local exptablestr = "fam_exptable_talent_"..talent
+  local label = "<label=special_familiar_"..talent.."_name>"
+
+  handler_fam_xp_core(levelstr,expstr,exptablestr,xp_add,0,label)
+
+  return true
+
+end
+
+function familiar_xp_handler_atkdef(atkdef,xp_add,actor)
+
+  local levelstr = "fam_level_"..atkdef
+  local expstr = "fam_exp_"..atkdef
+  local exptablestr = "fam_exptable_"..atkdef
+  local label = "<label=blog_bits_"..atkdef..">"
+
+  handler_fam_xp_core(levelstr,expstr,exptablestr,xp_add,actor,label,atkdef)
+
+  return true
+
+end
+
+
+function handler_fam_xp_core(levelstr,expstr,exptablestr,xp_add,actor,label,ad)
+
+
+  local switch = true
+  while switch do
+
+    local level = tonumber(Logic.hero_lu_var(levelstr))
+    local xp = tonumber(Logic.hero_lu_var(expstr))
+    local nextlevel = tonumber(text_dec(Game.Config(exptablestr),level))
+    local maxlevel = text_par_count(Game.Config(exptablestr))
+    if level == maxlevel then
+      switch = false
+      Logic.hero_lu_var(expstr,text_dec(Game.Config(exptablestr),level))
+      Attack.log("add_blog_fam_maxlevel","name",blog_side_unit(actor,0),"saname",label)
+    else
+
+      if xp+xp_add >= nextlevel then
+
+        Logic.hero_lu_var(levelstr,level+1)
+        local main_exp = tonumber(Logic.hero_lu_var("fam_exp_main"))
+        local threshold = tonumber(Game.Config("fam_level_threshold"))
+        --Attack.log("add_blog_fam_levelup_talent","name",blog_side_unit(actor,0),"saname",label)
+        Attack.val_store(actor,"familiar_got_talent_levelup",label)
+        if ad ~= nil then
+          Attack.act_attach_modificator(actor,ad,"familiar_"..ad..tostring(level+1),Game.Config("familiar_beh/params/"..ad.."_perlevel"),0,0,1000)
+        end
+
+        if main_exp >= threshold-1 then
+          local main_level = tonumber(Logic.hero_lu_var("fam_level_main"))
+          local skillpoints = tonumber(Logic.hero_lu_var("fam_skillpoints"))
+          Logic.hero_lu_var("fam_level_main",main_level+1)
+          Logic.hero_lu_var("fam_skillpoints",skillpoints+1)
+          Logic.hero_lu_var("fam_exp_main",0)
+          --Logic.hero_lu_var("familiar_got_levelup_inbattle","1")
+          Attack.val_store(actor,"familiar_got_levelup_inbattle",1)
+          --Game.InvokeMsgBox("warning","<label=familiar_levelup_msgbox>")
+          --Attack.log("add_blog_fam_levelup_main","name",blog_side_unit(actor,0))
+          Attack.act_attach_modificator(actor,"health","familiar_health_"..tostring(main_level+1),Game.Config("familiar_beh/params/health_perlevel"),0,0,1000)
+          --Attack.act_attach.modificator(0,"")
+        else
+          Logic.hero_lu_var("fam_exp_main",main_exp+1)
+        end
+
+      else Logic.hero_lu_var(expstr,xp+xp_add)
+           local z = Attack.val_restore(actor,"familiar_experience")
+           if z == nil then
+             Attack.val_store(actor,"familiar_experience",xp_add)
+           else
+             Attack.val_store(actor,"familiar_experience",z+xp_add)
+           end
+
+           --if Attack.get_custom_param("type") == "talent_special" then
+             --Attack.log("add_blog_fam_xp_1","name",blog_side_unit(actor,0),"special",xp_add)
+           --else
+             --Attack.act_damage_addlog(actor,"add_blog_fam_xp_",true)
+             --Attack.log_special(xp_add)
+           --end
+           switch = false
+      end
+
+    end
+
+  end
+  return true
+
+end
+
+
+
+function handler_fam_flatten_skills(skills)
+
+  local nullstring = "empty"
+  local skillstring = ""
+  if table.getn (skills) ~= 0 then
+    skillstring = handler_make_skillstring_header(skillstring,table.getn(skills))
+        for ii,ti in ipairs (skills) do
+      skillstring = skillstring..ti.name..tostring(ti.rank)..","
+        end
+    else skillstring = nullstring
+  end
+  return skillstring
+
+end
+
+
+function handler_fam_unflatten_skills(skillstring)
+
+  local skills = {}
+  if skillstring == "empty" then
+        return skills
+  else
+    local table_size = tonumber (string.sub(skillstring,1,3))
+    local rest = string.sub(skillstring,4)
+    for i=1,table_size do
+          local word = text_dec (rest,i)
+          local index = string.find (word,"%d+")
+          table.insert(skills,{name=string.sub(word,1,index-1),rank=tonumber(string.sub(word,index))})
+    end
+    return skills
+  end
+
+end
+
+
+function handler_make_skillstring_header(skillstring,n)
+
+  local sstring = skillstring
+  if n < 10 then sstring = sstring.."00"..tostring(n)
+  elseif n < 100 then sstring = sstring.."0"..tostring(n)
+  else sstring = sstring..tostring(n)
+  end
+
+  return sstring
+
+end
+
+
+
+function familiar_randomize_levelup()
+
+  local skillstring = Logic.hero_lu_var("fam_skills")
+  local levelup = ""
+  local available = Game.Config("familiar_beh/skills/available")
+
+  local result = ""
+
+  local size = text_par_count(available)
+  local possible = {}
+  for i=1,size do
+    local check = text_dec(available,i)
+    if not string.find(skillstring,check) then
+      table.insert(possible,"0"..check)
+    else
+      for ii,ti in ipairs(handler_fam_unflatten_skills(skillstring)) do
+        if ti.name == check and ti.rank < tonumber(Game.Config("familiar_beh/skills/"..check.."/rank")) then
+          local rank = tostring(ti.rank+1)
+          table.insert(possible,rank..check)
+        end
+      end
+    end
+  end
+
+  if table.getn(possible) ~= 0 then
+    for j=1,math.min(4,table.getn(possible)) do
+      levelup = levelup..table.remove(possible,Game.Random(1,table.getn(possible)))..","
+    end
+  end
+
+
+  return levelup
+
+end
+
+function dlg_spend_skillpoint(ind)
+
+  local skillget=text_dec(Logic.hero_lu_var("levelup_skills"),ind)
+  local skill = string.sub(skillget,2)
+  local existing = string.sub(skillget,1,1)
+  local skills = handler_fam_unflatten_skills(Logic.hero_lu_var("fam_skills"))
+  local skillpoints = tonumber(Logic.hero_lu_var("fam_skillpoints"))
+  local script = Game.Config ("familiar_beh/skills/"..skill.."/on_learn_script")
+
+  if existing == "0" then
+    table.insert(skills,{name=skill,rank=1})
+    if script then
+      _G[script](1)
+    end
+  elseif tonumber(existing) > 1 then
+    local rank = 0
+        local index = 0
+
+        for ii,ti in ipairs(skills) do
+      if ti.name == skill then
+                nrank = ti.rank + 1
+                index = ii
+          end
+        end
+        table.remove(skills,index)
+        table.insert(skills,index,{name=skill,rank=nrank})
+    if script then
+      _G[script](nrank)
+    end
+  end
+
+  Logic.hero_lu_var("fam_skills",handler_fam_flatten_skills(skills))
+  Logic.hero_lu_var("levelup_skills",familiar_randomize_levelup())
+  Logic.hero_lu_var("fam_skillpoints",skillpoints-1)
+
+  return true
+
+end
+
+function spell_summon_familiar()
+
+  local on_scene = familiar_on_scene("familiar_beh")
+  if on_scene == false then
+  spawn_familiar_spell("familiar_beh")
+  end
+  return true
+
+end
+
+function handler_i_resist(index)
+  local resistnames = {"physical","magic","poison","fire"}
+  return table.remove(resistnames,index)
+end
+
+function handler_nonlinear_single(level)
+
+  local power = tonumber(Game.Config("familiar_beh/params/nonlinear_power"))
+  local factor = tonumber(Game.Config("familiar_beh/params/nonlinear_factor"))
+
+  return (level-1)^power/factor+1
+
+end
+
+function handler_nonlinear_sum(level,integral)
+
+  local N = level
+  local p = tonumber(Game.Config("familiar_beh/params/nonlinear_power"))
+  local f = tonumber(Game.Config("familiar_beh/params/nonlinear_factor"))
+  local z = 0
+
+  if p == 2 then
+    return N/f*(f+1+(N+1)*((2*N+1)/6-1)) -- частный случай, когда для степени, равной двум, можно обойтись простой алгеброй без циклов
+  elseif integral then
+    return (N-1)^(p+1)/((p+1)*f)+N -- заранее посчитанная формула интеграла для подобной степенной функции. дает ошибку, но сравнительно небольшую
+  else
+    for i=1,N do
+      z = z + handler_nonlinear_single(i) -- тупо суммиируем. плохо по времени исполнения, если левел большой
+    end
+  end
+
+  return z
+
+end
+
+function handler_get_nl_level(heroluvar_name)
+
+  local level = tonumber(Logic.hero_lu_var(heroluvar_name))-1
+  --Game.InvokeMsgBox("warning",tostring(level))
+  return handler_nonlinear_sum(level,false)
+
+end
+
+
+
+
+===== mod_17_master_101_familiar/scripts/Pokemon.lua =====
+Pokemon = {}
+
+function Pokemon.skills(in_skills)
+
+  local out_skills = Logic.hero_lu_var("fam_skills")
+  if in_skills then
+    Logic.hero_lu_var("fam_skills",handler_fam_flatten_skills(in_skills))
+  end
+  return handler_fam_unflatten_skills(out_skills)
+
+end
+
+function Pokemon.skill_param(skill,rank,nonum)
+
+  local params = {}
+
+  for i=1,5 do
+    params[i] = text_dec(Game.Config("familiar_beh/skills/"..skill.."/param"..i),rank)
+    if not nonum then params[i] = tonumber(params[i]) end
+  end
+
+  return unpack (params)
+
+end
+
+PS C:\Users\NewHero\Desktop\KB\scripts\medals-panel>
