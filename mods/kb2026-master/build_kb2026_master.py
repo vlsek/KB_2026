@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""KB_2026 (agent 1): build the KBMaster-compatible package.
+Inputs : kbmaster/KBMaster_1.3.1_for_1.7.kfs (original), mods/achievements-30/payload/*, mods/medal-icons/mod_17_master_190_kb26medals/ (+ Images/tex190.dds)
+Outputs (in --out): KBMaster_1.3.1_for_1.7_KB2026.kfs  (patched Master: universal slots in hero.txt + registered Lua mod 'kb26')
+                    mod_17_master_190_kb26medals.kfs   (items + atlas + localization)
+Usage: python3 build_kb2026_master.py --master KBMaster_1.3.1_for_1.7.kfs --medals <190 folder> --payload <achievements-30/payload> --out out
+"""
+import argparse, os, re, zipfile, sys
+
+ALL9 = 'weapon,shield,boots,artefact,regalia,helmet,belt,armor,mslot'   # slots 13..42: any item + medals
+ALL8 = 'weapon,shield,boots,artefact,regalia,helmet,belt,armor'          # slots 43..72: magic inventory (no medals)
+BG   = 'inventory_slot_bg8.png'
+
+def esc_lua(s):
+    # single token string: whitespace, quote, backslash as 3-digit decimal escapes (Lua 5.0 safe; KBMaster block_check splits on whitespace)
+    out = []
+    for ch in s:
+        if ch in ' \t\r\n"\\':
+            out.append('\\%03d' % ord(ch))
+        else:
+            out.append(ch)
+    return ''.join(out)
+
+def patch_hero(txt):
+    # txt: latin-1 decoded text with CRLF
+    if 'hero_slot_magic' in txt:
+        raise SystemExit('hero.txt already patched')
+    anchor = re.search(r'(?m)^  armor=inventory_slot_bg12\.png/hero_slot_armor\r?$', txt)
+    if not anchor: raise SystemExit('slot_bgs armor line not found')
+    add = '\r\n  %s=%s/hero_slot_mslot\r\n  %s=%s/hero_slot_magic' % (ALL9, BG, ALL8, BG)
+    txt = txt[:anchor.end()] + add + txt[anchor.end():]
+    lines = ''.join('\r\n      %d=%s' % (n, ALL9) for n in range(13, 43)) + ''.join('\r\n      %d=%s' % (n, ALL8) for n in range(43, 73))
+    n = len(re.findall(r'(?m)^      4=boots\r?$', txt))
+    if n != 3: raise SystemExit('expected 3 class blocks with 4=boots, found %d' % n)
+    txt = re.sub(r'(?m)^(      4=boots)(\r?)$', lambda m: m.group(1) + lines + m.group(2), txt)
+    return txt
+
+def kb26_registration(payload_lua, takebox_line, tag_hint):
+    body = payload_lua.replace('\r\n', '\n')
+    assert ']]' not in body, 'payload contains ]] - not allowed'
+    chunk = 'loadstring("%s")()' % esc_lua(body)
+    return ('\r\n-- KB_2026 kb26 mod (medals/achievements) begin\r\n'
+            'local KB26_Mod = KBMaster.newmod ("kb26","0.4")\r\n'
+            '  KB26_Mod:insert ("logic_hero", %s, 1)\r\n'
+            '  KB26_Mod:insert ("logic_hero", "pcall(kb2026_check_ach,\\"takebox\\")", %d)\r\n'
+            '  KB26_Mod:insert ("arena", "pcall(kb2026_check_ach,\\"battle\\")", KBMaster.PREDEF.arena_on_combat_end)\r\n'
+            'KB26_Mod:load ()\r\n'
+            '-- KB_2026 kb26 mod end\r\n') % ('"' + chunk.replace('\\', '\\\\').replace('"', '\\"') + '"', takebox_line)
+
+def utf16(s):
+    return b'\xff\xfe' + s.replace('\r\n', '\n').replace('\n', '\r\n').encode('utf-16-le')
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--master', required=True); ap.add_argument('--medals', required=True)
+    ap.add_argument('--payload', required=True); ap.add_argument('--out', required=True)
+    ap.add_argument('--debug', action='store_true', help='KB26_DEBUG = true (debug boxes with counter readings)')
+    a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+    zin = zipfile.ZipFile(a.master)
+    # takebox line from the Master's own logic_hero copy
+    lh = zin.read('prescript 1.7/logic_hero.lua').decode('latin-1').split('\n')
+    tb = [i for i, l in enumerate(lh) if 'function scn_hero_takebox' in l][0]
+    stop = [i for i in range(tb, tb + 8) if 'Scenario.stop' in lh[i]][0] + 1   # 1-based original line
+    payload = open(os.path.join(a.payload, 'ach30.lua'), encoding='ascii').read()
+    if a.debug:
+        payload = re.sub(r'KB26_DEBUG\s*=\s*false', 'KB26_DEBUG = true', payload, count=1)
+    reg = kb26_registration(payload, stop, '')
+    core_name = [n for n in zin.namelist() if n.startswith('!2490')][0]
+    outp = os.path.join(a.out, 'KBMaster_1.3.1_for_1.7_KB2026.kfs')
+    with zipfile.ZipFile(outp, 'w', zipfile.ZIP_DEFLATED) as zo:
+        for info in zin.infolist():
+            data = zin.read(info.filename)
+            if info.filename == 'txt_include 1.7/hero.txt':
+                data = patch_hero(data.decode('latin-1')).encode('latin-1')
+            elif info.filename == core_name:
+                t = data.decode('latin-1')
+                m = re.search(r'--\[\[local Mod = KBMaster\.newmod \("this"\).*?Mod:load \(\)\]\]\r?\n', t, re.S)
+                if not m: raise SystemExit('INSERT MODS HERE example block not found in core')
+                t = t[:m.end()] + reg + t[m.end():]
+                data = t.encode('latin-1')
+            zo.writestr(info, data)
+    print('written', outp, '(takebox Scenario.stop at original line %d)' % stop)
+
+    # sub-mod 190
+    medals = a.medals
+    lng = open(os.path.join(medals, 'loc', 'rus_kb26_medals.lng'), 'rb').read().decode('utf-16')
+    keys = {}
+    def add(text):
+        for line in text.replace('\r\n', '\n').split('\n'):
+            if '=' in line and not line.startswith('//'):
+                keys[line.split('=', 1)[0].strip().lstrip('﻿')] = line
+    add(lng)
+    add(open(os.path.join(a.payload, 'rus_items_append.txt'), encoding='utf-8-sig').read())
+    add(open(os.path.join(a.payload, 'rus_msgs_append.txt'), encoding='utf-8-sig').read())
+    for k in [k for k in keys if k.startswith('kb26_med_') or k.startswith('hero_slot_') or k == 'kb26_mag_hint']:
+        del keys[k]   # these live in loose rus_hero.lng (medals-grid30 / magic-inventory); duplicating them gives 'duplicate label hash'
+    add('mod_kb26_name=KB_2026: медали и достижения\nmod_kb26_author=KB_2026')
+    lng_out = '\n'.join(keys[k] for k in keys) + '\n'
+    for variant, prefix in (('', ''), ('_folder', 'mod_17_master_190_kb26medals/')):
+        sub = os.path.join(a.out, 'mod_17_master_190_kb26medals%s.kfs' % variant)
+        with zipfile.ZipFile(sub, 'w', zipfile.ZIP_DEFLATED) as zo:
+            for root, _, files in os.walk(medals):
+                for f in files:
+                    full = os.path.join(root, f); rel = os.path.relpath(full, medals).replace(os.sep, '/')
+                    if rel.endswith('.lng') or rel.endswith('.ps1') or rel.endswith('.mod'): continue
+                    zo.write(full, prefix + rel)
+            zo.writestr(prefix + 'loc/rus_kb26_medals.lng', utf16(lng_out))
+            zo.writestr(prefix + '190.mod', 'Мод "KB_2026: медали и достижения"\r\nАвтор мода: KB_2026'.encode('cp1251'))
+        print('written', sub, '(%d lng keys)' % len(keys))
+
+main()

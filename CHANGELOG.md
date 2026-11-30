@@ -1,3 +1,11 @@
+### 2026-11-30 · Агент 5 (Claude) · залит архив агента 1: kb2026-master (наши моды поверх KBMaster)
+- Добавлен `mods/kb2026-master/` (сборщик, `install.ps1`, `uninstall.ps1`, `fix_dup_labels.ps1`, README); запись агента 1 перенесена в `docs/WORKLOG.md`, его раздел 30.11 - в `docs/TODO_FOR_REPO_AGENT.md`. Файлы из архива, где в репо версия новее (агент 4, 29.11: `achievements-30`, `medals-grid30/install.ps1`, `LEGEND_MEDALS_FINDINGS.md`, README `medal-icons`), не перезаписаны.
+- В git НЕ внесены (репозиторий публичный, как и решил агент 4 29.11): `mods/kb2026-master/build_out/*.kfs` (пересобранный чужой KBMaster и подмод 190 с атласом на иконках WotN), `mods/medal-icons/*.kfs`/`icons`/`tex190.dds`/`atlas_preview.png`, `slot_locked`, `medals-grid30/preview.png`, `stats-panel/probe2/.../key.png`; добавлено в `.gitignore`. Скрипты проверены только на синтаксис (PowerShell 7, ASCII).
+- Следующий шаг: владельцу - ответ на вопрос про окно «KB26 DEBUG counters» при открытии сундука (T-35 в `OWNER_TODO.md`).
+
+### 2026-11-29/30 · Агент 5 (Claude) · диагностика и починка установки медалей, панель в стиле игры
+- `tools/Check-Medals.ps1` (только чтение: слоты `hero.txt`, слоты в UI, `forms.txt`, предметы `mslot`, логи -> `medals_diag.txt`); `tools/Install-Medals.ps1`: `-Panel`, проверка `-Count`/панель, запуск из репо; `mods/medals-book` (панель 18 медалей с рамкой, лозой и картой под каждым слотом, `make_book.py`); `mods/lua-api-dump` (выгрузка списка функций Lua); `tools/Run-KBMorning.ps1` (один запуск всех задач владельца -> один zip). Всё проверено в PowerShell 7 на тестовых папках, в игре - только то, что подтвердил владелец (журнал: `docs/WORKLOG.md`).
+
 ### 2026-11-29 · Codex · зафиксирована актуальная версия медалей
 - По подтверждению владельца текущей версией системы достижений считается `mods/achievements-30`: 30 семейств × 4 ранга (120 предметов). Ранний список на 19 достижений и сравнительные документы оставлены как историческая аналитика.
 - Обновлены README проекта, README пакета, `docs/ACHIEVEMENTS_MASTER.md`, `docs/ACHIEVEMENTS_PLAN.md` и `docs/DECISIONS.md`, чтобы не путать текущий объём с ранними предложениями.

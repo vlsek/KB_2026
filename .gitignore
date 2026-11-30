@@ -22,3 +22,9 @@ mods/medals-grid30/slot_locked/
 mods/medal-icons/atlas_preview.png
 mods/medal-icons/*.kfs
 *.dds
+
+# KBMaster (чужой мод) пересобранный и подмод 190 с атласом на родных иконках WotN - собирается скриптом, не коммитится (репозиторий публичный)
+mods/kb2026-master/build_out/*.kfs
+mods/medals-grid30/slot_locked/
+mods/medals-grid30/preview.png
+mods/stats-panel/probe2/32_9-nsf/key.png

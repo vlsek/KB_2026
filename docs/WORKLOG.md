@@ -182,6 +182,12 @@
 
 Новые записи — **сверху**. Формат см. в [AGENTS.md](../AGENTS.md).
 
+### 2026-11-30 — Агент 1 (Claude) — тест kb2026-master на KB_test_copy (залито агентом 5 из архива)
+- Пакет `mods/kb2026-master/` установлен владельцем на KB_test_copy. Результат: слоты (медальные и «Волшебный инвентарь») работают под KBMaster; при старте ошибки `dublicate label hash found: kb26_med_N`.
+- Исправление: из подмода 190 убраны ключи hero/slot-подсказок, добавлен `fix_dup_labels.ps1` (чистит дубли в loose lng), `install.ps1` вызывает его; сборка с `--debug` для проверки счётчиков при открытии сундука.
+- Не проверено: хук `arena_on_combat_end`, макет упаковки 190 (root/folder), выдача медали на сундуке при реальных порогах.
+- Пуш недоступен из сессии агента 1 (прокси) - файлы доставлены архивом; `build_out/*.kfs`, иконки и атласы в git не внесены (публичный репозиторий, графика WotN).
+
 ### 2026-11-29 — Claude — слоты принимают предметы; у медали родной тип (medal-types)
 - Запрос владельца: в панели на 30 медальных слотов ничего не надевается; у медали тип «unknown item type», нужен существующий тип. По `medals_diag.txt`: слоты 13..42 = `mslot`, 122 предмета `propbits=mslot`, `hero.txt.kb2026univ.bak` нет, значит `universal-medal-slots` не ставился. Тип `mslot` не имеет названия (`itm_mslot`), отсюда «Unknow item type!».
 - Сделано: `mods/medal-types` (`install.ps1`, `uninstall.ps1`, `README.md`): слоты 13..42 принимают набор существующих типов (`-Types`, по умолчанию все 8), ключ `slot_bgs` для подсказки пустого слота переписан, медали (`propbits=mslot`, `quest,mslot`) становятся `propbits=artefact` (`-MedalType`); `config.txt` не трогается; состояние в `kb2026_medal_types.txt`. `Install-Medals.ps1 -ExistingTypes` (последним шагом), `Uninstall-Medals.ps1` снимает его первым. `Check-Medals.ps1` теперь понимает medal-types (типы слотов 13/18/30/31/42, тип медалей).
