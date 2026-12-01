@@ -25,3 +25,6 @@
 ## Варианты встраивания (нужен выбор владельца)
 - **A. Порт в Master (рекомендую).** База остаётся: Master + 101 + 102/103. Из «Легенд» переносим только отличия фамилиара (`logic_familiar.lua`, `familiar_talents.lua`, `familiar_dialog.lua`, `Pokemon.lua`, `hero_familiar.txt`, `familiar_items.txt`) в версию 101 с нашими ключами и вставками Master; хуки `generate_familiar()`, «Вызов фамилиара и Тактика», «FAMILIAR EVASION» переносим как `Mod:insert`. Остальные правки `arena.lua`/`logic_hero.lua` (ИИ, ярость, руны) не берём либо выносим в отдельные необязательные подмоды. Работы много, проверить можно только в игре.
 - **B. Отдельная копия игры «Legends»** без Master: ставим `FAMILIAR The Legends` как есть на отдельную копию. Тогда на ней нет Master-модов (102-139, 114, KB26, медали).
+
+## Решение и статус (2026-12-01)
+Владелец выбрал **A**. Порт сделан: [mods/familiar-legends](../mods/familiar-legends/README.md) (101 v1.4.0), ждёт теста T-39. Исключения: нет атомов `effect_demonfury`/`effect_lycanthropy` в Legend EE (заменены), не берём `glacial` и ошибочное условие `not ...=="ram"`.
