@@ -8,7 +8,7 @@ Usage: python tools/master_slotbg_toggle.py --game "<...>\\KB The Legend EE"    
 Game closed, test COPY only, then start a NEW game."""
 import argparse, glob, os, re, shutil, sys, zipfile
 ENTRY = 'txt_include 1.7/hero.txt'
-LINE = re.compile(r'(?m)^[ \t]*weapon,shield,boots,artefact,regalia,helmet,belt,armor,mslot=[^\r\n]*hero_slot_mslot[ \t]*\r?\n')
+LINE = re.compile(r'(?m)^[ \t]*[A-Za-z0-9_,]+=inventory_slot_bg\d+\.png/hero_slot_mslot(?:_\d+)?[ \t]*\r?\n')   # any key (full 9-type list, plain 'mslot', ...): the path hero_slot_mslot marks the medal slot_bgs line
 ap = argparse.ArgumentParser(); ap.add_argument('--game', required=True); ap.add_argument('--undo', action='store_true')
 a = ap.parse_args()
 fs = glob.glob(os.path.join(a.game, 'data', 'mods', 'KBMaster*.kfs'))
@@ -19,13 +19,19 @@ if a.undo:
     shutil.copyfile(bak, kfs); os.remove(bak); print('restored', os.path.basename(kfs)); sys.exit()
 zin = zipfile.ZipFile(kfs)
 raw = zin.read(ENTRY).decode('latin-1')
-n = len(LINE.findall(raw))
-if n != 1: sys.exit('slot_bgs line for the medal slots: expected 1, found %d - this Master is not the KB2026 build. Nothing changed.' % n)
-new = LINE.sub('', raw, count=1).encode('latin-1')
+found = LINE.findall(raw)
+if not found:
+    print('no slot_bgs line with hero_slot_mslot found. slot_bgs lines present in this Master:')
+    for l in raw.splitlines():
+        if 'inventory_slot_bg' in l: print('  ' + l.strip())
+    sys.exit('Nothing changed. Send this list to Claude.')
+for l in found: print('removing:', l.strip())
+new = LINE.sub('', raw).encode('latin-1')
 tmp = kfs + '.tmp'
 with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zo:
     for info in zin.infolist():
-        zo.writestr(info, new if info.filename == ENTRY else zin.read(info.filename))
+        zi = zipfile.ZipInfo(info.filename, info.date_time); zi.compress_type = zipfile.ZIP_DEFLATED; zi.external_attr = info.external_attr   # fresh ZipInfo: writestr mutates its argument
+        zo.writestr(zi, new if info.filename == ENTRY else zin.read(info.filename))
 zin.close()
 if not os.path.exists(bak): shutil.copyfile(kfs, bak)
 os.replace(tmp, kfs)
