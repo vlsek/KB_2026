@@ -1,3 +1,8 @@
+### 2026-12-01 · Claude · порт «Армии Тьмы» (114), разбор MEGA_Mod, повторная проверка миникарты
+- Порт 114: `mods/community-pack/build_aod_port.py` -> `mods/community-pack/ported/mod_17_master_114_armyofdark_kb26.kfs`; убраны `xtra/itextures.dat` (эквивалент файла Master, проверено), `sound/sound_tables.txt` (звуки через `master_snd_114.csv`), `xtra/items.txt`, `xtra/special_params.txt`. Ключи `.lng`: 0 дублей; вставки Master не пересекаются с 102-139. Установщик: 114 теперь `O` (`-Include 114`), конфликт 107/114 снят. Подробно: [docs/ARMY_OF_DARKNESS_PORT.md](docs/ARMY_OF_DARKNESS_PORT.md). В игре не запускалось; нужен T-38 (после T-37).
+- `MEGA_Mod` (`mega mod.zip`) разобран: переделка баланса и карт поверх игры, несовместим с Master и нашими моды целиком: [docs/MEGA_MOD_FINDINGS.md](docs/MEGA_MOD_FINDINGS.md).
+- Подсветка предметов на миникарте Legend: перепроверено, данными невозможно (`docs/MAP_ITEMS_SETTING.md`).
+
 ### 2026-12-01 · Claude · моды сообщества для Legend: каталог, проверка совместимости, установщик; ответ про подсветку предметов
 - Разобрана папка `Mods_ModdingExperiment_kingsbounty` (владелец залил 12.01): 24 мода Legend 1.7 + Master, сборники под 1.4/1.5, Armored Princess (не наше), KBGUI/16:9/modesty. Каталог с решениями «ставим / не ставим / почему»: [docs/COMMUNITY_MODS.md](docs/COMMUNITY_MODS.md).
 - Статическая проверка совместимости (распаковал все `.kfs`): единственный конфликт ключей локализации - 111 vs 122 (тот же тип ошибки `dublicate label hash`); пересекающихся удалений/замен в Master нет; 114 «Армия Тьмы» приносит свои `itextures.dat`/`sound_tables.txt` и затенит атлас иконок - заблокирован.

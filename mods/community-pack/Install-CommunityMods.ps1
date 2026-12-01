@@ -44,7 +44,7 @@ $catalog = @(
   (New-Entry 105 'mod_17_Master_105_Sacrificial_knife.kfs'        'F' 'Sacrificial knife item (troops -> undead)'       @() '' ''),
   (New-Entry 110 'mod_17_Master_110_demon_dream.kfs'              'F' 'Satanist dream item (troops -> demons)'          @() '' ''),
   (New-Entry 106 'mod_17_Master_106_Ent2.kfs'                     'F' 'Ancient ent: root entangle ability'              @() 'replaces ent2.atom' ''),
-  (New-Entry 107 'mod_17_Master_107_priests.kfs'                  'F' 'Priest: banish undead; inquisitor: exorcism'     @(114) 'replaces priest atoms + sound_tables.txt' ''),
+  (New-Entry 107 'mod_17_Master_107_priests.kfs'                  'F' 'Priest: banish undead; inquisitor: exorcism'     @() 'replaces priest atoms + sound_tables.txt (lists aod.csv for 114)' ''),
   (New-Entry 108 'mod_17_Master_108_knight_call.kfs'              'F' 'Knight call ability'                             @() 'replaces knight.atom' ''),
   (New-Entry 109 'mod_17_Master_109_counterattack.kfs'            'F' 'Guardsman counterattack ability'                 @() 'replaces footman2.atom' ''),
   (New-Entry 118 'mod_17_Master_118_bonus.kfs'                    'F' 'Rage/mana potion chance after battle'            @() '' ''),
@@ -55,7 +55,7 @@ $catalog = @(
   (New-Entry 120 'mod_17_Master_120_battle_hint.kfs'              'O' 'Colored damage hint (Master 1.3.1 already has it)' @() 'probably redundant' ''),
   (New-Entry 122 'mod_17_Master_122_scan_levelup_hint.kfs'        'O' 'Level-up tree forecast in hint (+4 levels)'      @(111) 'exclusive with 111; other 122 variants not offered' ''),
   (New-Entry 123 'mod_17_Master_123_exponent_damage.kfs'          'O' 'Exponential damage formula'                      @() 'rewrites game balance' ''),
-  (New-Entry 114 'mod_17_master_114_armyofdark.kfs'               'X' 'Army of Darkness (new units)'                    @(107) 'ships own itextures.dat + sound_tables.txt: would shadow Master/our icon atlas' '')
+  (New-Entry 114 'mod_17_master_114_armyofdark_kb26.kfs'          'O' 'Army of Darkness (new units), KB26 port'         @() 'port without own itextures.dat/sound_tables.txt/items.txt/special_params.txt; test after Full (docs/ARMY_OF_DARKNESS_PORT.md)' '')
 )
 
 if ($List) {
@@ -122,6 +122,8 @@ $tmp = Join-Path ([IO.Path]::GetTempPath()) ('kb26_comm_' + [guid]::NewGuid().To
 New-Item -ItemType Directory -Path $tmp | Out-Null
 
 function Find-Source($e) {
+  $portFile = Join-Path (Join-Path $PSScriptRoot 'ported') $e.Kfs
+  if (Test-Path -LiteralPath $portFile) { return $portFile }
   $hit = Get-ChildItem -LiteralPath $srcRoot -Recurse -Filter $e.Kfs -File -ErrorAction SilentlyContinue | Select-Object -First 1
   if ($hit) { return $hit.FullName }
   if ($e.Zip) {

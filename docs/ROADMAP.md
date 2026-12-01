@@ -76,6 +76,8 @@
 - [x] Вывод по «предметы видны на карте»: в Legend `boxradar` нет, данными не сделать ([MAP_ITEMS_SETTING.md](MAP_ITEMS_SETTING.md))
 - [ ] T-37: установка Recommended на `KB_test_copy`, затем Full — ждёт владельца
 - [ ] Проверка в игре, в Windows PowerShell 5.1, порядка загрузки подмодов и конфликта хуков `arena_on_combat_end` (128 + KB26 + 118)
-- [ ] Разбор `Kings Bounty MEGA_Mod.rar` (нужен `unrar`)
-- [ ] Порт 114 «Армия Тьмы» без своих `itextures.dat`/`sound_tables.txt` (после T-37)
+- [x] Разбор `MEGA_Mod` (`mega mod.zip`): переделка баланса/карт, не Master-совместим, целиком не ставим: [MEGA_MOD_FINDINGS.md](MEGA_MOD_FINDINGS.md)
+- [x] Порт 114 «Армия Тьмы» собран без чужих `itextures.dat`/`sound_tables.txt`/`items.txt`/`special_params.txt` (`mods/community-pack/ported/`): [ARMY_OF_DARKNESS_PORT.md](ARMY_OF_DARKNESS_PORT.md)
+- [ ] T-38: проверка порта 114 на копии игры (после T-37 Full); вернуть 2 потерянные правки (spawn Нимф/Тернии, «Архимаг»)
 - [ ] Сверить медали с 125 «Награды» (маркер в сумке + `Game.GVNum`) и взять хуки 118/128 для счётчика боёв; 139 «Сундуки» — образец для Issue #14
+- [x] Подсветка предметов на миникарте Legend: перепроверено (скрипты `ses`, `MEGA_Mod`, `map.ui`) - данными/Lua невозможно, только правка `kb.exe`

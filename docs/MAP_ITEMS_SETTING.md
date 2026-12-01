@@ -42,3 +42,6 @@
 
 ## Повторная проверка по настоящей `ses` Legend (Claude, 2026-12-01)
 Владелец принёс форумную подсказку: в `logic.txt` режима заменить `boxradar` `1 / 1 / 0 / 0` на `1 / 1 / 1 / 1`. Проверено по `МОДИНГ/reserve/ses.kfs` (папка `Mods_ModdingExperiment_kingsbounty`, настоящая `ses` Legend, 3472 файла): в `logic.txt` `difficulty_k` содержит только `exp, alead, spexp, money, rage, manarage, bossatk, bosshp, deadmoney`; `boxradar` и вообще `radar` по всей `ses` отсутствуют. Строка `boxradar= 1 | 1 | 0 | 0` в архиве есть только в `master_cfg_134.txt` (Armored Princess). Подсказка относится к Armored Princess и новее (там и структура `addon/defender/...`), к Legend не применима. Итог совпадает с выводом агента 4 (27.11); Q-08 остаётся закрытым. Подробнее - [COMMUNITY_MODS.md](COMMUNITY_MODS.md#все-предметы-видны-на-карте-на-любой-сложности).
+
+## Повторная проверка (Claude, 2026-12-01)
+Проверено ещё раз после находки `MEGA_Mod` и по всем скриптам настоящей `ses` Legend: миникарта - объект `radar` внутри `map.ui` (рисуется движком, поля - только маска и границы, `minimap_border=2` в `config.txt`); нигде нет Lua-вызовов вроде `Game.*Fog/Reveal/Mini*`; в `MEGA_Mod` нет `boxradar`/`radar`. Подсветить предметы на миникарте данными или Lua нельзя; остаётся правка `kb.exe` (вне рамок проекта) или другая игра серии.

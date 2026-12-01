@@ -199,6 +199,13 @@ powershell -ExecutionPolicy Bypass -File "<репо>\tools\Run-KBMorning.ps1"
   **Прислать:** (а) есть ли при старте окна ошибок Lua/KBMaster (полный текст или скрин, особенно `insertion priority conflict` / `delete range intersect conflict` / `dublicate label hash`); (б) работает ли инвентарь/медали из T-36 как раньше; (в) что из пунктов 4 появилось. Откат: та же команда с `-Uninstall`.
   Если всё чисто - второй заход с `-Profile Full` (умения юнитов, предметы нежить/демоны, бонусное зелье, сундуки, постэффекты, награды).
 
+- [ ] **T-38 · Claude · «Армия Тьмы» (порт 114) на копию игры** (~10 мин, ТОЛЬКО после того как T-37 прошёл чисто с `-Profile Full`). `git pull`, затем из корня репо:
+  ```
+  powershell -ExecutionPolicy Bypass -File .\mods\community-pack\Install-CommunityMods.ps1 -GameDir "C:\Users\NewHero\Desktop\KB_test_copy\KB The Legend EE" -Profile Full -Include 114 -DryRun
+  ```
+  Если план понятен - без `-DryRun`. Новая игра (или ранний сейв). Проверить: нет окон ошибок Lua/KBMaster при старте и в бою; в сумке появилась книга преобразования; медали и инвентарь работают как раньше; в списке юнитов/армий есть Адепт тьмы и Заклинатель духов.
+  **Прислать:** окна ошибок (особенно `insertion priority conflict`, `delete range intersect conflict`, `dublicate label hash`), и слышны ли звуки (игрушки Санты). Откат: `-Uninstall`. Подробности: [docs/ARMY_OF_DARKNESS_PORT.md](docs/ARMY_OF_DARKNESS_PORT.md).
+
 ## Блок 3. Основная игра 32:9 (папка мода `data\mods\32_9-nsf`)
 
 - [ ] **T-07 · агент 2 · экран загрузки: кольцо прогресса**
