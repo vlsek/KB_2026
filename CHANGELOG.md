@@ -1,3 +1,8 @@
+### 2026-12-01 · Claude · MEGA_Mod: таблица групп и порядок; достижения по образцу 125 (гибрид)
+- Новое: [docs/MEGA_MOD_MERGE_PLAN.md](docs/MEGA_MOD_MERGE_PLAN.md) и полный список файлов [docs/mega_mod_files.csv](docs/mega_mod_files.csv); [docs/ACHIEVEMENTS_HYBRID_125.md](docs/ACHIEVEMENTS_HYBRID_125.md).
+- Важно знать: поправки к `MEGA_MOD_FINDINGS.md` - 174 из 192 атомов MEGA **заменяют** файлы `data.kfs` (не «брать как есть»); диалоги `.chat/.hero/.qst` у MEGA с побитой кириллицей, не брать; реальных правок в боевых скриптах мало, если сравнивать без комментариев.
+- Нужно от владельца: ответы на Q-A (юниты MEGA) и Q-B (карты MEGA) из плана. В игре ничего не запускалось.
+
 ### 2026-12-01 · Claude · порт улучшений фамильяра «The Legends» в Master (101 v1.4.0)
 - Решение владельца: вариант A (порт в Master), `Replace/*` из «Легенд» не берём. Сборщик `mods/familiar-legends/build_familiar_legends.py` собирает `out/mod_17_master_101_familiar_v14.kfs` из нашего 101 + доноров: 8 новых навыков, 6 вариантов на левелапе, класс воскрешения «евгении», правка телепортационного удара, уворот без телепорта. Хуки `arena` теперь вставки Master: 187 (уворот), **356 (новая, сброс счётчиков каждый раунд)**, 367/374 как раньше. Подробно: [mods/familiar-legends/README.md](mods/familiar-legends/README.md).
 - Отличия от донора (причины в README): атомы `effect_demonfury`/`effect_lycanthropy` заменены на `effect_rampage`/`effect_bloodthirst` (в Legend EE их нет); `glacial` не берём; `nonlinear_factor` оставлен 1e3; баг `not ...=="ram"` не берём.
