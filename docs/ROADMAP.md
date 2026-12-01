@@ -67,3 +67,15 @@
 - [ ] 6 типов слотов `mslot1..6` с подсказками «что за медаль и за что» (ждёт Q-10)
 - [ ] Всплывающее окно «медаль получена» (`Game.InvokeMsgBox`)
 - [ ] Вернуть KBMaster (1.3.1 + familiar + exp_limit) на копию и перенести наши моды в формат подмода Master: [KBMASTER_PLAN.md](KBMASTER_PLAN.md), T-21
+
+## Этап 10 — Моды сообщества для Legend + KBMaster (Claude, 2026-12-01)
+- [x] Разобрана папка `Mods_ModdingExperiment_kingsbounty` (24 мода Legend 1.7 + Master, сборники 1.4/1.5, Armored Princess, KBGUI/16:9/modesty)
+- [x] Каталог «ставим / не ставим / почему» с профилями R/F/O/X: [COMMUNITY_MODS.md](COMMUNITY_MODS.md)
+- [x] Статическая проверка совместимости: номера подмодов, ключи `.lng`, точки вставки Master, дубли файлов (конфликты: 111 vs 122, 107 vs 114; 114 заблокирован)
+- [x] Установщик `mods/community-pack/Install-CommunityMods.ps1` (профили Recommended/Full, `-DryRun`, `-Uninstall`), проверен на макете в pwsh 7
+- [x] Вывод по «предметы видны на карте»: в Legend `boxradar` нет, данными не сделать ([MAP_ITEMS_SETTING.md](MAP_ITEMS_SETTING.md))
+- [ ] T-37: установка Recommended на `KB_test_copy`, затем Full — ждёт владельца
+- [ ] Проверка в игре, в Windows PowerShell 5.1, порядка загрузки подмодов и конфликта хуков `arena_on_combat_end` (128 + KB26 + 118)
+- [ ] Разбор `Kings Bounty MEGA_Mod.rar` (нужен `unrar`)
+- [ ] Порт 114 «Армия Тьмы» без своих `itextures.dat`/`sound_tables.txt` (после T-37)
+- [ ] Сверить медали с 125 «Награды» (маркер в сумке + `Game.GVNum`) и взять хуки 118/128 для счётчика боёв; 139 «Сундуки» — образец для Issue #14
