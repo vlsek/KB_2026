@@ -1,0 +1,64 @@
+gui_begin 1680 945
+gui_object_begin picture
+gui_object_picture "logo_bink.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 222 897 254 928
+gui_object_name "logo4"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "logo_theengine.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 185 897 217 928
+gui_object_name "logo3"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "logo_katauri.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 88 897 179 928
+gui_object_name "logo2"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "logo_1c.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 36 897 82 928
+gui_object_name "logo1"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "start_kblogo_rus.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 896 29 1477 230
+gui_object_name "logo"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "credits_bg1_bottom_1680.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 902 887 1472 1001
+gui_object_name "bottom"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "credits_bg1_top_1680.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 915 -49 1485 191
+gui_object_name "top"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin multitext
+gui_object_position 902 107 1470 967
+gui_object_name "text_credits"
+gui_object_frigid 0
+gui_object_multitext 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "credits_bg_1680.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 0 -49 1680 1001
+gui_object_name "bg"
+gui_object_frigid 0
+gui_object_end
+gui_end

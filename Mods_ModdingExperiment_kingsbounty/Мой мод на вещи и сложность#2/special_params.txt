@@ -1,0 +1,154 @@
+sp_addexp_battle {
+  cmc=1
+}
+sp_addexp_spirit {
+  cmc=1
+}
+sp_addgold_battle {
+  cmc=1
+}
+sp_addgold_chest {
+  cmc=1
+}
+
+sp_lead_griffin {
+  cmc=1
+  params {
+    units=griffin
+  }
+}
+sp_lead_horse {
+  cmc=1
+  params {
+    units=horseman
+  }
+}
+sp_lead_dwarf {
+  cmc=1
+  params {
+    units=miner,dwarf,cannoner,alchemist,giant
+  }
+}
+sp_lead_orc {
+  cmc=1
+  params {
+    units=orc,orc2,goblin,goblin2,catapult,ogre
+  }
+}
+sp_lead_demon {
+  cmc=1
+  params {
+    units=archdemon,cerberus,demon,demoness,imp,imp2
+  }
+}
+sp_lead_undead {
+  cmc=1
+  params {
+    units=archer,bat,bat2,blackknight,bonedragon,ghost,ghost2,necromant,skeleton,spider_undead,vampire,vampire2,zombie,zombie2
+  }
+}
+sp_lead_dragon {
+  cmc=1
+  params {
+    units=dragonfly_fire,dragonfly_lake,blackdragon,greendragon,reddragon,bonedragon
+  }
+}
+sp_lead_archer {
+  cmc=1
+  params {
+    units=bowman,archer,elf,elf2
+  }
+}
+sp_lead_warrior {
+  cmc=1
+  params {
+    units=horseman,knight,footman,footman2
+  }
+}
+sp_lead_barbars {
+  cmc=1
+  params {
+    units=barbarian,barbarian2
+  }
+}
+sp_lead_raiven {
+  cmc=1
+  params {
+    units=pirat,pirat2,robber,robber2
+  }
+}
+sp_lead_archmage {
+  cmc=1
+  params {
+    units=priest,priest2,druid,archmage,shaman,necromant
+  }
+}
+sp_lead_forest_beast {
+  cmc=1
+  params {
+    units=bear,bear2,bear_white,graywolf,werewolf,wolf,hyena
+  }
+}
+sp_lead_plants {
+  cmc=1
+  params {
+    units=kingthorn
+  }
+}
+sp_lead_gorgon {
+  cmc=1
+  params {
+    units=snake,snake_green,snake_royal,beholder,beholder2
+  }
+}
+
+sp_attack_undead {
+  cmc=1
+}
+sp_attack_dragon {
+  cmc=1
+}
+sp_attack_demon {
+  cmc=1
+}
+
+sp_rage_battle_prc {
+  cmc=1
+}
+sp_rage_map {
+  cmc=1
+}
+sp_mana_battle {
+  cmc=1
+}
+sp_mana_map_prc {
+  cmc=1
+}
+
+sp_spell_attack {
+  cmc=1
+}
+sp_lightning_attack {
+  cmc=1
+}
+sp_spell_fire {
+  cmc=1
+}
+sp_spell_holy {
+  cmc=1
+}
+sp_spell_speed {
+  cmc=1
+}
+sp_spell_mirror {
+  cmc=1
+}
+sp_spell_peace {
+  cmc=1
+}
+sp_boots_speed {
+  cmc=1
+}
+sp_rage_predator {
+  cmc=1
+}

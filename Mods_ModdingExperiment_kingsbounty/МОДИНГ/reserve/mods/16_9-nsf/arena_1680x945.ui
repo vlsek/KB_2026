@@ -1,0 +1,373 @@
+gui_begin 1680 945
+gui_object_begin picture
+gui_object_picture ""
+gui_object_picture_angle 0.000000 0
+gui_object_position 1403 943 1557 961
+gui_object_name "ap_hint"
+gui_object_frigid 0
+gui_object_hint "eng_battle.lng" "btn_AP_hint"
+gui_object_end
+gui_object_begin picture
+gui_object_picture ""
+gui_object_picture_angle 0.000000 0
+gui_object_position 1490 17 1548 98
+gui_object_name "enemy_mana_hint"
+gui_object_frigid 0
+gui_object_hint "rus_battle.lng" "btn_battle_enemy_mana_hint"
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 1496 34 1541 58
+gui_object_name "enemy_mana_bonus"
+gui_object_frigid 1
+gui_object_text "" "enemy_mana_bonus" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 1495 76 1541 93
+gui_object_name "enemy_mana"
+gui_object_frigid 1
+gui_object_text "" "map_enemy_mana" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin picture
+gui_object_picture "addmana.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 1500 75 1538 90
+gui_object_name "enemy_mana_podlojka"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 1515 109 1661 128
+gui_object_name "enemy_hero_name"
+gui_object_frigid 1
+gui_object_text "" "map_enemy_hero_name" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin picture
+gui_object_picture "toprightmanazaglushka.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 1496 35 1542 72
+gui_object_name "enemy_mana_z_pos"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "mana21_empty.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 1497 21 1541 65
+gui_object_name "enemy_mana_pos"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "topright3.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 1446 0 1680 214
+gui_object_name "topright3"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "unknown_picture.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 1548 5 1626 114
+gui_object_name "enemy_face"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 0 34 45 58
+gui_object_name "rage_bonus_text"
+gui_object_frigid 1
+gui_object_text "" "rage_bonus" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 133 34 178 58
+gui_object_name "mana_bonus_text"
+gui_object_frigid 1
+gui_object_text "" "mana_bonus" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 3 76 49 93
+gui_object_name "text_0"
+gui_object_frigid 1
+gui_object_text "" "map_rage" 0.000000 1.000000 0.000000 1.000000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 16 109 162 128
+gui_object_name "text_0"
+gui_object_frigid 1
+gui_object_text "" "map_hero_name" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 138 76 184 93
+gui_object_name "text_1"
+gui_object_frigid 1
+gui_object_text "" "map_mana" 0.000000 1.000000 0.000000 1.000000
+gui_object_end
+gui_object_begin picture
+gui_object_picture "addmana.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 142 75 180 90
+gui_object_name "mana_podlojka"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "addrage.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 8 75 46 90
+gui_object_name "rage_podlojka"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture ""
+gui_object_picture_angle 0.000000 0
+gui_object_position 0 17 53 98
+gui_object_name "picture_0"
+gui_object_frigid 0
+gui_object_hint "rus_battle.lng" "btn_battle_rage_hint"
+gui_object_end
+gui_object_begin picture
+gui_object_picture ""
+gui_object_picture_angle 0.000000 0
+gui_object_position 130 17 188 98
+gui_object_name "picture_1"
+gui_object_frigid 0
+gui_object_hint "rus_battle.lng" "btn_battle_mana_hint"
+gui_object_end
+gui_object_begin picture
+gui_object_picture "topleftmanazaglushka.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 138 35 184 72
+gui_object_name "mana_z_pos"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "rage2_empty.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 3 20 50 67
+gui_object_name "rage_pos"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "mana21_empty.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 138 21 182 65
+gui_object_name "mana_pos"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "topleft5.png"
+gui_object_picture_angle 0.000000 1
+gui_object_position 0 0 234 214
+gui_object_name "picture_2"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "unknown_picture.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 42 1 146 117
+gui_object_name "her_face"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin button
+gui_object_position 1185 851 1259 931
+gui_object_name "casket_button"
+gui_object_frigid 0
+gui_object_hint "rus_battle.lng" "btn_casket_hint"
+gui_object_button_normal "buttoncasket_normal.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "buttoncasket_onmouse.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "buttoncasket_onpress.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "buttoncasket_disabled.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin picture
+gui_object_picture ""
+gui_object_picture_angle 0.000000 0
+gui_object_position 1489 868 1489 868
+gui_object_name "b_spec_e_3"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture ""
+gui_object_picture_angle 0.000000 0
+gui_object_position 1433 868 1433 868
+gui_object_name "b_spec_e_2"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture ""
+gui_object_picture_angle 0.000000 0
+gui_object_position 1377 868 1377 868
+gui_object_name "b_spec_e_1"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin button
+gui_object_position 1494 873 1537 917
+gui_object_name "b_spec_3"
+gui_object_frigid 0
+gui_object_button_normal "bpbutton_normal.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "bpbutton_onmouse.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "bpbutton_onpress.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "ba_darkness.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin button
+gui_object_position 1438 873 1481 917
+gui_object_name "b_spec_2"
+gui_object_frigid 0
+gui_object_button_normal "bpbutton_normal.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "bpbutton_onmouse.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "bpbutton_onpress.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "ba_darkness.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin button
+gui_object_position 1382 873 1425 917
+gui_object_name "b_spec_1"
+gui_object_frigid 0
+gui_object_button_normal "bpbutton_normal.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "bpbutton_onmouse.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "bpbutton_onpress.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "ba_darkness.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin picture
+gui_object_picture "bpbutton_normal.png"
+gui_object_picture_angle 0.000000 1
+gui_object_position 1489 868 1542 922
+gui_object_name "b_spec_r_3"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "bpbutton_normal.png"
+gui_object_picture_angle 0.000000 1
+gui_object_position 1377 868 1430 922
+gui_object_name "b_spec_r_1"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "bpbutton_normal.png"
+gui_object_picture_angle 0.000000 1
+gui_object_position 1433 868 1486 922
+gui_object_name "b_spec_r_2"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin button
+gui_object_position 1254 861 1331 935
+gui_object_name "b_book"
+gui_object_frigid 0
+gui_object_hint "rus_battle.lng" "btn_book_hint"
+gui_object_button_normal "buttonbook2_normal.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "buttonbook2_onmouse.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "buttonbook2_onpress.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "buttonbook2_disabled.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin picture
+gui_object_picture "bottomright4_long.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 1125 829 1295 946
+gui_object_name "casket_podlozhka"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin button
+gui_object_position 1556 868 1609 922
+gui_object_name "b_postpone"
+gui_object_frigid 0
+gui_object_hint "rus_battle.lng" "btn_wait_hint"
+gui_object_button_normal "buttonwait_normal.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "buttonwait_onmouse.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "buttonwait_onpress.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "buttonwait_disable.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin picture
+gui_object_picture "bottomright4_short.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 1193 829 1293 946
+gui_object_name "arena_panel_left_part"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin button
+gui_object_position 1613 868 1666 922
+gui_object_name "b_endmove"
+gui_object_frigid 0
+gui_object_hint "rus_battle.lng" "btn_def_hint"
+gui_object_button_normal "buttondefend_normal.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "buttondefend_onmouse.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "buttondefend_onpress.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "buttondefend_disable.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin picture
+gui_object_picture "bottomright4.png"
+gui_object_picture_angle 0.000000 1
+gui_object_position 1292 764 1680 946
+gui_object_name "bp_right"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin button
+gui_object_position 1385 872 1533 920
+gui_object_name "button_tactics"
+gui_object_frigid 0
+gui_object_button_normal "button_leave_normal.png" "" "btn_tactics" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "button_leave_onmouse.png" "" "btn_tactics" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "button_leave_onpress.png" "" "btn_tactics" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "" "" "btn_tactics" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin multitext
+gui_object_position 212 860 1022 935
+gui_object_name "arena_hits_view"
+gui_object_frigid 0
+gui_object_multitext 0
+gui_object_end
+gui_object_begin button
+gui_object_position 12 874 65 928
+gui_object_name "b_escape"
+gui_object_frigid 0
+gui_object_hint "rus_battle.lng" "btn_sur_hint"
+gui_object_button_normal "buttonflee_normal.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "buttonflee_onmouse.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "buttonflee_onpress.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "buttonflee_disable.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin button
+gui_object_position 10 816 55 862
+gui_object_name "b_menu"
+gui_object_frigid 0
+gui_object_hint "rus_battle.lng" "btn_options_hint"
+gui_object_button_normal "buttonmenu_normal_disable.png" "" "menu" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "buttonmenu_onmouse.png" "" "menu" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "buttonmenu_onpress.png" "" "menu" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "buttonmenu_normal_disable.png" "" "menu" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin button
+gui_object_position 176 864 204 894
+gui_object_name "b_up"
+gui_object_frigid 0
+gui_object_button_normal "buttonup_normal.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "buttonup_onmouse.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "buttonup_onpress.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "buttonup_disable2.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin button
+gui_object_position 176 905 204 935
+gui_object_name "b_down"
+gui_object_frigid 0
+gui_object_button_normal "buttondown_normal.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "buttondown_onmouse.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "buttondown_onpress.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "buttondown_disable2.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin button
+gui_object_position 69 874 122 928
+gui_object_name "b_autofight"
+gui_object_frigid 0
+gui_object_hint "rus_battle.lng" "btn_auto_hint"
+gui_object_button_normal "buttonauto_normal.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "buttonauto_onmouse.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "buttonauto_onpress.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "buttonauto_disable.png" "" "" 0.000000 1 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin picture
+gui_object_picture "bottomleft.png"
+gui_object_picture_angle 0.000000 1
+gui_object_position 0 762 176 946
+gui_object_name "picture_0"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "log02.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 157 852 780 945
+gui_object_name "picture_3"
+gui_object_frigid 0
+gui_object_end
+gui_end

@@ -1,0 +1,877 @@
+whip_isshara {
+  category=o
+  image=heroitem_sword_isshara_whip.png
+  hint_config=object_item
+  label=itm_whip_isshara_name
+  hint=itm_whip_isshara_hint
+  information_label=itm_whip_isshara_info
+  maphint=
+  mapinfo=
+  price=33000
+  maxcount=1
+  level=4
+  race=demon
+  use {}
+  fight {
+    {
+      filter {
+        belligerent=ally
+        unit=demoness
+      }
+      pbonus=
+      dbonus=physical,0,20,0,-100,0,0
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+    {
+      filter {
+        belligerent=ally
+      }
+      pbonus=
+      dbonus=fire,1,0,0,-100,0,0
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+  }
+  mods {
+    attack=count,2
+  }
+  propbits=weapon,rare
+  params {}
+}
+
+
+}
+  mods {
+    attack=count,4
+    sp_lead_dwarf=count,10
+  }
+
+
+
+marshal_baton {
+  category=o
+  image=heroitem_baton_marshal.png
+  hint_config=object_item
+  label=itm_marshal_baton_name
+  hint=itm_marshal_baton_hint
+  information_label=itm_marshal_baton_info
+  maphint=
+  mapinfo=
+  atoms {
+    1 {
+      atom=
+      lu=template_item_mb
+      label=
+    }
+  }
+  price=65000
+  maxcount=0
+  level=5
+  race=human
+  use {}
+  fight {
+    {
+      filter {
+        belligerent=ally
+        race=human
+      }
+      pbonus=moral,1,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+  }
+  mods {
+    leadership=count,1000
+  }
+  propbits=regalia,rare
+  params {
+    upgrade=officer_baton,colonel_baton,general_baton,marshal_baton
+  }
+}
+
+
+
+light_boots {
+  category=o
+  image=heroitem_boots_light.png
+  hint_config=object_item
+  label=itm_light_boots_name
+  hint=itm_light_boots_hint
+  information_label=itm_light_boots_info
+  maphint=
+  mapinfo=
+  atoms {
+    1 {
+      atom=
+      lu=template_item_mb
+      label=
+    }
+  }
+  price=23000
+  maxcount=1
+  level=3
+  race=neutral
+  use {}
+  fight {
+    {
+      filter {
+        belligerent=ally
+      }
+      pbonus=
+      dbonus=
+      rbonus=physical,15,0,0,-100,0,0
+      attack_on=
+      attack_off=
+    }
+  }
+  propbits=boots
+  params {}
+}
+
+
+mifril_boots {
+  category=o
+  image=heroitem_boots_bronze.png
+  hint_config=object_item
+  label=itm_mifril_boots_name
+  hint=itm_mifril_boots_hint
+  information_label=itm_mifril_boots_info
+  maphint=
+  mapinfo=
+  atoms {
+    1 {
+      atom=
+      lu=template_item_mb
+      label=
+    }
+  }
+  price=30000
+  maxcount=1
+  level=4
+  race=neutral
+  use {}
+  fight {
+    {
+      filter {
+        belligerent=ally
+      }
+      pbonus=speed,-1,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+  }
+  mods {
+    defense=count,5
+  }
+  propbits=boots
+  params {
+    gold=10
+    moral=-5
+  }
+  actions {
+    onuse=0000000
+    ondlg=0000000
+
+
+knightly_boots {
+  category=o
+  image=heroitem_boots_knightly.png
+  hint_config=object_item
+  label=itm_knightly_boots_name
+  hint=itm_knightly_boots_hint
+  information_label=itm_knightly_boots_info
+  maphint=
+  mapinfo=
+  atoms {
+    1 {
+      atom=
+      lu=template_item_mb
+      label=
+    }
+  }
+  price=18000
+  maxcount=2
+  level=3
+  race=human
+  setref=set_knight
+  use {}
+  fight {
+    {
+      filter {
+        unit=footman,footman2,horseman,knight
+        belligerent=ally
+      }
+      pbonus=defense,5,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+  }
+  mods {
+    leadership=count,300
+  }
+  propbits=boots
+  params {}
+}
+
+gryphon_banner {
+  category=o
+  image=heroitem_regalia_gryphon_banner.png
+  hint_config=object_item
+  label=itm_gryphon_banner_name
+  hint=itm_gryphon_banner_hint
+  information_label=itm_gryphon_banner_info
+  maphint=
+  mapinfo=
+  atoms {
+    1 {
+      atom=
+      lu=template_item_mb
+      label=
+    }
+  }
+  price=49000
+  maxcount=1
+  level=2
+  race=neutral
+  use {}
+  fight {
+    {
+      filter {
+        unit=griffin
+        belligerent=ally
+      }
+      pbonus=defense,12,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+  }
+  mods {
+    sp_lead_griffin=count,36
+  }
+  propbits=regalia
+  params {}
+}
+
+vampire_ring {
+  category=o
+  image=heroitem_ring_vampire.png
+  hint_config=object_item
+  label=itm_vampire_ring_name
+  hint=itm_vampire_ring_hint
+  information_label=itm_vampire_ring_info
+  maphint=
+  mapinfo=
+  atoms {
+    1 {
+      atom=
+      lu=template_item_mb
+      label=
+    }
+  }
+  price=48000
+  maxcount=1
+  level=3
+  race=undead
+  setref=set_vampire
+  use {}
+  fight {
+    {
+      filter {
+        belligerent=ally
+        unit=vampire,vampire2,bat,bat2
+      }
+      pbonus=health,0,30,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+    {
+      filter {
+        belligerent=ally
+        race=elf
+      }
+      pbonus=moral,-3,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+  }
+  mods {
+    leadership=count,400
+  }
+  propbits=artefact
+  params {}
+}
+
+
+ring_angi {
+  category=o
+  image=heroitem_ring_angi.png
+  hint_config=object_item
+  label=itm_ring_angi_name
+  hint=itm_ring_angi_hint
+  information_label=itm_ring_angi_info
+  maphint=
+  mapinfo=
+  price=80000
+  maxcount=1
+  level=3
+  race=human
+  use {}
+  fight {
+    {
+      filter {
+        belligerent=ally
+        unit=dryad,demoness,sprite,sprite_lake
+      }
+      pbonus=defense,3,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+    {
+      filter {
+        belligerent=ally
+        unit=dryad,demoness,sprite,sprite_lake
+      }
+      pbonus=speed,3,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+    {
+      filter {
+        belligerent=ally
+        unit=dryad,demoness,sprite,sprite_lake
+      }
+      pbonus=initiative,3,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+    {
+      filter {
+        belligerent=ally
+        unit=dryad,demoness,sprite,sprite_lake
+      }
+      pbonus=moral,3,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+    {
+      filter {
+        belligerent=ally
+        unit=dryad,demoness,sprite,sprite_lake
+      }
+      pbonus=attack,3,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+  }
+  mods {
+    leadership=count,330
+  }
+  propbits=artefact,rare
+  params {}
+}
+
+demetrios3 {
+  category=o
+  image=heroitem_staff_demetrios3.png
+  hint_config=object_item
+  label=itm_demetrios3_name
+  hint=itm_demetrios3_hint
+  information_label=itm_demetrios3_info
+  maphint=
+  mapinfo=
+  atoms {
+    1 {
+      atom=
+      lu=template_item_mb
+      label=
+    }
+  }
+  price=66000
+  maxcount=0
+  level=5
+  race=demon
+  use {}
+  mods {
+    attack=count,4
+    sp_lead_demon=count,20
+  }
+  propbits=weapon,usable,rare
+  params {
+    upgrade=demetrios1,demetrios2,demetrios3
+    item_count=4
+    item_add=scroll
+    scroll=demonologist
+  }
+
+
+ale_barrel {
+  category=o
+  image=heroitem_alebarrel.png
+  hint_config=object_item
+  label=itm_ale_barrel_name
+  hint=itm_ale_barrel_hint
+  information_label=itm_ale_barrel_info
+  maphint=
+  mapinfo=
+  atoms {
+    1 {
+      atom=
+      lu=template_item_mb
+      label=
+    }
+  }
+  price=106180
+  maxcount=1
+  level=2
+  race=dwarf
+  setref=set_krit
+  use {}
+  fight {
+    {
+      filter {
+        race=dwarf
+        belligerent=ally
+      }
+      pbonus=moral,4,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+    {
+      filter {
+        race=orc
+        belligerent=ally
+      }
+      pbonus=moral,4,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+  }
+  mods {
+    defense=count,8
+  }
+  propbits=artefact
+  params {}
+}
+
+
+blackthorn_crown {
+  category=o
+  image=heroitem_crown_blackthorn.png
+  hint_config=object_item
+  label=itm_blackthorn_crown_name
+  hint=itm_blackthorn_crown_hint
+  information_label=itm_blackthorn_crown_info
+  maphint=
+  mapinfo=
+  atoms {
+    1 {
+      atom=
+      lu=template_item_mb
+      label=
+    }
+  }
+  price=27500
+  maxcount=1
+  level=2
+  race=neutral
+  use {
+    moral=50
+  }
+  fight {
+    {
+      filter {
+        unit=thorn,thorn_warrior,kingthorn
+        belligerent=ally
+      }
+      pbonus=
+      dbonus=physical,0,100,0,-100,0,0
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+	{
+      filter {
+        belligerent=ally
+        unit=thorn,thorn_warrior,kingthorn
+      }
+      pbonus=moral,3,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+  }
+  mods {
+    sp_rage_map=count,50
+  }
+  propbits=helmet,moral
+  arena=aitem_elf_02
+  army {
+    name=
+    jnt=-1
+    tdf=0
+    choice {
+      {
+        name=Troop variant #0
+        prob=100
+        hero=0
+        bod=1
+        lead1=7
+        lead2=7
+        script=
+        disp=1
+        arra=1
+        beh=Aggression
+        troops {
+          {
+            races=
+            units=kingthorn
+            level=
+            perc=45:55
+            kolvo=0
+            prob=100
+            ext=-1
+            fillt=1
+          }
+          {
+            races=
+            units=thorn
+            level=
+            perc=30:50
+            kolvo=0
+            prob=100
+            ext=-1
+            fillt=0
+          }
+          {
+            races=
+            units=thorn_warrior
+            level=
+            perc=20:40
+            kolvo=0
+            prob=100
+            ext=-1
+            fillt=2
+          }
+        }
+      }
+    }
+    chance=100
+    class=army
+  }
+  params {
+    rage_speed=50
+  }
+  actions {
+    bfight=0D00000069746D5F756E69745F6B696C6C030000007061722A000000656E74322C656E742C74686F726E2C74686F726E5F77617272696F722C6B696E6774686F726E2C2D3232
+    afight=1000000069746D5F61667465725F636F6D62617403000000706172020000002B32
+    apacify=1000000069746D5F61667465725F70616369667903000000706172050000002B35302C31
+    @=02000000000000000100000001000000020000000E000000455845435554455F53435249505402000000030000000300000005000000666E616D65
+  }
+}
+
+
+young_mask {
+  category=o
+  image=heroitem_quest_young_mask.png
+  hint_config=object_item
+  label=itm_young_mask_name
+  hint=itm_young_mask_hint
+  information_label=itm_young_mask_info
+  maphint=
+  mapinfo=
+  price=137000
+  maxcount=1
+  level=3
+  race=neutral
+  use {}
+  fight {
+    {
+      filter {
+        belligerent=ally
+        level=1,2,3,
+      }
+      pbonus=health,0,50,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+  }
+  propbits=helmet,rare
+  params {}
+}
+test_map {
+  category=o
+  image=heroitem_map_01.png
+  hint_config=object_item
+  label=itm_test_map_name
+  hint=itm_test_map_hint
+  information_label=itm_test_map_info
+  maphint=
+  mapinfo=
+  price=100
+  maxcount=1
+  level=2
+  race=human
+  use {}
+  propbits=rare,quest,map
+  params {
+    map=0
+    image=tmap_training_centrenumber
+  }
+}
+fight {
+    {
+      filter {
+        unit=catapult
+        belligerent=ally
+      }
+      pbonus=
+      dbonus=physical,0,80,0,-100,0,0
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+	{
+      filter {
+        unit=catapult
+        belligerent=ally
+      }
+      pbonus=krit,20,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+  }
+  
+  
+  telescopic_sight {
+  category=o
+  image=heroitem_quest_scope_01.png
+  hint_config=object_item
+  label=itm_telescopic_sight_name
+  hint=itm_telescopic_sight_hint
+  information_label=itm_telescopic_sight_info
+  maphint=
+  mapinfo=
+  atoms {
+    1 {
+      atom=
+      lu=template_item_mb
+      label=
+    }
+  }
+  price=25000
+  maxcount=1
+  level=3
+  race=dwarf
+  setref=set_krit
+  use {}
+  fight {
+    {
+      filter {
+        belligerent=ally
+        unit=archer,bowman,cannoner,catapult,elf,elf2,goblin
+      }
+      pbonus=attack,0,100,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+  }
+  propbits=artefact
+  params {}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+beast_rage_book {
+  category=o
+  image=heroitem_book_beastrage.png
+  hint_config=object_item
+  label=itm_beast_rage_book_name
+  hint=itm_beast_rage_book_hint
+  information_label=itm_beast_rage_book_info
+  maphint=
+  mapinfo=
+  atoms {
+    1 {
+      atom=
+      lu=template_item_mb
+      label=
+    }
+  }
+  price=210000
+  maxcount=2
+  level=1
+  race=elf
+  use {}
+  fight {
+    {
+      filter {
+        belligerent=ally
+        unit=thorn,thorn_warrior,kingthorn,ent,ent2,druid,bear,bear2,bear_white,graywolf,werewolf,wolf,unicorn,unicorn2,hyena
+      }
+      pbonus=initiative,1,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+	{
+      filter {
+        belligerent=ally
+        unit=thorn,thorn_warrior,kingthorn,ent,ent2,druid,bear,bear2,bear_white,graywolf,werewolf,wolf,unicorn,unicorn2,hyena
+      }
+      pbonus=attack,3,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+	{
+      filter {
+        belligerent=ally
+        unit=thorn,thorn_warrior,kingthorn,ent,ent2,druid,bear,bear2,bear_white,graywolf,werewolf,wolf,unicorn,unicorn2,hyena
+      }
+      pbonus=defense,3,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+	{
+      filter {
+        belligerent=ally
+        unit=thorn,thorn_warrior,kingthorn,ent,ent2,druid,bear,bear2,bear_white,graywolf,werewolf,wolf,unicorn,unicorn2,hyena
+      }
+      pbonus=moral,3,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+	{
+      filter {
+        unit=thorn,thorn_warrior,kingthorn,ent,ent2,druid
+        belligerent=ally
+      }
+      pbonus=
+      dbonus=physical,0,50,0,-100,0,0
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+	{
+      filter {
+        unit=bear,bear2,bear_white,graywolf,werewolf,wolf,unicorn,unicorn2,hyena
+        belligerent=ally
+      }
+      pbonus=
+      dbonus=physical,0,25,0,-100,0,0
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+	{
+      filter {
+        unit=thorn,thorn_warrior,kingthorn,ent,ent2,druid
+        belligerent=ally
+      }
+      pbonus=
+      dbonus=
+      rbonus=fire,80,0,0,-100,0,0
+      attack_on=
+      attack_off=
+    }
+	{
+      filter {
+        unit=bear,bear2,bear_white,graywolf,werewolf,wolf,unicorn,unicorn2,hyena
+        belligerent=ally
+      }
+      pbonus=
+      dbonus=
+      rbonus=fire,20,0,0,-100,0,0
+      attack_on=
+      attack_off=
+    }
+  mods {
+    sp_lead_forest_beast=count,20
+	sp_lead_plants=count,20
+  }
+  propbits=artefact
+  params {}
+}
+
+
+
+
+{
+      filter {
+        belligerent=ally
+        unit=peasant,robber,robber2,footman,footman2,bowman,priest,priest2,horseman,knight,archmage,sprite,sprite_lake,dryad,werewolf,elf,druid,elf2,ent,ent2,unicorn,unicorn2,miner,dwarf,cannoner,alchemist,giant,imp,imp2,archdemon,cerberus,demon,demoness,skeleton,archer,zombie,zombie2,spider_undead,vampire,vampire2,ghost,ghost2,blackknight,necromant,bonedragon,bat,bat2,goblin,goblin2,orc,orc2,catapult,shaman,ogre,thorn,thorn_warrior,kingthorn,dragonfly_fire,dragonfly_lake,blackdragon,greendragon,reddragon,devilfish,spider,spider_venom,spider_fire,hyena,pirat,pirat2,graywolf,wolf,bear_white,bear2,bear,snake_royal,snake_green,snake,beholder,beholder2,cyclop,griffin,barbarian,barbarian2
+      }
+      pbonus=moral,1,0,0,-100,0,0
+      dbonus=
+      rbonus=
+      attack_on=
+      attack_off=
+    }
+
+
+
+
+unit=peasant,robber,robber2,footman,footman2,bowman,priest,priest2,horseman,knight,archmage,sprite,sprite_lake,dryad,werewolf,elf,druid,elf2,ent,ent2,unicorn,unicorn2,miner,dwarf,cannoner,alchemist,giant,imp,imp2,archdemon,cerberus,demon,demoness,skeleton,archer,zombie,zombie2,spider_undead,vampire,vampire2,ghost,ghost2,blackknight,necromant,bonedragon,bat,bat2,goblin,goblin2,orc,orc2,catapult,shaman,ogre,thorn,thorn_warrior,kingthorn,dragonfly_fire,dragonfly_lake,blackdragon,greendragon,reddragon,devilfish,spider,spider_venom,spider_fire,hyena,pirat,pirat2,graywolf,wolf,bear_white,bear2,bear,snake_royal,snake_green,snake,beholder,beholder2,cyclop,griffin,barbarian,barbarian2
+
+
+<br>[sys]Особое: [u]Горгоны - это Звероглазы и Злобоглазы
+
+

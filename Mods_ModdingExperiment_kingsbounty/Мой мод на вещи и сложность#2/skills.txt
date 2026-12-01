@@ -1,0 +1,1285 @@
+0 {
+  // group of might
+
+ traning {
+    pos=0,0
+    deps=
+    pic=skillicon1_08_
+    name=skill_traning_caption
+    hint_header=skill_traning
+    hint_text=skill_traning_hint
+    levels {
+
+      1 {
+          deps=
+          runes=2,0,0
+          trade=
+          pars=
+        }
+      2 {
+          deps=
+          runes=3,1,0
+          trade=
+          pars=
+        }
+      3 {
+          deps=
+          runes=4,2,0
+          trade=
+          pars=
+        }
+    }
+  }
+
+  rage_control {
+    pos=1,0
+    deps=
+    pic=skillicon1_03_
+    name=skill_rage_control_caption
+    hint_header=skill_rage_control
+    hint_text=skill_rage_control_hint
+    script=skill_rage
+    levels {
+
+      1 {
+          deps=
+          runes=4,1,0
+          trade=
+          pars=+10
+        }
+      2 {
+          deps=
+          runes=7,2,0
+          trade=
+          pars=+20
+        }
+      3 {
+          deps=
+          runes=10,3,0
+          trade=
+          pars=+30
+        }
+    }
+  }
+
+  rage {
+    pos=2,0
+    deps=
+    pic=skillicon1_04_
+    name=skill_rage_caption
+    hint_header=skill_rage
+    hint_text=skill_rage_hint
+    levels {
+
+      1 {
+          deps=
+          runes=3,0,0
+          trade=
+          pars=+25%
+        }
+      2 {
+          deps=
+          runes=5,0,0
+          trade=
+          pars=+50%
+        }
+      3 {
+          deps=
+          runes=7,0,0
+          trade=
+          pars=+100%
+        }
+    }
+  }
+
+ start_defense {
+    pos=0,1
+    deps=traning
+    pic=skillicon1_07_
+    name=skill_start_defense_caption
+    hint_header=skill_start_defense
+    hint_text=skill_start_defense_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=2,2,0
+          trade=
+          pars=15%
+        }
+      2 {
+          deps=1
+          runes=3,2,0
+          trade=
+          pars=20%
+        }
+      3 {
+          deps=1
+          runes=4,2,0
+          trade=
+          pars=25%
+        }
+    }
+  }
+
+ spirit_master {
+    pos=2,1
+    deps=rage_control
+    pic=skillicon1_11_
+    name=skill_spirit_master_caption
+    hint_header=skill_spirit_master
+    hint_text=skill_spirit_master_hint
+    script=skill_spirit
+    levels {
+
+      1 {
+          deps=1
+          runes=4,1,0
+          trade=
+          spupskill=1.1
+          pars=10%
+        }
+      2 {
+          deps=1
+          runes=5,1,0
+          trade=
+          spupskill=1.2
+          pars=20%
+        }
+      3 {
+          deps=1
+          runes=6,1,0
+          trade=
+          spupskill=1.3
+          pars=30%
+        }
+    }
+  }
+
+ shot_commander {
+    pos=0,2
+    deps=start_defense
+    pic=skillicon1_06_
+    name=skill_shot_commander_caption
+    hint_header=skill_shot_commander
+    hint_text=skill_shot_commander_hint
+    script=skill_archer
+    levels {
+
+      1 {
+          deps=1
+          runes=3,0,0
+          trade=
+          pars=-15%
+        }
+      2 {
+          deps=1
+          runes=4,1,0
+          trade=
+          pars=-20%
+        }
+      3 {
+          deps=1
+          runes=5,2,0
+          trade=
+          pars=-25%
+        }
+    }
+  }
+
+  brutality {
+    pos=1,2
+    deps=rage_control,start_defense
+    pic=skillicon1_05_
+    name=skill_brutality_caption
+    hint_header=skill_brutality
+    hint_text=skill_brutality_hint
+    levels {
+
+      1 {
+          deps=1,1
+          runes=4,1,0
+          trade=
+          pars=+3
+        }
+      2 {
+          deps=1,1
+          runes=6,2,0
+          trade=
+          pars=+5
+        }
+      3 {
+          deps=1,1
+          runes=8,3,0
+          trade=
+          pars=+7
+        }
+    }
+  }
+
+  tactics {
+    pos=0,3
+    deps=shot_commander
+    pic=skillicon1_01_
+    name=skill_tactics_caption
+    hint_header=skill_tactics
+    hint_text=skill_tactics_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=10,2,0
+          trade=
+          pars=1
+        }
+      2 {
+          deps=1
+          runes=14,4,0
+          trade=
+          pars=2
+        }
+    }
+  }
+
+  nightops {
+    pos=2,3
+    deps=brutality
+    pic=skillicon1_02_
+    name=skill_nightops_caption
+    hint_header=nightops_control
+    hint_text=skill_nightops_hint
+
+    levels {
+
+      1 {
+          deps=1
+          runes=3,0,0
+          trade=
+          pars=+2
+  fight {
+    {
+      filter {
+        belligerent=ally
+        loctype=dungeon
+        ~daytime=night,evening
+      }
+      pbonus=attack,2,0,0,-100,0,0
+    }
+    {
+      filter {
+        belligerent=ally
+        ~loctype=dungeon
+        daytime=night,evening
+      }
+      pbonus=attack,2,0,0,-100,0,0
+    }
+    {
+      filter {
+        belligerent=ally
+        loctype=dungeon
+        daytime=night,evening
+      }
+      pbonus=attack,2,0,0,-100,0,0
+    }
+
+    {
+      filter {
+        belligerent=ally
+        loctype=dungeon
+        ~daytime=night,evening
+      }
+      pbonus=defense,2,0,0,-100,0,0
+    }
+    {
+      filter {
+        belligerent=ally
+        ~loctype=dungeon
+        daytime=night,evening
+      }
+      pbonus=defense,2,0,0,-100,0,0
+    }
+    {
+      filter {
+        belligerent=ally
+        loctype=dungeon
+        daytime=night,evening
+      }
+      pbonus=defense,2,0,0,-100,0,0
+    }
+  }
+        }
+      2 {
+          deps=1
+          runes=3,0,0
+          trade=
+          pars=+4
+  fight {
+    {
+      filter {
+        belligerent=ally
+        loctype=dungeon
+        ~daytime=night,evening
+      }
+      pbonus=attack,4,0,0,-100,0,0
+    }
+    {
+      filter {
+        belligerent=ally
+        ~loctype=dungeon
+        daytime=night,evening
+      }
+      pbonus=attack,4,0,0,-100,0,0
+    }
+    {
+      filter {
+        belligerent=ally
+        loctype=dungeon
+        daytime=night,evening
+      }
+      pbonus=attack,4,0,0,-100,0,0
+    }
+
+    {
+      filter {
+        belligerent=ally
+        loctype=dungeon
+        ~daytime=night,evening
+      }
+      pbonus=defense,4,0,0,-100,0,0
+    }
+    {
+      filter {
+        belligerent=ally
+        ~loctype=dungeon
+        daytime=night,evening
+      }
+      pbonus=defense,4,0,0,-100,0,0
+    }
+    {
+      filter {
+        belligerent=ally
+        loctype=dungeon
+        daytime=night,evening
+      }
+      pbonus=defense,4,0,0,-100,0,0
+    }
+  }
+        }
+      3 {
+          deps=1
+          runes=3,0,0
+          trade=
+          pars=+6
+  fight {
+    {
+      filter {
+        belligerent=ally
+        loctype=dungeon
+        ~daytime=night,evening
+      }
+      pbonus=attack,6,0,0,-100,0,0
+    }
+    {
+      filter {
+        belligerent=ally
+        ~loctype=dungeon
+        daytime=night,evening
+      }
+      pbonus=attack,6,0,0,-100,0,0
+    }
+    {
+      filter {
+        belligerent=ally
+        loctype=dungeon
+        daytime=night,evening
+      }
+      pbonus=attack,6,0,0,-100,0,0
+    }
+
+    {
+      filter {
+        belligerent=ally
+        loctype=dungeon
+        ~daytime=night,evening
+      }
+      pbonus=defense,6,0,0,-100,0,0
+    }
+    {
+      filter {
+        belligerent=ally
+        ~loctype=dungeon
+        daytime=night,evening
+      }
+      pbonus=defense,6,0,0,-100,0,0
+    }
+    {
+      filter {
+        belligerent=ally
+        loctype=dungeon
+        daytime=night,evening
+      }
+      pbonus=defense,6,0,0,-100,0,0
+    }
+  }
+        }
+    }
+
+  }
+
+
+ 
+ iron_fist {
+    pos=0,4
+    deps=tactics
+    pic=skillicon1_12_
+    name=skill_iron_fist_caption
+    hint_header=skill_iron_fist
+    hint_text=skill_iron_fist_hint
+    script=skill_warrior
+    levels {
+
+      1 {
+          deps=1
+          runes=3,0,0
+          trade=
+          pars=-10%
+        }
+      2 {
+          deps=1
+          runes=4,1,0
+          trade=
+          pars=-15%
+        }
+      3 {
+          deps=1
+          runes=5,2,0
+          trade=
+          pars=-20%
+        }
+    }
+  }
+
+ rush {
+    pos=1,4
+    deps=brutality,tactics
+    pic=skillicon1_10_
+    name=skill_rush_caption
+    hint_header=skill_rush
+    hint_text=skill_rush_hint
+    levels {
+
+      1 {
+          deps=1,1
+          runes=5,0,0
+          trade=
+          pars=+1
+        }
+      2 {
+          deps=1,1
+          runes=6,0,0
+          trade=
+          pars=+2
+        }
+      3 {
+          deps=1,1
+          runes=7,0,0
+          trade=
+          pars=+3
+        }
+    }
+  }
+
+dark_commander {
+    pos=2,4
+    deps=nightops
+    pic=skillicon1_09_
+    name=skill_dark_commander_caption
+    hint_header=skill_dark_commander
+    hint_text=skill_dark_commander_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=3,1,1
+          trade=
+          pars=+4
+  fight {
+    {
+      filter {
+        race=undead,demon
+        belligerent=ally
+      }
+      pbonus=attack,4,0,0,-100,0,0
+    }
+  }
+        }
+      2 {
+          deps=1
+          runes=4,2,2
+          trade=
+          pars=+6,+1
+  fight {
+    {
+      filter {
+        race=undead,demon
+        belligerent=ally
+      }
+      pbonus=attack,6,0,0,-100,0,0
+    }
+    {
+      filter {
+        race=undead,demon
+        belligerent=ally
+      }
+      pbonus=initiative,1,0,0,-100,0,0
+    }
+  }
+          
+        }
+      3 {
+          deps=1
+          runes=5,3,3
+          trade=
+          pars=+8,+2
+  fight {
+    {
+      filter {
+        race=undead,demon
+        belligerent=ally
+      }
+      pbonus=attack,8,0,0,-100,0,0
+    }
+    {
+      filter {
+        race=undead,demon
+        belligerent=ally
+      }
+      pbonus=initiative,2,0,0,-100,0,0
+    }
+  }
+          
+        }
+    }
+  }
+
+}
+
+1 {
+  // group of mind
+explorer {
+    pos=0,0
+    deps=
+    pic=skillicon2_01_
+    name=skill_explorer_caption
+    hint_header=skill_explorer
+    hint_text=skill_explorer_hint
+    levels {
+
+      1 {
+          deps=
+          runes=0,1,0
+          trade=
+          pars=
+        }
+      2 {
+          deps=
+          runes=0,2,0
+          trade=
+          pars=
+        }
+      3 {
+          deps=
+          runes=0,3,1
+          trade=
+          pars=
+        }
+    }
+  }
+
+ holy_rage {
+    pos=1,0
+    deps=
+    pic=skillicon2_07_
+    name=skill_holy_rage_caption
+    hint_header=skill_holy_rage
+    hint_text=skill_holy_rage_hint
+    levels {
+
+      1 {
+          deps=
+          runes=5,8,0
+          trade=
+          pars=+6
+        }
+      2 {
+          deps=
+          runes=5,8,0
+          trade=
+          pars=+12
+        }
+      3 {
+          deps=
+          runes=5,8,0
+          trade=
+          pars=+18
+        }
+    }
+  }
+
+glory {
+    pos=2,0
+    deps=
+    pic=skillicon2_06_
+    script=skill_glory
+    name=skill_glory_caption
+    hint_header=skill_glory
+    hint_text=skill_glory_hint
+    levels {
+
+      1 {
+          deps=
+          runes=2,5,0
+          trade=
+          pars=+150
+        }
+      2 {
+          deps=
+          runes=3,6,0
+          trade=
+          pars=+300
+        }
+      3 {
+          deps=
+          runes=4,7,0
+          trade=
+          pars=+600
+        }
+    }
+  }
+
+learning {
+    pos=0,1
+    deps=explorer
+    pic=skillicon2_05_
+    name=skill_learning_caption
+    hint_header=skill_learning
+    hint_text=skill_learning_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=1,5,1
+          trade=
+          pars=+10%
+        }
+      2 {
+          deps=1
+          runes=1,6,1
+          trade=
+          pars=+15%
+        }
+      3 {
+          deps=1
+          runes=2,7,2
+          trade=
+          pars=+20%
+        }
+    }
+  }
+
+ charm {
+    pos=1,1
+    deps=glory,explorer
+    pic=skillicon2_10_
+    name=skill_charm_caption
+    hint_header=skill_charm
+    hint_text=skill_charm_hint
+    levels {
+
+      1 {
+          deps=1,1
+          runes=1,3,1
+          trade=
+          pars=10%
+        }
+      2 {
+          deps=1,1
+          runes=1,5,1
+          trade=
+          pars=20%
+        }
+      3 {
+          deps=1,1
+          runes=1,7,1
+          trade=
+          pars=30%
+        }
+    }
+ }
+
+standby {
+    pos=2,1
+    deps=glory
+    pic=skillicon2_04_
+    name=skill_standby_caption
+    hint_header=skill_standby
+    hint_text=skill_standby_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=3,3,0
+          trade=
+          pars=
+        }
+      2 {
+          deps=1
+          runes=3,3,0
+          trade=
+          pars=
+        }
+    }
+  }
+
+trading {
+    pos=0,2
+    deps=learning
+    pic=skillicon2_02_
+    name=skill_trading_caption
+    hint_header=skill_trading
+    hint_text=skill_trading_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=0,1,0
+          trade=0,0.25,0.1
+          pars=50%,30%
+        }
+      2 {
+          deps=1
+          runes=0,2,0
+          trade=0,0.5,0.2
+          pars=75%,40%
+        }
+      3 {
+          deps=1
+          runes=0,3,0
+          trade=0,0.75,0.3
+          pars=100%,50%
+        }
+    }
+  }
+
+diplomacy {
+    pos=2,2
+    deps=standby
+    pic=skillicon2_03_
+    name=skill_diplomacy_caption
+    hint_header=skill_diplomacy
+    hint_text=skill_diplomacy_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=1,6,0
+          trade=
+          pars=5%
+        }
+      2 {
+          deps=1
+          runes=2,7,0
+          trade=
+          pars=10%
+        }
+      3 {
+          deps=1
+          runes=3,8,0
+          trade=
+          pars=15%
+        }
+    }
+  }
+
+holy_knight {
+    pos=0,3
+    deps=trading
+    pic=skillicon2_08_
+    name=skill_holy_knight_caption
+    hint_header=skill_holy_knight
+    hint_text=skill_holy_knight_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=1,4,1
+          trade=
+          pars=+20%,+5%
+        }
+      2 {
+          deps=1
+          runes=2,6,2
+          trade=
+          pars=+30%,+10%
+        }
+      3 {
+          deps=1
+          runes=3,8,3
+          trade=
+          pars=+40%,+15%
+        }
+    }
+  }
+
+tolerance {
+    pos=1,3
+    deps=diplomacy,charm
+    pic=skillicon2_12_
+    name=skill_tolerance_caption
+    hint_header=skill_tolerance
+    hint_text=skill_tolerance_hint
+    levels {
+
+      1 {
+          deps=1,1
+          runes=2,8,2
+          trade=
+          pars=
+        }
+      2 {
+          deps=1,1
+          runes=2,8,2
+          trade=
+          pars=
+        }
+    }
+  }
+
+rune_stone {
+    pos=0,4
+    deps=holy_knight
+    pic=skillicon2_11_
+    script=skill_rune_stone
+    name=skill_rune_stone_caption
+    hint_header=skill_rune_stone
+    hint_text=skill_rune_stone_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=0,10,0
+          trade=
+          pars=+10
+        }
+      2 {
+          deps=1
+          runes=0,10,0
+          trade=
+          pars=+10
+        }
+      3 {
+          deps=1
+          runes=0,10,0
+          trade=
+          pars=+10
+        }
+    }
+  }
+inquisition {
+    pos=1,4
+    deps=holy_knight,tolerance
+    pic=skillicon2_09_
+    name=skill_inquisition_caption
+    hint_header=skill_inquisition
+    hint_text=skill_inquisition_hint
+    levels {
+
+      1 {
+          deps=1,1
+          runes=1,5,1
+          trade=
+          pars=
+        }
+    }
+  }
+
+}
+
+2 {
+  // group of magic
+wizdom {
+    pos=0,0
+    deps=
+    pic=skillicon3_04_
+    script=skill_wizdom
+    name=skill_wizdom_caption
+    hint_header=skill_wizdom
+    hint_text=skill_wizdom_hint
+    levels {
+
+      1 {
+          deps=
+          runes=0,0,4
+          trade=
+          pars=+12,+3
+        }
+      2 {
+          deps=
+          runes=0,0,7
+          trade=
+          pars=+24,+5
+        }
+      3 {
+          deps=
+          runes=0,0,10
+          trade=
+          pars=+36,+7
+        }
+    }
+  }
+
+alchemist {
+    pos=1,0
+    deps=
+    pic=skillicon3_07_
+    name=skill_alchemist_caption
+    hint_header=skill_alchemist
+    hint_text=skill_alchemist_hint
+    levels {
+
+      1 {
+          deps=
+          runes=0,1,3
+          trade=
+          pars=15
+        }
+      2 {
+          deps=
+          runes=0,1,5
+          trade=
+          pars=30
+        }
+      3 {
+          deps=
+          runes=0,1,7
+          trade=
+          pars=50
+        }
+    }
+  }
+
+meditation {
+    pos=2,0
+    deps=
+    pic=skillicon3_05_
+    name=skill_meditation_caption
+    hint_header=skill_meditation
+    hint_text=skill_meditation_hint
+    levels {
+
+      1 {
+          deps=
+          runes=0,1,1
+          trade=
+          pars=+30%
+        }
+      2 {
+          deps=
+          runes=0,1,2
+          trade=
+          pars=+60%
+        }
+      3 {
+          deps=
+          runes=0,1,3
+          trade=
+          pars=+100%
+        }
+    }
+  }
+
+order {
+    pos=0,1
+    deps=wizdom
+    pic=skillicon3_01_
+    name=skill_order_caption
+    hint_header=skill_order
+    hint_text=skill_order_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=0,2,2
+          trade=
+          pars=
+          msl=1,1       // format: msl=school,_max_spell_level
+        }
+      2 {
+          deps=1
+          runes=0,4,4
+          trade=
+          pars=
+          msl=1,2
+        }
+      3 {
+          deps=1
+          runes=0,8,8
+          trade=
+          pars=
+          msl=1,3
+        }
+    }
+  }
+
+dist {
+    pos=1,1
+    deps=wizdom,meditation
+    pic=skillicon3_02_
+    name=skill_dist_caption
+    hint_header=skill_dist
+    hint_text=skill_dist_hint
+    levels {
+
+      1 {
+          deps=1,1
+          runes=1,1,4
+          trade=
+          pars=
+          msl=2,1
+        }
+      2 {
+          deps=1,1
+          runes=2,2,7
+          trade=
+          pars=
+          msl=2,2
+        }
+      3 {
+          deps=1,1
+          runes=3,3,10
+          trade=
+          pars=
+          msl=2,3
+        }
+    }
+  }
+
+concentration {
+    pos=2,1
+    deps=meditation
+    pic=skillicon3_06_
+    name=skill_concentration_caption
+    hint_header=skill_concentration
+    hint_text=skill_concentration_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=0,3,8
+          trade=
+          pars=3
+        }
+      2 {
+          deps=1
+          runes=0,3,9
+          trade=
+          pars=5
+        }
+      3 {
+          deps=1
+          runes=0,3,10
+          trade=
+          pars=7
+        }
+    }
+  }
+
+healer {
+    pos=0,2
+    deps=order
+    pic=skillicon3_09_
+    name=skill_healer_caption
+    hint_header=skill_healer
+    hint_text=skill_healer_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=0,1,1
+          trade=
+          pars=+20%
+        }
+      2 {
+          deps=1
+          runes=0,2,2
+          trade=
+          pars=+25%
+        }
+      3 {
+          deps=1
+          runes=0,3,3
+          trade=
+          pars=+30%
+        }
+    }
+  }
+
+chaos {
+    pos=2,2
+    deps=dist,concentration
+    pic=skillicon3_03_
+    name=skill_chaos_caption
+    hint_header=skill_chaos
+    hint_text=skill_chaos_hint
+    levels {
+
+
+      1 {
+          deps=1,1
+          runes=2,0,6
+          trade=
+          pars=
+          msl=3,1
+        }
+      2 {
+          deps=1,1
+          runes=4,0,8
+          trade=
+          pars=
+          msl=3,2
+        }
+      3 {
+          deps=1,1
+          runes=6,0,12
+          trade=
+          pars=
+          msl=3,3
+        }
+    }
+  }
+
+megamage {
+    pos=1,3
+    script=skill_archmage
+    deps=healer,chaos
+    pic=skillicon3_11_
+    name=skill_megamage_caption
+    hint_header=skill_megamage
+    hint_text=skill_megamage_hint
+    levels {
+
+
+      1 {
+          deps=1,1
+          runes=0,0,3
+          trade=
+          pars=-15%
+        }
+      2 {
+          deps=1,1
+          runes=1,0,4
+          trade=
+          pars=-20%
+        }
+      3 {
+          deps=1,1
+          runes=2,0,5
+          trade=
+          pars=-25%
+        }
+    }
+  }
+
+necromancy {
+    pos=2,3
+    deps=chaos
+    pic=skillicon3_10_
+    name=skill_necromancy_caption
+    hint_header=skill_necromancy
+    hint_text=skill_necromancy_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=0,2,4
+          trade=
+          pars=20-30%,skeleton
+        }
+      2 {
+          deps=1
+          runes=0,3,5
+          trade=
+          pars=30-40%,zombie
+        }
+      3 {
+          deps=1
+          runes=0,4,6
+          trade=
+          pars=40-50%,ghost
+        }
+    }
+  }
+
+hi_magic {
+    pos=0,4
+    deps=megamage
+    pic=skillicon3_12_
+    name=skill_hi_magic_caption
+    hint_header=skill_hi_magic
+    hint_text=skill_hi_magic_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=5,5,25
+          trade=
+          pars=1,100%
+        }
+      2 {
+          deps=1
+          runes=5,5,20
+          trade=
+          pars=2,100%
+        }
+      3 {
+          deps=1
+          runes=5,5,15
+          trade=
+          pars=4,100%
+        }
+    }
+  }
+
+destroyer {
+    pos=1,4
+    deps=megamage
+    pic=skillicon3_08_
+    name=skill_destroyer_caption
+    hint_header=skill_destroyer
+    hint_text=skill_destroyer_hint
+    levels {
+
+      1 {
+          deps=1
+          runes=1,0,5
+          trade=
+          pars=+15%
+        }
+      2 {
+          deps=1
+          runes=2,0,7
+          trade=
+          pars=+30%
+        }
+      3 {
+          deps=1
+          runes=3,0,9
+          trade=
+          pars=+50%
+        }
+    }
+  }
+
+
+
+}

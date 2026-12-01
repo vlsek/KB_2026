@@ -1,0 +1,292 @@
+gui_begin 1680 945
+gui_object_begin picture
+gui_object_picture ""
+gui_object_picture_angle 0.000000 0
+gui_object_position 1325 59 1425 117
+gui_object_name "difficult_4_hit"
+gui_object_frigid 0
+gui_object_hint "eng_windows.lng" "nwg_level4_hint"
+gui_object_end
+gui_object_begin picture
+gui_object_picture ""
+gui_object_picture_angle 0.000000 0
+gui_object_position 1221 59 1321 117
+gui_object_name "difficult_3_hit"
+gui_object_frigid 0
+gui_object_hint "eng_windows.lng" "nwg_level3_hint"
+gui_object_end
+gui_object_begin picture
+gui_object_picture ""
+gui_object_picture_angle 0.000000 0
+gui_object_position 1117 59 1217 117
+gui_object_name "difficult_2_hit"
+gui_object_frigid 0
+gui_object_hint "eng_windows.lng" "nwg_level2_hint"
+gui_object_end
+gui_object_begin picture
+gui_object_picture ""
+gui_object_picture_angle 0.000000 0
+gui_object_position 1013 59 1113 117
+gui_object_name "difficult_1_hit"
+gui_object_frigid 0
+gui_object_hint "eng_windows.lng" "nwg_level1_hint"
+gui_object_end
+gui_object_begin button_check
+gui_object_position 1363 61 1388 86
+gui_object_name "difficult_4"
+gui_object_frigid 0
+gui_object_button_unchecked_normal "preferences_b_unchecked_normal.png"
+gui_object_button_unchecked_focused "preferences_b_unchecked_onmouse.png"
+gui_object_button_unchecked_pressed "preferences_b_unchecked_onmouse.png"
+gui_object_button_unchecked_disabled "preferences_b_unchecked_normal.png"
+gui_object_button_checked_normal "preferences_b_checked_normal.png"
+gui_object_button_checked_focused "preferences_b_checked_onmouse.png"
+gui_object_button_checked_pressed "preferences_b_checked_onmouse.png"
+gui_object_button_checked_disabled "preferences_b_checked_normal.png"
+gui_object_end
+gui_object_begin button_check
+gui_object_position 1259 61 1284 86
+gui_object_name "difficult_3"
+gui_object_frigid 0
+gui_object_button_unchecked_normal "preferences_b_unchecked_normal.png"
+gui_object_button_unchecked_focused "preferences_b_unchecked_onmouse.png"
+gui_object_button_unchecked_pressed "preferences_b_unchecked_onmouse.png"
+gui_object_button_unchecked_disabled "preferences_b_unchecked_normal.png"
+gui_object_button_checked_normal "preferences_b_checked_normal.png"
+gui_object_button_checked_focused "preferences_b_checked_onmouse.png"
+gui_object_button_checked_pressed "preferences_b_checked_onmouse.png"
+gui_object_button_checked_disabled "preferences_b_checked_normal.png"
+gui_object_end
+gui_object_begin button_check
+gui_object_position 1155 61 1180 86
+gui_object_name "difficult_2"
+gui_object_frigid 0
+gui_object_button_unchecked_normal "preferences_b_unchecked_normal.png"
+gui_object_button_unchecked_focused "preferences_b_unchecked_onmouse.png"
+gui_object_button_unchecked_pressed "preferences_b_unchecked_onmouse.png"
+gui_object_button_unchecked_disabled "preferences_b_unchecked_normal.png"
+gui_object_button_checked_normal "preferences_b_checked_normal.png"
+gui_object_button_checked_focused "preferences_b_checked_onmouse.png"
+gui_object_button_checked_pressed "preferences_b_checked_onmouse.png"
+gui_object_button_checked_disabled "preferences_b_checked_normal.png"
+gui_object_end
+gui_object_begin button_check
+gui_object_position 1051 61 1076 86
+gui_object_name "difficult_1"
+gui_object_frigid 0
+gui_object_button_unchecked_normal "preferences_b_unchecked_normal.png"
+gui_object_button_unchecked_focused "preferences_b_unchecked_onmouse.png"
+gui_object_button_unchecked_pressed "preferences_b_unchecked_onmouse.png"
+gui_object_button_unchecked_disabled "preferences_b_unchecked_normal.png"
+gui_object_button_checked_normal "preferences_b_checked_normal.png"
+gui_object_button_checked_focused "preferences_b_checked_onmouse.png"
+gui_object_button_checked_pressed "preferences_b_checked_onmouse.png"
+gui_object_button_checked_disabled "preferences_b_checked_normal.png"
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 1296 96 1456 121
+gui_object_name "text_dif_4"
+gui_object_frigid 1
+gui_object_text "" "nwg_level4" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 1192 96 1352 121
+gui_object_name "text_dif_3"
+gui_object_frigid 1
+gui_object_text "" "nwg_level3" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 1088 96 1248 121
+gui_object_name "text_dif_2"
+gui_object_frigid 1
+gui_object_text "" "nwg_level2" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 983 96 1143 121
+gui_object_name "text_dif_1"
+gui_object_frigid 1
+gui_object_text "" "nwg_level1" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin picture
+gui_object_picture "newgame_bg_black.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 1003 50 1434 118
+gui_object_name "picture_2"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin button
+gui_object_position 1175 862 1323 910
+gui_object_name "nwg_cancel"
+gui_object_frigid 0
+gui_object_button_normal "button_leave_normal.png" "" "nwg_cancel" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "button_leave_onmouse.png" "" "nwg_cancel" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "button_leave_onpress.png" "" "nwg_cancel" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "" "" "nwg_cancel" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin button
+gui_object_position 1339 862 1487 910
+gui_object_name "nwg_continue"
+gui_object_frigid 0
+gui_object_button_normal "button_leave_normal.png" "" "nwg_cont" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "button_leave_onmouse.png" "" "nwg_cont" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "button_leave_onpress.png" "" "nwg_cont" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "" "" "nwg_cont" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin picture
+gui_object_picture "newgame_heraldry01.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 1268 633 1378 753
+gui_object_name "nwg_herb_image"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin button
+gui_object_position 1382 655 1420 731
+gui_object_name "nwg_herb_right"
+gui_object_frigid 0
+gui_object_button_normal "inventory_button_right_normal.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "inventory_button_right_onmouse.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "inventory_button_right_onpress.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin button
+gui_object_position 1227 655 1265 731
+gui_object_name "nwg_herb_left"
+gui_object_frigid 0
+gui_object_button_normal "inventory_button_left_normal.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "inventory_button_left_onmouse.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "inventory_button_left_onpress.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin picture
+gui_object_picture ""
+gui_object_picture_angle 0.000000 0
+gui_object_position 1029 686 1196 710
+gui_object_name "nwg_text_field"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin button
+gui_object_position 1022 675 1203 713
+gui_object_name "nwg_text_control"
+gui_object_frigid 0
+gui_object_button_normal "newgame_text_field_normal.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "newgame_text_field_onmouse.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "newgame_text_field_onmouse.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 1006 448 1430 604
+gui_object_name "nwg_description"
+gui_object_frigid 1
+gui_object_text "" "nwg_opisalovo" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 1296 411 1415 427
+gui_object_name "text_7"
+gui_object_frigid 1
+gui_object_text "" "nwg_mage" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 1161 411 1278 427
+gui_object_name "text_6"
+gui_object_frigid 1
+gui_object_text "" "nwg_pal" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 1023 411 1140 427
+gui_object_name "text_5"
+gui_object_frigid 1
+gui_object_text "" "nwg_qar" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin button
+gui_object_position 1289 325 1422 435
+gui_object_name "nwg_butt_mag"
+gui_object_frigid 0
+gui_object_button_normal "newgame_button_mage_normal.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "newgame_button_mage_onmouse.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "newgame_button_mage_onpress.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin button
+gui_object_position 1152 327 1285 435
+gui_object_name "nwg_butt_pal"
+gui_object_frigid 0
+gui_object_button_normal "newgame_button_pal_normal.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "newgame_button_pal_onmouse.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "newgame_button_pal_onpress.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin button
+gui_object_position 1015 327 1148 435
+gui_object_name "nwg_butt_war"
+gui_object_frigid 0
+gui_object_button_normal "newgame_button_war_normal.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_focused "newgame_button_war_onmouse.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_pressed "newgame_button_war_onpress.png" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_button_disabled "" "" "" 0.000000 0 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 1279 612 1379 628
+gui_object_name "text_4"
+gui_object_frigid 1
+gui_object_text "" "nwg_herb" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 1066 612 1167 628
+gui_object_name "text_3"
+gui_object_frigid 1
+gui_object_text "" "nwg_name" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 1168 299 1269 315
+gui_object_name "text_2"
+gui_object_frigid 1
+gui_object_text "" "nwg_class" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 1133 213 1297 261
+gui_object_name "text_0"
+gui_object_frigid 1
+gui_object_text "" "nwg_charcr" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin simple_text
+gui_object_position 671 46 1008 93
+gui_object_name "text_0"
+gui_object_frigid 1
+gui_object_text "" "nwg_header" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin picture
+gui_object_picture "newgame_create_character.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 949 175 1495 831
+gui_object_name "picture_3"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "newgame_portrait_war.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 108 5 1053 1051
+gui_object_name "nwg_hero_image"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "theend_top.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 0 -74 1680 176
+gui_object_name "nwg_top"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "theend_bottom.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 0 751 1680 1001
+gui_object_name "nwg_bottom"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "newgame_bg_war.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 0 126 1680 887
+gui_object_name "nwg_bg"
+gui_object_frigid 0
+gui_object_end
+gui_end

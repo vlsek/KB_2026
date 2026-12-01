@@ -1,0 +1,162 @@
+1 {
+  footman2=30
+  griffin=30
+  archmage=5
+  priest2=10
+  knight=8
+}
+1 {
+  archmage=5
+  priest2=15
+  knight=8
+  horseman=5
+  robber2=50
+}
+1 {
+  footman2=30
+  priest2=15
+  bowman=50
+  robber2=30
+  robber=30
+}
+2 {
+  ent=8
+  dryad=50
+  elf=70
+  sprite_lake=140
+  werewolf=45
+}
+
+2 {
+  druid=20
+  werewolf=30
+  unicorn=10
+  ent=5
+  elf2=30
+}
+
+2 {
+  elf2=30
+  unicorn2=10
+  ent2=5
+  sprite=40
+  sprite_lake=40
+}
+
+3 {
+  miner=30
+  dwarf=25
+  cannoner=15
+  alchemist=15
+  giant=3
+}
+
+4 {
+  goblin=40
+  orc=30
+  hyena=30
+  catapult=15
+  ogre=10
+}
+
+4 {
+  shaman=10
+  cyclop=2
+  hyena=30
+  goblin2=40
+  orc2=30
+}
+
+5 {
+  skeleton=30
+  archer=30
+  zombie=30
+  ghost=20
+  vampire=10
+}
+
+5 {
+  blackknight=20
+  necromant=20
+  bonedragon=5
+  unicorn2=20
+  spider_undead=100
+}
+
+5 {
+  vampire2=10
+  zombie2=30
+  ghost2=20
+  blackknight=5
+  vampire=10  
+}
+
+6 {
+  demoness=20
+  imp2=30  
+  demon=15
+  cerberus=15
+  archdemon=3
+}
+6 {
+  demoness=10
+  imp2=20  
+  demon=5
+  cerberus=5
+  imp=20 
+}
+6 {
+  archmage=5
+  priest=35
+  archer=8
+  demon=5
+  robber2=50
+}
+
+7 {
+  dragonfly_fire=30
+  dragonfly_lake=30
+  snake=15
+	snake_green=15
+	snake_royal=10
+}
+
+7 {
+  barbarian=25
+  barbarian2=20
+  thorn=50
+  thorn_warrior=50
+  kingthorn=1
+ }
+
+8 {
+  bear=10
+  bear2=10
+  pirat2=30
+  graywolf=30
+  pirat=30
+  }
+
+8 {
+  spider_venom=30
+  spider_fire=20
+  spider=30  
+  bear_white=5
+  spider_undead=20
+  }
+
+9 {
+  greendragon=1
+  blackdragon=1
+  beholder2=20
+  bear_white=20
+  devilfish=30
+  }
+
+9 {
+  greendragon=3
+  blackdragon=1
+  reddragon=2
+  beholder2=20
+  cyclop=3
+}

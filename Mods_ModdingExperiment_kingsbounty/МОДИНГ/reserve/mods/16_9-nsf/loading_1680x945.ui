@@ -1,0 +1,43 @@
+gui_begin 1680 945
+gui_object_begin simple_text
+gui_object_position 530 719 1143 874
+gui_object_name "loading_text"
+gui_object_frigid 1
+gui_object_text "" "" 0.010000 0.990000 0.010000 0.990000
+gui_object_end
+gui_object_begin picture
+gui_object_picture "loading_logo_rus.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 658 79 1017 187
+gui_object_name "loading_logo"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "loading_center_01.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 705 255 980 539
+gui_object_name "loading_center"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "loading_progressbar_border.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 631 209 1038 615
+gui_object_name "progressbar_border"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "loading_progressbar_07.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 685 261 994 570
+gui_object_name "progressbar"
+gui_object_frigid 0
+gui_object_end
+gui_object_begin picture
+gui_object_picture "loading_bg_03_1680.png"
+gui_object_picture_angle 0.000000 0
+gui_object_position 0 -55 1680 995
+gui_object_name "loading_bg"
+gui_object_frigid 0
+gui_object_end
+gui_end
