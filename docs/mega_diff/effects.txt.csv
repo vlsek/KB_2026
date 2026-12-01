@@ -1,0 +1,14 @@
+id,status
+effect_shock,changed
+effect_poison,changed
+effect_burn,changed
+effect_slow,changed
+effect_corrosion,changed
+effect_sleep,changed
+effect_holy,changed
+effect_stun,changed
+effect_weakness,changed
+effect_fear,changed
+effect_freeze,changed
+effect_curse,changed
+effect_charm,changed

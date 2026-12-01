@@ -1,0 +1,9 @@
+id,status
+apply_damage,changed
+common_update_money,changed
+calc_bonus,changed
+on_round_start,changed
+ai_choose_target,changed
+ai_solver,changed
+spell_auto_cast,changed
+demonbox_controller,changed

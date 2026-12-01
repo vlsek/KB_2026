@@ -1,0 +1,10 @@
+id,status
+skill_charm,new
+skill_rune_stone2,new
+skill_crystals,new
+skill_rush,new
+skill_need_for_learn,changed
+skill_rage,changed
+skill_rune_stone,changed
+skill_archmage,changed
+skill_glory,removed_in_mega

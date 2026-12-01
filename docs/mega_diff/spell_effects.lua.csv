@@ -1,0 +1,11 @@
+id,status
+effect_shock_attack,changed
+effect_sleep_attack,changed
+effect_slow_attack,changed
+effect_poison_attack,changed
+effect_burn_attack,changed
+effect_stun_attack,changed
+effect_weakness_attack,changed
+effect_freeze_attack,changed
+effect_curse_attack,changed
+effect_charm_attack,changed
