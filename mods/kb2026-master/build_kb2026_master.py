@@ -62,8 +62,9 @@ def main():
     ap.add_argument('--master', required=True); ap.add_argument('--medals', default='')
     ap.add_argument('--payload', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--master-only', action='store_true', help='build only the patched Master (no sub-mod 190)')
-    ap.add_argument('--magic-slots', type=int, default=30, help='size of the left "magic inventory" (slots 43..42+N); 90 = 3x (use tools/magic_slots.py for the UI)')
+    ap.add_argument('--magic-slots', type=int, default=90, help='size of the left "magic inventory" (slots 43..42+N); 90 = 3x (use tools/magic_slots.py for the UI)')
     ap.add_argument('--debug', action='store_true', help='KB26_DEBUG = true (debug boxes with counter readings)')
+    ap.add_argument('--probe-slots', action='store_true', help='KB26_PROBE_SLOTS = true (re-applies the hero slot table once per save: for OLD saves; test only)')
     ap.add_argument('--probe', action='store_true', help='KB26_PROBE_ADD = true (adds rank-I medal of every family at the first chest; test only)')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     zin = zipfile.ZipFile(a.master)
@@ -78,6 +79,8 @@ def main():
     payload = open(os.path.join(a.payload, 'ach30.lua'), encoding='ascii').read()
     if a.debug:
         payload = re.sub(r'KB26_DEBUG\s*=\s*false', 'KB26_DEBUG = true', payload, count=1)
+    if a.probe_slots:
+        payload = re.sub(r'KB26_PROBE_SLOTS\s*=\s*false', 'KB26_PROBE_SLOTS = true', payload, count=1)
     if a.probe:
         payload = re.sub(r'KB26_PROBE_ADD\s*=\s*false', 'KB26_PROBE_ADD = true', payload, count=1)
     reg = kb26_registration(payload, stop, '')

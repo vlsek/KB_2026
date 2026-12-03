@@ -8,6 +8,8 @@
 param(
   [Parameter(Mandatory=$true)][string]$GameDir,
   [switch]$NoDebug,
+  [switch]$ProbeSlots,   # TEST for OLD saves: at the first chest/battle re-apply the hero slot table once (window "KB26 slots probe")
+  [int]$MagicSlots = 90, # size of the left magic inventory (43..42+N); keep equal to what tools\magic_slots.py set
   [switch]$ProbeAdd     # TEST: at the first chest add the rank-I medal of every family and show the result of each add
 )
 $ErrorActionPreference = 'Stop'
@@ -25,6 +27,8 @@ if (-not $py) { throw 'Python 3 not found in PATH.' }
 $args1 = @((Join-Path $here 'build_kb2026_master.py'), '--master', $orig, '--payload', $payload, '--out', $out, '--master-only')
 if (-not $NoDebug) { $args1 += '--debug' }
 if ($ProbeAdd) { $args1 += '--probe' }
+if ($ProbeSlots) { $args1 += '--probe-slots' }
+$args1 += @('--magic-slots', $MagicSlots)
 Write-Host "building the patched Master ($py) ..."
 & $py @args1
 if ($LASTEXITCODE -ne 0) { throw "build failed (exit $LASTEXITCODE)" }
