@@ -1,13 +1,13 @@
 # KB_2026 Fix-MedalItems (agent 5): fixes the chest medal under KBMaster WITHOUT rebuilding anything.
-#  1) medal items in mod_17_master_190_kb26medals*.kfs: propbits=mslot -> propbits=artefact
+#  1) medal items in mod_17_master_190_kb26medals*.kfs are REPLACED by mods\achievements-30\payload\master_itm_190.txt: type artefact + the real bonuses (mods {...}) + info text
 #     (mslot has no type name in the game = "unknown item type"; artefact is accepted by the medal slots 13..42 in the patched Master hero.txt)
-#  2) medal icon: image=heroitem_kb26_*.png -> heroitem_quest_medal.png (native icon, known to show; -KeepIcons leaves the own icons)
+#  2) medal icon: image=heroitem_kb26_*.png -> heroitem_quest_medal.png (native icon, known to show; -CustomIcons keeps the own icons from tex190.dds - they showed a grey square so far)
 #  3) debug windows: KB26_DEBUG true -> false inside KBMaster_1.3.1_for_1.7.kfs (-KeepDebug leaves them)
 # Game closed. Use the TEST COPY. Backups: <file>.kb26fix.bak (made once). Undo: -Undo
 #   powershell -ExecutionPolicy Bypass -File ".\Fix-MedalItems.ps1" -GameDir "C:\Users\NewHero\Desktop\KB_test_copy\KB The Legend EE"
 param(
   [Parameter(Mandatory=$true)][string]$GameDir,
-  [switch]$KeepIcons,
+  [switch]$CustomIcons,
   [switch]$KeepDebug,
   [switch]$Undo
 )
@@ -48,16 +48,19 @@ if ($Undo) {
 }
 
 # 1+2: medal sub-mod 190 (both name variants, if present)
+$repoFile = Join-Path $PSScriptRoot '..\mods\achievements-30\payload\master_itm_190.txt'
+if (-not (Test-Path -LiteralPath $repoFile)) { throw "Not found: $repoFile (git pull the repo first)" }
+$repoItems = $latin1.GetString([IO.File]::ReadAllBytes($repoFile))
 $subs = @(Get-ChildItem -LiteralPath $mods -Filter 'mod_17_master_190_kb26medals*.kfs' | Where-Object { $_.Name -notlike '*.bak*' -and $_.Name -notlike '*.before*' })
 if ($subs.Count -eq 0) { Write-Warning 'mod_17_master_190_kb26medals.kfs not found in data\mods - nothing to patch for the items.' }
 foreach ($f in $subs) {
   Write-Host "medal items: $($f.FullName)"
   Backup $f.FullName
-  $keep = $KeepIcons.IsPresent
+  $custom = $CustomIcons.IsPresent
   $sbItems = {
     param($t)
-    $t = [regex]::Replace($t, '(?m)^([ \t]*propbits=)mslot\b', '${1}artefact')
-    if (-not $keep) { $t = [regex]::Replace($t, '(?m)^([ \t]*image=)heroitem_kb26_[A-Za-z0-9_]+\.png', '${1}heroitem_quest_medal.png') }
+    $t = $repoItems
+    if (-not $custom) { $t = [regex]::Replace($t, '(?m)^([ \t]*image=)heroitem_kb26_[A-Za-z0-9_]+\.png', '${1}heroitem_quest_medal.png') }
     return $t
   }
   $null = Edit-Entry $f.FullName '*Master_inc/master_itm_190.txt' $sbItems
