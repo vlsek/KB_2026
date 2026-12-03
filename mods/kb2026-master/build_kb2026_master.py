@@ -63,6 +63,7 @@ def main():
     ap.add_argument('--payload', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--master-only', action='store_true', help='build only the patched Master (no sub-mod 190)')
     ap.add_argument('--debug', action='store_true', help='KB26_DEBUG = true (debug boxes with counter readings)')
+    ap.add_argument('--probe', action='store_true', help='KB26_PROBE_ADD = true (adds rank-I medal of every family at the first chest; test only)')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     zin = zipfile.ZipFile(a.master)
     # takebox line from the Master's own logic_hero copy; Master counts lines from the first line of the script STRING (after "KBM_script.logic_hero=[[")
@@ -76,6 +77,8 @@ def main():
     payload = open(os.path.join(a.payload, 'ach30.lua'), encoding='ascii').read()
     if a.debug:
         payload = re.sub(r'KB26_DEBUG\s*=\s*false', 'KB26_DEBUG = true', payload, count=1)
+    if a.probe:
+        payload = re.sub(r'KB26_PROBE_ADD\s*=\s*false', 'KB26_PROBE_ADD = true', payload, count=1)
     reg = kb26_registration(payload, stop, '')
     boot_name = [n for n in zin.namelist() if n.startswith('!1821')][0]          # bootstrap: Mod:load(), KBMaster.check(), KBMaster.loadscript()
     outp = os.path.join(a.out, 'KBMaster_1.3.1_for_1.7_KB2026.kfs')

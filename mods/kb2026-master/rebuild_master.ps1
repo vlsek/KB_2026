@@ -7,7 +7,8 @@
 # Needs the ORIGINAL Master in the repo: kbmaster\KBMaster_1.3.1_for_1.7.kfs (git pull). Backup of the old file: *.before_fix_<time>.
 param(
   [Parameter(Mandatory=$true)][string]$GameDir,
-  [switch]$NoDebug
+  [switch]$NoDebug,
+  [switch]$ProbeAdd     # TEST: at the first chest add the rank-I medal of every family and show the result of each add
 )
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
@@ -23,6 +24,7 @@ foreach ($c in @('python', 'py', 'python3')) { if (Get-Command $c -ErrorAction S
 if (-not $py) { throw 'Python 3 not found in PATH.' }
 $args1 = @((Join-Path $here 'build_kb2026_master.py'), '--master', $orig, '--payload', $payload, '--out', $out, '--master-only')
 if (-not $NoDebug) { $args1 += '--debug' }
+if ($ProbeAdd) { $args1 += '--probe' }
 Write-Host "building the patched Master ($py) ..."
 & $py @args1
 if ($LASTEXITCODE -ne 0) { throw "build failed (exit $LASTEXITCODE)" }
