@@ -23,10 +23,10 @@ B = {"hero_level": ("sp_addexp_battle", XP_B, "опыт за бой"), "leader":
      "quick_win": ("attack", STAT, "атака"), "buyer": ("leadership", LEAD_S, "лидерство"), "bookworm": ("intellect", STAT, "интеллект"),
      "collector": ("defense", STAT, "защита"), "undead_bane": ("attack", STAT, "атака"), "general": ("leadership", LEAD_L, "лидерство"),
      "spirit_smasher": ("sp_addexp_spirit", XP_S, "опыт духов")}
-# Lua counter readers: list of candidate sources tried in order; ("g",name)=Game.GVNum, ("h",name)=Logic.hero_lu_item(name,"count"),
+# Lua counter readers: list of candidate sources tried in order; ("g",name)=Game.GVNum, ("h",name)=Logic.hero_lu_item(name,"count"), ("hl",name)=same with "limit" (max mana/rage),
 # ("sum",[names]) = sum of GVNum, ("own",name) = counter kept by this mod. None = no counter yet (family stays locked).
 SRC = {"hero_level": [("h", "level"), ("g", "hero_level"), ("g", "level")], "leader": [("h", "leadership")],
-       "treasury": [("g", "money"), ("h", "money")], "archmage": [("h", "mana"), ("g", "mana")], "berserker": [("h", "rage"), ("g", "rage")],
+       "treasury": [("g", "money"), ("h", "money")], "archmage": [("hl", "mana"), ("h", "mana"), ("g", "mana")], "berserker": [("hl", "rage"), ("h", "rage"), ("g", "rage")],
        "quester": [("g", "quests_done"), ("g", "quest_count"), ("g", "quests_completed")], "family_man": [("g", "wife_number"), ("g", "wives_count")],
        "spirit_master": [], "heavy_hit": [], "great_army": [], "exterminator": [("g", "enemy_units_killed")],
        "boss_hunter": [("g", "bosses_killed"), ("g", "boss_killed")], "veteran": [("g", "battles_count")],
@@ -67,6 +67,7 @@ function kb26_src_value(src)
     local kind, name = src[i][1], src[i][2]
     local ok, v = pcall(function()
       if kind == "g" or kind == "own" then return Game.GVNum(name) end
+      if kind == "hl" then return Logic.hero_lu_item(name, "limit") end
       if kind == "h" then return Logic.hero_lu_item(name, "count") end
       return nil
     end)

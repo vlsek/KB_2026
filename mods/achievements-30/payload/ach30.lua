@@ -5,8 +5,8 @@ KB26_FAM = {
   {id="hero_level", th={2,10,20,30}, src={{"h","level"},{"g","hero_level"},{"g","level"}}},
   {id="leader", th={5000,10000,15000,20000}, src={{"h","leadership"}}},
   {id="treasury", th={100000,500000,1000000,5000000}, src={{"g","money"},{"h","money"}}},
-  {id="archmage", th={25,50,75,100}, src={{"h","mana"},{"g","mana"}}},
-  {id="berserker", th={25,50,75,100}, src={{"h","rage"},{"g","rage"}}},
+  {id="archmage", th={25,50,75,100}, src={{"hl","mana"},{"h","mana"},{"g","mana"}}},
+  {id="berserker", th={25,50,75,100}, src={{"hl","rage"},{"h","rage"},{"g","rage"}}},
   {id="quester", th={20,40,60,80}, src={{"g","quests_done"},{"g","quest_count"},{"g","quests_completed"}}},
   {id="family_man", th={1,2,3,6}, src={{"g","wife_number"},{"g","wives_count"}}},
   {id="spirit_master", th={5,10,20,30}, src={}},
@@ -41,6 +41,7 @@ function kb26_src_value(src)
     local kind, name = src[i][1], src[i][2]
     local ok, v = pcall(function()
       if kind == "g" or kind == "own" then return Game.GVNum(name) end
+      if kind == "hl" then return Logic.hero_lu_item(name, "limit") end
       if kind == "h" then return Logic.hero_lu_item(name, "count") end
       return nil
     end)
