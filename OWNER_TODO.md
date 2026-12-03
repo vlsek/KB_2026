@@ -1,6 +1,8 @@
 
 ## Медали: следующий короткий тест (T-31)
 
+- [ ] **T-50 · агент 5 · цены 250 000 на всех надеваемых вещах** (~2 мин, только чтение). `git pull`, затем: `powershell -ExecutionPolicy Bypass -File "<репо>\tools\Check-Prices.ps1" -GameDir "C:\Users\NewHero\Desktop\KB_test_copy\KB The Legend EE"`. **Прислать:** `Desktop\prices_diag.txt`. Ответить: запускался ли `mega_items_apply.py` (T-43) и когда цены стали такими (до/после какого шага).
+
 - [ ] **T-49 · агент 5 · почему нет медали «Собиратель кристаллов» (пробное добавление всех 30 медалей)** (~5 мин, КОПИЯ, игра закрыта). `git pull`, затем: `powershell -ExecutionPolicy Bypass -File "<репо>\mods\kb2026-master\rebuild_master.ps1" -GameDir "C:\Users\NewHero\Desktop\KB_test_copy\KB The Legend EE" -NoDebug -ProbeAdd`. НОВАЯ игра, открыть один сундук: появится окно «KB26 probe add: ...». **Прислать:** скриншот окна и список медалей, которых нет в рюкзаке (смотреть названия). Потом вернуть как было: та же команда без `-ProbeAdd`.
 
 - [ ] **T-48 · агент 5 · пояс 777777, медаль за ману, диагностика иконки** (~5 мин, КОПИЯ, игра закрыта). `git pull`, затем три команды по очереди (`<G>` = `C:\Users\NewHero\Desktop\KB_test_copy\KB The Legend EE`): 1) `powershell -ExecutionPolicy Bypass -File "<репо>\tools\Remove-Probe197.ps1" -GameDir "<G>"`; 2) `powershell -ExecutionPolicy Bypass -File "<репо>\mods\kb2026-master\rebuild_master.ps1" -GameDir "<G>" -NoDebug`; 3) `python "<репо>\tools\kb_atlas_view.py" "<G>"`. **Прислать:** `Desktop\tex190_atlas.png` и текст из окна (статистика иконок). В игре: пояс снова за 3000; после сундука/боя придёт ли медаль «Архимаг» при мане 25 (если нет - сказать, что именно написано в характеристике: «Мана» или «кристаллы»).
