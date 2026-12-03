@@ -59,6 +59,8 @@ for n in ("familiar_talents.lua", "familiar_dialog.lua", "Pokemon.lua"):
 files[TOP + "familiar_beh.atom"] = donor("familiar_beh.atom")
 # 4. dialog tree: donor (3 more skill-point answers, tied to cmd_dlg_condition13/14)
 files[TOP + "220105196.chat"] = donor("220105196.chat")
+# dialog actor: donor version (name key unchanged, no fixed portrait "face_hero_axa.png" = the Legends look; cpn_familiar_beh = "Jimadeo" below)
+files[TOP + "871838971.act"] = donor("871838971.act")
 
 # ---------------------------------------------------------------- Master_inc config
 cfg_donor = lf(donor("hero_familiar.txt").decode("cp1251"))
@@ -163,7 +165,7 @@ def merge_lng(base_path, donor_name, take_changed, rename=None):
     return out, dd, new
 
 RENAME = {"fam_skill_x_ray_rank_2_hint": "fam_skill_x-ray_rank_2_hint"}  # donor typo
-CHANGED_RU = {"special_familiar_deadraiser_descript", "fam_skill_commander_rank_1_hint", "fam_skill_commander_rank_2_hint", "fam_skill_commander_rank_3_hint"}
+CHANGED_RU = {"cpn_familiar_beh", "special_familiar_deadraiser_descript", "fam_skill_commander_rank_1_hint", "fam_skill_commander_rank_2_hint", "fam_skill_commander_rank_3_hint"}
 lines, dd, new_ru = merge_lng(TOP + "loc/rus_familiar.lng", "rus_familiar.lng", CHANGED_RU, RENAME)
 lines += ["", "//======== The Legends port (v1.4) ========"] + [k + "=" + dd[k] for k in new_ru]
 files[TOP + "loc/rus_familiar.lng"] = lng_write(lines)
@@ -216,6 +218,7 @@ for i, lv in enumerate(("level 1", "up to level 2", "up to level 3", "up to leve
 assert set(EN) == set(new_ru), "English key set != Russian new keys: %s" % (set(new_ru) ^ set(EN))
 EN_CHANGED = {
  "special_familiar_deadraiser_descript": 'Familiar calls upon the dark powers, receiving the ability to raise allied undead from the corpses of fallen enemies. Health of raised undead depends on mastery and hero\'s intelligence. Number of charges depends on the familiar skill "<label=fam_skill_ritual_header>".',
+ "cpn_familiar_beh": "Jimadeo",
  "fam_skill_commander_rank_1_hint": "Allied Beholders and Evil Eyes get +3 attack.",
  "fam_skill_commander_rank_2_hint": "Allied Beholders and Evil Eyes get +6 attack.",
  "fam_skill_commander_rank_3_hint": "Allied Beholders and Evil Eyes get +10 attack and +1 initiative.",
