@@ -59,8 +59,7 @@ for n in ("familiar_talents.lua", "familiar_dialog.lua", "Pokemon.lua"):
 files[TOP + "familiar_beh.atom"] = donor("familiar_beh.atom")
 # 4. dialog tree: donor (3 more skill-point answers, tied to cmd_dlg_condition13/14)
 files[TOP + "220105196.chat"] = donor("220105196.chat")
-# dialog actor: donor version (name key unchanged, no fixed portrait "face_hero_axa.png" = the Legends look; cpn_familiar_beh = "Jimadeo" below)
-files[TOP + "871838971.act"] = donor("871838971.act")
+# dialog actor 871838971.act stays OURS (portrait face_hero_axa.png). The donor file has an empty portrait field: with it the dialog picture disappeared (owner, 2026-12-03).
 
 # ---------------------------------------------------------------- Master_inc config
 cfg_donor = lf(donor("hero_familiar.txt").decode("cp1251"))
