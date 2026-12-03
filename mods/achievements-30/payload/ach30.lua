@@ -2,6 +2,7 @@
 KB26_DEBUG = false  -- true: debug box with counter readings for the first 3 chests + error boxes (testing only)
 KB26_PROBE_ADD = false  -- true: on the first chest add rank-I medal of EVERY family and show the result of each add (test only)
 KB26_PROBE_SLOTS = false  -- true: ONCE per save re-apply the hero slot table from hero.txt (old saves keep the slot table of the day the hero was created); test only
+KB26_UNLOCK_SKILLS = false  -- true: ONCE per save make the six class-locked skills (hi_magic, alchemist, rune_stone, holy_rage, iron_fist, rage) available to every class (works on old saves too)
 KB26_NOTIFY = true  -- true: normal window "medal received" when a rank is reached; set to false for no window at all
 KB26_FAM = {
   {id="hero_level", th={2,10,20,30}, src={{"h","level"},{"g","hero_level"},{"g","level"}}},
@@ -105,12 +106,26 @@ function kb26_probe_slots()
   Game.MessageBox("KB26 slots probe: class=" .. tostring(hclass) .. " cfg=" .. cfg .. " call=" .. (ok and ("ok " .. tostring(r)) or ("ERR " .. tostring(r))))
 end
 
+function kb26_unlock_skills()
+  if (tonumber(Game.GVNum("kb26_skills_unlocked")) or 0) > 0 then return end
+  Game.GVNumInc("kb26_skills_unlocked", 1)
+  local names = {"hi_magic", "alchemist", "rune_stone", "holy_rage", "iron_fist", "rage"}
+  local i = 1
+  while names[i] do
+    local nm = names[i]
+    local ok, lv = pcall(function() return tonumber(Logic.hero_lu_skill(nm)) end)
+    if ok and lv ~= nil and lv < 0 then pcall(function() Logic.hero_lu_skill(nm, 0) end) end
+    i = i + 1
+  end
+end
+
 function kb2026_check_ach(tag)
   local ok, err = pcall(function()
     if tag == "takebox" then Game.GVNumInc("kb26_cnt_chests", 1) end
     if KB26_DEBUG and tag == "takebox" then kb26_debug_box() end
     if KB26_PROBE_ADD and tag == "takebox" then kb26_probe_add() end
     if KB26_PROBE_SLOTS then kb26_probe_slots() end
+    if KB26_UNLOCK_SKILLS then kb26_unlock_skills() end
     local i = 1
     while KB26_FAM[i] do
       local f = KB26_FAM[i]

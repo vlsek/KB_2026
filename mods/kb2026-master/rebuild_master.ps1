@@ -8,6 +8,7 @@
 param(
   [Parameter(Mandatory=$true)][string]$GameDir,
   [switch]$NoDebug,
+  [switch]$UnlockSkills,   # the 6 class-locked skills (hi_magic, alchemist, rune_stone, holy_rage, iron_fist, rage) become available to EVERY class, once per save, also OLD saves (applied at the first chest/battle)
   [switch]$ProbeSlots,   # TEST for OLD saves: at the first chest/battle re-apply the hero slot table once (window "KB26 slots probe")
   [int]$MagicSlots = 90, # size of the left magic inventory (43..42+N); keep equal to what tools\magic_slots.py set
   [string]$MedalTypes = '',   # slot types of the medal slots 13..42 (default: any item). TEST: mslot  (medals only; per-slot icons/hints may come back)
@@ -29,6 +30,7 @@ $args1 = @((Join-Path $here 'build_kb2026_master.py'), '--master', $orig, '--pay
 if (-not $NoDebug) { $args1 += '--debug' }
 if ($ProbeAdd) { $args1 += '--probe' }
 if ($ProbeSlots) { $args1 += '--probe-slots' }
+if ($UnlockSkills) { $args1 += '--unlock-skills' }
 $args1 += @('--magic-slots', $MagicSlots)
 if ($MedalTypes) { $args1 += @('--medal-types', $MedalTypes) }
 Write-Host "building the patched Master ($py) ..."

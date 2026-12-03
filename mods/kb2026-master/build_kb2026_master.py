@@ -71,6 +71,7 @@ def main():
     ap.add_argument('--medal-bg', action='store_true', help='also write the slot_bgs line for the medal slots 13..42 (ring + hint of the TYPE; hides the per-slot UI icons and hints; off by default)')
     ap.add_argument('--debug', action='store_true', help='KB26_DEBUG = true (debug boxes with counter readings)')
     ap.add_argument('--probe-slots', action='store_true', help='KB26_PROBE_SLOTS = true (re-applies the hero slot table once per save: for OLD saves; test only)')
+    ap.add_argument('--unlock-skills', action='store_true', help='KB26_UNLOCK_SKILLS = true (once per save: the six class-locked skills become available to every class, also in old saves)')
     ap.add_argument('--probe', action='store_true', help='KB26_PROBE_ADD = true (adds rank-I medal of every family at the first chest; test only)')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     zin = zipfile.ZipFile(a.master)
@@ -87,6 +88,8 @@ def main():
         payload = re.sub(r'KB26_DEBUG\s*=\s*false', 'KB26_DEBUG = true', payload, count=1)
     if a.probe_slots:
         payload = re.sub(r'KB26_PROBE_SLOTS\s*=\s*false', 'KB26_PROBE_SLOTS = true', payload, count=1)
+    if a.unlock_skills:
+        payload = re.sub(r'KB26_UNLOCK_SKILLS\s*=\s*false', 'KB26_UNLOCK_SKILLS = true', payload, count=1)
     if a.probe:
         payload = re.sub(r'KB26_PROBE_ADD\s*=\s*false', 'KB26_PROBE_ADD = true', payload, count=1)
     reg = kb26_registration(payload, stop, '')
