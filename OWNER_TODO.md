@@ -1,6 +1,8 @@
 
 ## Медали: следующий короткий тест (T-31)
 
+- [ ] **T-47 · агент 5 · своя иконка медали: тест размера атласа** (~3 мин, КОПИЯ, игра закрыта). `git pull`, затем: `powershell -ExecutionPolicy Bypass -File "<репо>\tools\Test-Atlas512.ps1" -GameDir "C:\Users\NewHero\Desktop\KB_test_copy\KB The Legend EE"` (откат: `-Undo`). Запустить игру, посмотреть медаль в рюкзаке/слоте. **Прислать:** что вместо иконки - маленькая своя картинка / серый квадрат / штатная.
+
 - [ ] **T-46 · агент 5 · бонусы медали и своя иконка** (~5 мин, КОПИЯ, игра закрыта). `git pull`, затем по очереди одной строкой: 1) `powershell -ExecutionPolicy Bypass -File "<репо>\tools\Fix-MedalItems.ps1" -GameDir "C:\Users\NewHero\Desktop\KB_test_copy\KB The Legend EE"` (ставит бонусы, иконка пока штатная); 2) `powershell -ExecutionPolicy Bypass -File "<репо>\tools\Check-Tex190.ps1" -GameDir "C:\Users\NewHero\Desktop\KB_test_copy\KB The Legend EE"`. **Прислать:** `Desktop\tex190_diag.txt`; в игре - даёт ли надетая медаль бонус (например, «Опытный герой» I = +3 опыта за бой по задумке, смотреть характеристики до/после).
 
 - [ ] **T-45 · агент 5 · медаль с сундука: тип, иконка, отладочные окна** (~3 мин, КОПИЯ игры, игра закрыта). `git pull`, затем одной строкой: `powershell -ExecutionPolicy Bypass -File "<репо>\tools\Fix-MedalItems.ps1" -GameDir "C:\Users\NewHero\Desktop\KB_test_copy\KB The Legend EE"` (откат: добавить `-Undo`). Запустить игру: сначала текущий сейв (медаль уже в рюкзаке), потом новая игра и сундук. **Прислать:** какой тип в подсказке медали, есть ли иконка (если нет - серый квадрат остаётся: значит виноват атлас `tex190.dds`), надевается ли в слот справа, исчезли ли 2 окна отладки.
