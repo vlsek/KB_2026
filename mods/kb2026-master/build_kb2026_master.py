@@ -28,13 +28,16 @@ def esc_lua(s):
             out.append(ch)
     return ''.join(out)
 
-def patch_hero(txt, magic=30):
+def patch_hero(txt, magic=30, medal_bg=False):
     # txt: latin-1 decoded text with CRLF
     if 'hero_slot_magic' in txt:
         raise SystemExit('hero.txt already patched')
     anchor = re.search(r'(?m)^  armor=inventory_slot_bg12\.png/hero_slot_armor\r?$', txt)
     if not anchor: raise SystemExit('slot_bgs armor line not found')
-    add = '\r\n  %s=%s/hero_slot_mslot\r\n  %s=%s/hero_slot_magic' % (ALL9, BG, ALL8, BG)
+    # medal_bg=False (default since 2026-12-03): NO slot_bgs line for the medal slots. With the line the engine draws the type's ring over the
+    # per-slot UI icon (podlozhka kb26_locked_NN) and its hint (kb26_med_N): new game = plain rings, no descriptions (owner screenshots 12-01/12-03).
+    add = '\r\n  %s=%s/hero_slot_mslot' % (ALL9, BG) if medal_bg else ''
+    add += '\r\n  %s=%s/hero_slot_magic' % (ALL8, BG)
     txt = txt[:anchor.end()] + add + txt[anchor.end():]
     lines = ''.join('\r\n      %d=%s' % (n, ALL9) for n in range(13, 43)) + ''.join('\r\n      %d=%s' % (n, ALL8) for n in range(43, 43 + magic))
     n = len(re.findall(r'(?m)^      4=boots\r?$', txt))
@@ -63,6 +66,7 @@ def main():
     ap.add_argument('--payload', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--master-only', action='store_true', help='build only the patched Master (no sub-mod 190)')
     ap.add_argument('--magic-slots', type=int, default=90, help='size of the left "magic inventory" (slots 43..42+N); 90 = 3x (use tools/magic_slots.py for the UI)')
+    ap.add_argument('--medal-bg', action='store_true', help='also write the slot_bgs line for the medal slots 13..42 (ring + hint of the TYPE; hides the per-slot UI icons and hints; off by default)')
     ap.add_argument('--debug', action='store_true', help='KB26_DEBUG = true (debug boxes with counter readings)')
     ap.add_argument('--probe-slots', action='store_true', help='KB26_PROBE_SLOTS = true (re-applies the hero slot table once per save: for OLD saves; test only)')
     ap.add_argument('--probe', action='store_true', help='KB26_PROBE_ADD = true (adds rank-I medal of every family at the first chest; test only)')
@@ -90,7 +94,7 @@ def main():
         for info in zin.infolist():
             data = zin.read(info.filename)
             if info.filename == 'txt_include 1.7/hero.txt':
-                data = patch_hero(data.decode('latin-1'), a.magic_slots).encode('latin-1')
+                data = patch_hero(data.decode('latin-1'), a.magic_slots, a.medal_bg).encode('latin-1')
             elif info.filename == boot_name:
                 t = data.decode('latin-1')
                 m = re.search(r'Mod:load \(\)\r?\n', t)
