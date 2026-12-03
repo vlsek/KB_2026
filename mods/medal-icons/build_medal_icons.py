@@ -112,7 +112,7 @@ def main(wotn, csvp, out):
     atlas.save(os.path.join(out, "atlas_preview.png"))
     write_dds(os.path.join(out, MOD, "Images", "tex%d.dds" % NUM), atlas)
     with open(os.path.join(out, MOD, "Master_inc", "master_tex_%d.txt" % NUM), "w", newline="") as f:
-        f.write("TEX%d {\r\n%s}\r\n" % (NUM, "".join(blocks)))
+        f.write("TEX%d {\r\n%s  texture_size=%d,%d\r\n}\r\n" % (NUM, "".join(blocks), ATLAS, ATLAS))   # texture_size is REQUIRED (the engine scales UV by it; Familiar has texture_size=512,512)
     with open(os.path.join(out, MOD, "Master_inc", "master_itm_%d.txt" % NUM), "w", newline="") as f:
         f.write("// KB2026 medals\r\n" + "".join(items))
     with open(os.path.join(out, MOD, "loc", "rus_kb26_medals.lng"), "wb") as f:
