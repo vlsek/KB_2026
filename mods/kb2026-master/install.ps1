@@ -58,7 +58,16 @@ foreach ($f in @('KBMaster_1.3.1_for_1.7.kfs','mod_17_master_190_kb26medals.kfs'
 }
 Copy-Item $master (Join-Path $mods 'KBMaster_1.3.1_for_1.7.kfs') -Force
 Copy-Item $sub190 (Join-Path $mods 'mod_17_master_190_kb26medals.kfs') -Force
+# familiar 101: prefer v1.4 from the repo (SourceDir holds the OLD 101 - copying it back replaced v1.4 before)
+$v14 = Join-Path $here '..\familiar-legends\out\mod_17_master_101_familiar_v14.kfs'
+if (Test-Path $v14) {
+  Get-ChildItem -LiteralPath $mods -Filter 'mod_17_master_101_familiar*.kfs' -ErrorAction SilentlyContinue | ForEach-Object { Copy-Item $_.FullName (Join-Path $bakDir ($_.Name + '.old')) -Force; Remove-Item -LiteralPath $_.FullName }
+  Copy-Item $v14 (Join-Path $mods 'mod_17_master_101_familiar_v14.kfs') -Force
+  Write-Host 'installed familiar 101 v1.4 from the repo (SourceDir 101 skipped)'
+  $m101 = $null
+}
 foreach ($p in @($m101,$m129)) {
+  if (-not $p) { continue }
   if (Test-Path $p) { Copy-Item $p (Join-Path $mods (Split-Path $p -Leaf)) -Force }
   else { Write-Host ("WARNING: not found: " + $p + " (101/129 not copied; optional)") }
 }
