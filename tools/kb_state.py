@@ -57,7 +57,14 @@ for kf in sorted(glob.glob(os.path.join(mods, '*.kfs'))):
                 n1 += t.count('kb26_med_'); n2 += t.count('hero_slot_mslot')
         if n1 or n2: p('  %-55s kb26_med_=%d hero_slot_mslot=%d' % (os.path.basename(kf), n1, n2))
     except Exception as e: p('  %s: %s' % (kf, e))
-for f in glob.glob(os.path.join(G, 'data', '**', '*.lng'), recursive=True)[:0]: pass
+p(); p('== loose .lng files in the game folder: kb26_med_ / hero_slot_mslot / kb26_ach counts')
+for fp in sorted(glob.glob(os.path.join(G, '**', '*.lng'), recursive=True)):
+    if os.sep + 'mods' + os.sep in fp and fp.endswith('.lng') and '.kfs' in fp: continue
+    try:
+        b = open(fp, 'rb').read(); t = b.decode('utf-16', 'replace') if b[:2] in (b'\xff\xfe', b'\xfe\xff') else b.decode('cp1251', 'replace')
+        c = (t.count('kb26_med_'), t.count('hero_slot_mslot'), t.count('kb26_ach_'))
+        if any(c): p('  %-70s %s  %s' % (os.path.relpath(fp, G), c, dt(fp)))
+    except Exception: pass
 p(); p('== familiar 101 files')
 for f in sorted(glob.glob(os.path.join(mods, 'mod_17_master_101_familiar*.kfs'))):
     z = zipfile.ZipFile(f); new = any(n.endswith('master_itm_101.txt') and b'familiar_xray' in z.read(n) for n in z.namelist())

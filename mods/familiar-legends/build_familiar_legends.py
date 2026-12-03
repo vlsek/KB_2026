@@ -240,7 +240,8 @@ files[TOP + "loc/eng_chat_familiar.lng"] = lng_write(lines)
 # (fam_unlock_text_answer_2: English keeps its own text; the story paragraph is unchanged in meaning)
 
 # ---------------------------------------------------------------- 101.txt: version note
-files[TOP + "101.txt"] = files[TOP + "101.txt"] if False else files[TOP + "101.txt"]
+# shown in the Master mod list: it said "version 1.3" and the owner took v1.4 for the old mod (2026-12-03)
+files[TOP + "101.txt"] = "\u0423\u0437\u043d\u0438\u043a, \u0432\u0435\u0440\u0441\u0438\u044f 1.4 \u0434\u043b\u044f \u041c\u0430\u0441\u0442\u0435\u0440-\u041c\u043e\u0434\u0430 (KB2026, \u0443\u043b\u0443\u0447\u0448\u0435\u043d\u0438\u044f The Legends)\r\n\u0410\u0432\u0442\u043e\u0440: NyRe".encode("cp1251")
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as zo:
