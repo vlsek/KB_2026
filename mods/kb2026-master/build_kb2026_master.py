@@ -28,7 +28,7 @@ def esc_lua(s):
             out.append(ch)
     return ''.join(out)
 
-def patch_hero(txt, magic=30, medal_bg=False, medal_types=None):
+def patch_hero(txt, magic=30, medal_bg=False, medal_types=None, right_extra=60):
     medal_types = medal_types or ALL9
     # txt: latin-1 decoded text with CRLF
     if 'hero_slot_magic' in txt:
@@ -41,6 +41,7 @@ def patch_hero(txt, magic=30, medal_bg=False, medal_types=None):
     add += '\r\n  %s=%s/hero_slot_magic' % (ALL8, BG)
     txt = txt[:anchor.end()] + add + txt[anchor.end():]
     lines = ''.join('\r\n      %d=%s' % (n, medal_types) for n in range(13, 43)) + ''.join('\r\n      %d=%s' % (n, ALL8) for n in range(43, 43 + magic))
+    lines += ''.join('\r\n      %d=%s' % (n, ALL8) for n in range(133, 133 + right_extra))   # mods/right-inventory-90
     n = len(re.findall(r'(?m)^      4=boots\r?$', txt))
     if n != 3: raise SystemExit('expected 3 class blocks with 4=boots, found %d' % n)
     txt = re.sub(r'(?m)^(      4=boots)(\r?)$', lambda m: m.group(1) + lines + m.group(2), txt)
@@ -67,6 +68,7 @@ def main():
     ap.add_argument('--payload', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--master-only', action='store_true', help='build only the patched Master (no sub-mod 190)')
     ap.add_argument('--magic-slots', type=int, default=90, help='size of the left "magic inventory" (slots 43..42+N); 90 = 3x (use tools/magic_slots.py for the UI)')
+    ap.add_argument('--right-extra', type=int, default=60, help='extra slots 133.. of the right panel (mods/right-inventory-90); 0 = off')
     ap.add_argument('--medal-types', default=ALL9, help='slot types of the medal slots 13..42. Default = all 8 types + mslot (accepts ANY item; the engine seems to draw such slots as plain inventory: no per-slot icons/hints). Test: mslot (medals only) or artefact,mslot')
     ap.add_argument('--medal-bg', action='store_true', help='also write the slot_bgs line for the medal slots 13..42 (ring + hint of the TYPE; hides the per-slot UI icons and hints; off by default)')
     ap.add_argument('--debug', action='store_true', help='KB26_DEBUG = true (debug boxes with counter readings)')
@@ -99,7 +101,7 @@ def main():
         for info in zin.infolist():
             data = zin.read(info.filename)
             if info.filename == 'txt_include 1.7/hero.txt':
-                data = patch_hero(data.decode('latin-1'), a.magic_slots, a.medal_bg, a.medal_types).encode('latin-1')
+                data = patch_hero(data.decode('latin-1'), a.magic_slots, a.medal_bg, a.medal_types, a.right_extra).encode('latin-1')
             elif info.filename == boot_name:
                 t = data.decode('latin-1')
                 m = re.search(r'Mod:load \(\)\r?\n', t)

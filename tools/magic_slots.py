@@ -15,6 +15,7 @@ Start a NEW game afterwards.
 import argparse, glob, math, os, re, shutil, struct, sys, zipfile, zlib
 
 SLOT, GAP, PAD, TITLE_H, ROWS, FIRST = 48, 10, 16, 42, 10, 43
+END = 133   # slots 133+ belong to mods/right-inventory-90: never remove them here
 ALL8 = 'weapon,shield,boots,artefact,regalia,helmet,belt,armor'
 BAK = '.kb26m.bak'
 HERO_ENTRY = 'txt_include 1.7/hero.txt'
@@ -29,7 +30,7 @@ def patch_hero(text, n):
     out, hits = [], 0
     for l in lines:
         m = re.match(r'^      (\d+)=', l)
-        if m and int(m.group(1)) >= FIRST:
+        if m and FIRST <= int(m.group(1)) < END:
             continue
         out.append(l)
         if re.match(r'^      42=', l):
@@ -65,7 +66,7 @@ def patch_ui(raw, n):
     for (i, j) in blocks:
         b = lines[i:j + 1]; nm = bname(b); m = re.match(r'^slot_(\d+)$', nm)
         if nm == 'magic_bg': bg = b
-        if m and int(m.group(1)) >= FIRST:
+        if m and FIRST <= int(m.group(1)) < END:
             tpl = tpl or b
         else:
             keep.append((i, j))
@@ -79,7 +80,7 @@ def patch_ui(raw, n):
     drop = set()
     for (i, j) in blocks:
         nm = bname(lines[i:j + 1]); m = re.match(r'^slot_(\d+)$', nm)
-        if nm == 'magic_bg' or (m and int(m.group(1)) >= FIRST): drop.update(range(i, j + 1))
+        if nm == 'magic_bg' or (m and FIRST <= int(m.group(1)) < END): drop.update(range(i, j + 1))
     base = [l for k, l in enumerate(lines) if k not in drop]
     extra = []
     for k in range(n):
@@ -166,7 +167,7 @@ def main():
         for p in (master, ui, png):
             if os.path.exists(p + BAK): shutil.copyfile(p + BAK, p); print('restored:', p); n += 1
         print('Undo done.' if n else 'Nothing to restore.'); return
-    if not 10 <= a.slots <= 200: sys.exit('--slots must be 10..200')
+    if not 10 <= a.slots <= 90: sys.exit('--slots must be 10..90')
     for p in (master, ui):
         if not os.path.exists(p): sys.exit('not found: %s (check --game; the KB2026 Master and the 32:9 hero window must be installed)' % p)
     ui_raw = open(ui, 'rb').read().decode('latin-1')
