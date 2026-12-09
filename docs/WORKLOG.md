@@ -1,3 +1,10 @@
+### 2026-12-09 — Claude — полный дамп зависшей загрузки KB
+- Сделано: проверено состояние зависшего PID 13404 (Responding=False): VirtualMemorySize64 1,319,567,360 B (~1.23 GiB), WorkingSet64 768,217,088 B (~733 MiB), PrivateMemorySize64 822,312,960 B (~784 MiB). ProcDump найден по C:\Tools\Procdump\procdump.exe.
+- Дамп: полный дамп C:\Users\NewHero\Desktop\KB_full.dmp снят ProcDump v12.02 с ключом -ma; 1063 MB записано успешно за 1.3 секунды. Файл оставлен вне Git.
+- Не сделано / проблемы: причина зависания не установлена. Показатели памяти не доказывают исчерпание адресного пространства; минидамп по-прежнему недостаточен для вывода о причине.
+- Следующий шаг (кому): владелец открывает KB_full.dmp в WinDbg и выполняет !analyze -v, ~* kb, !address -summary; присылает полный вывод !analyze -v первым. Подробный хендофф: [WORKLOG_2026-12-09_LAA.md](WORKLOG_2026-12-09_LAA.md).
+- Ссылки: [CHANGELOG](../CHANGELOG.md).
+
 ### 2026-12-09 — Claude — LAA и зависание при загрузке сохранения
 - Сделано: включён PE-флаг `IMAGE_FILE_LARGE_ADDRESS_AWARE` в тестовом EXE `C:\Users\NewHero\Desktop\KB_test_copy\KB The Legend EE\kb.exe`; Characteristics изменён с `0x0103` на `0x0123`. Исходный EXE сохранён рядом: `kb.exe.kb26-pre-laa.bak`. Владелец подтвердил, что зависшая загрузка происходила уже после патча.
 - Дамп: `C:\Users\NewHero\Desktop\KB_mini.dmp`, ProcDump `-mm`, PID 13404. WinDbg сообщил `0x80000003` (breakpoint), `WER.Process.ShutdownInProgress=1`; поток `345c.1920`. `.ecxr` вернул `Minidump doesn't have an exception context`, поэтому EIP `00444b7c` — лишь сохранённое состояние потока. Дизассемблирование перед EIP показывает чтение глобальных указателей/структур и проверку поля `[edx+0x78]`, но не доказывает OOM или повреждение указателя.
