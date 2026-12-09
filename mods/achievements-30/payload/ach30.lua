@@ -97,8 +97,8 @@ function kb26_probe_add()
 end
 
 function kb26_probe_slots()
-  if (tonumber(Game.GVNum("kb26_slotsfix")) or 0) > 0 then return end
-  Game.GVNumInc("kb26_slotsfix", 1)
+  if (tonumber(Game.GVNum("kb26_slotsfix2")) or 0) > 0 then return end
+  Game.GVNumInc("kb26_slotsfix2", 1)
   local hclass = Logic.hero_lu_var("class")
   local okc, hero = pcall(function() return Game.Config("heroclasses/" .. tostring(hclass)) end)
   local cfg = "hero_" .. tostring(hero)
