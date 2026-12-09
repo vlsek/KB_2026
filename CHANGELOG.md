@@ -1,3 +1,8 @@
+### 2026-12-09 · Claude · полный дамп зависшей загрузки KB
+- Новое: после подтверждения Responding=False снят полный дамп зависшего PID 13404 через ProcDump v12.02 (-ma): C:\Users\NewHero\Desktop\KB_full.dmp, 1063 MB, успешно записан за 1.3 с. ProcDump находится в C:\Tools\Procdump\procdump.exe и не добавлен в PATH.
+- Важно знать: память процесса на момент проверки — виртуальная 1.23 GiB, Working Set 733 MiB, Private 784 MiB; это не подтверждает достижение 2-ГБ лимита. Дамп вне Git, бинарники игры/дампы в репозиторий не добавлять.
+- Следующий шаг: открыть полный дамп в WinDbg и получить !analyze -v, ~* kb, !address -summary. Подробности в [WORKLOG_2026-12-09_LAA.md](docs/WORKLOG_2026-12-09_LAA.md).
+
 ### 2026-12-09 · Claude · LAA и зависание при загрузке сохранения
 - Новое: включён `IMAGE_FILE_LARGE_ADDRESS_AWARE` в тестовом `kb.exe` (Characteristics `0x0103 -> 0x0123`); исходник сохранён рядом как `kb.exe.kb26-pre-laa.bak`. Подробный хендофф: [docs/WORKLOG_2026-12-09_LAA.md](docs/WORKLOG_2026-12-09_LAA.md).
 - Изменено у других: ничего; EXE и дамп в репозиторий не добавлялись.
